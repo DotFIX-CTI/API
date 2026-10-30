@@ -1,0 +1,11 @@
+# NuGet Packages
+
+Install-Package Microsoft.EntityFrameworkCore
+Install-Package Microsoft.EntityFrameworkCore.Design
+Install-Package Microsoft.EntityFrameworkCore.SqlServer
+Install-Package Microsoft.EntityFrameworkCore.Tools
+Install-Package Microsoft.AspNetCore.Authentication.JwtBearer
+dotnet new globaljson --sdk-version --force
+
+# Scaffold
+Scaffold-DbContext "Server=(localdb)\MSSQLLocalDB;Database=<NomeDoBanco>;Trusted_Connection=True;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Domains -ContextDir Contexts -UseDatabaseNames -NoPluralize -Force

@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|c:\\users\\46581849820\\desktop\\api\\dotfix\\comandos.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|solutionrelative:comandos.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|c:\\users\\46581849820\\desktop\\api\\dotfix\\applications\\auth\\jwt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|solutionrelative:applications\\auth\\jwt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|c:\\users\\46581849820\\desktop\\api\\dotfix\\exceptions\\domainexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|solutionrelative:exceptions\\domainexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|c:\\users\\46581849820\\desktop\\api\\dotfix\\repositories\\usuariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|solutionrelative:repositories\\usuariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|c:\\users\\46581849820\\desktop\\api\\dotfix\\applications\\services\\usuarioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2389669-F30A-E684-3905-A523F4CC2A29}|DotFIX.csproj|solutionrelative:applications\\services\\usuarioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Comandos.txt",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Comandos.txt",
+              "RelativeDocumentMoniker": "Comandos.txt",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Comandos.txt",
+              "RelativeToolTip": "Comandos.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-10-30T20:37:34.19Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DomainException.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Exceptions\\DomainException.cs",
+              "RelativeDocumentMoniker": "Exceptions\\DomainException.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Exceptions\\DomainException.cs",
+              "RelativeToolTip": "Exceptions\\DomainException.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T20:32:42.495Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UsuarioRepository.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Repositories\\UsuarioRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\UsuarioRepository.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Repositories\\UsuarioRepository.cs",
+              "RelativeToolTip": "Repositories\\UsuarioRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T20:31:44.171Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "JWT.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Applications\\Auth\\JWT.cs",
+              "RelativeDocumentMoniker": "Applications\\Auth\\JWT.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Applications\\Auth\\JWT.cs",
+              "RelativeToolTip": "Applications\\Auth\\JWT.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T20:31:28.047Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UsuarioService.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Applications\\Services\\UsuarioService.cs",
+              "RelativeDocumentMoniker": "Applications\\Services\\UsuarioService.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFIX\\Applications\\Services\\UsuarioService.cs",
+              "RelativeToolTip": "Applications\\Services\\UsuarioService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-30T20:31:13.427Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
