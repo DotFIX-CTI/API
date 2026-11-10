@@ -1,6 +1,0 @@
-@DotFIX_HostAddress = http://localhost:5058
-
-GET {{DotFIX_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

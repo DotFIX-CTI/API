@@ -1,0 +1,6 @@
+@DotFixAPI_HostAddress = http://localhost:5058
+
+GET {{DotFixAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
