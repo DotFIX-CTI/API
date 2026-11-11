@@ -1,9 +1,12 @@
-using Microsoft.OpenApi;
+using System.Reflection;
+using System.Text;
+using DotFixAPI.Contexts;
+using DotFixAPI.Interfaces;
+using DotFixAPI.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
-using DotFixAPI.Contexts;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,8 +47,11 @@ builder.Services.AddSwaggerGen(c =>
 	});
 });
 
+
 builder.Services.AddDbContext<DotFixContext>(options =>
 	options.UseSqlServer("Server=N03S05-1253867;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True;"));
+
+builder.Services.AddScoped<IStatusEquipeRepository, StatusEquipeRepository>();
 
 var app = builder.Build();
 

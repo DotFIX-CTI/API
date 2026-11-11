@@ -170,3 +170,4 @@ C:\Users\53278369831\Desktop\DotFixAPI\DotFixAPI\bin\Debug\net10.0\Swashbuckle.A
 C:\Users\53278369831\Desktop\DotFixAPI\DotFixAPI\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\53278369831\Desktop\DotFixAPI\DotFixAPI\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\Users\53278369831\Desktop\DotFixAPI\DotFixAPI\obj\Debug\net10.0\DotFixAPI.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\53278369831\Desktop\DotFixAPI\DotFixAPI\obj\Debug\net10.0\DotFixAPI.sourcelink.json
