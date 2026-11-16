@@ -1,5 +1,45 @@
 [
   {
+    "ContainingType": "DotFixAPI.Controllers.SedeDaEmpresaController",
+    "Method": "Listar",
+    "RelativePath": "api/SedeDaEmpresa",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.Domains.SedeDaEmpresa, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.StatusAgendamentoController",
+    "Method": "Listar",
+    "RelativePath": "api/StatusAgendamento",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.Domains.StatusAgendamento, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "DotFixAPI.Controllers.StatusEquipeController",
     "Method": "Listar",
     "RelativePath": "api/StatusEquipe",
@@ -10,6 +50,26 @@
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.Domains.StatusEquipe, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.TipoFuncionarioController",
+    "Method": "Listar",
+    "RelativePath": "api/TipoFuncionario",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.Domains.TipoFuncionario, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

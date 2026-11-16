@@ -5,6 +5,82 @@
     "version": "1.0"
   },
   "paths": {
+    "/api/SedeDaEmpresa": {
+      "get": {
+        "tags": [
+          "SedeDaEmpresa"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SedeDaEmpresa"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SedeDaEmpresa"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SedeDaEmpresa"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/StatusAgendamento": {
+      "get": {
+        "tags": [
+          "StatusAgendamento"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StatusAgendamento"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StatusAgendamento"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StatusAgendamento"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/StatusEquipe": {
       "get": {
         "tags": [
@@ -35,6 +111,44 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/StatusEquipe"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/TipoFuncionario": {
+      "get": {
+        "tags": [
+          "TipoFuncionario"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TipoFuncionario"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TipoFuncionario"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TipoFuncionario"
                   }
                 }
               }
@@ -211,6 +325,48 @@
         },
         "additionalProperties": false
       },
+      "SedeDaEmpresa": {
+        "type": "object",
+        "properties": {
+          "sedeDaEmpresaID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cep": {
+            "type": "string",
+            "nullable": true
+          },
+          "numero": {
+            "type": "string",
+            "nullable": true
+          },
+          "logradouro": {
+            "type": "string",
+            "nullable": true
+          },
+          "bairro": {
+            "type": "string",
+            "nullable": true
+          },
+          "cidade": {
+            "type": "string",
+            "nullable": true
+          },
+          "estado": {
+            "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
       "StatusAgendamento": {
         "type": "object",
         "properties": {
@@ -291,7 +447,16 @@
   ],
   "tags": [
     {
+      "name": "SedeDaEmpresa"
+    },
+    {
+      "name": "StatusAgendamento"
+    },
+    {
       "name": "StatusEquipe"
+    },
+    {
+      "name": "TipoFuncionario"
     }
   ]
 }
