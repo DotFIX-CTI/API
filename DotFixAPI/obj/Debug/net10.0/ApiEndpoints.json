@@ -1,5 +1,124 @@
 [
   {
+    "ContainingType": "DotFixAPI.Controllers.EquipeController",
+    "Method": "Listar",
+    "RelativePath": "api/Equipe",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.EquipeDto.LerEquipeDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.EquipeController",
+    "Method": "Adicionar",
+    "RelativePath": "api/Equipe",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "equipeDto",
+        "Type": "DotFixAPI.DTOs.EquipeDto.CriarEquipeDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DotFixAPI.DTOs.EquipeDto.LerEquipeDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.EquipeController",
+    "Method": "ObterPorId",
+    "RelativePath": "api/Equipe/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DotFixAPI.DTOs.EquipeDto.LerEquipeDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.EquipeController",
+    "Method": "Atualizar",
+    "RelativePath": "api/Equipe/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "DotFixAPI.DTOs.EquipeDto.AtualizarEquipeDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DotFixAPI.DTOs.EquipeDto.LerEquipeDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.EquipeController",
+    "Method": "Deletar",
+    "RelativePath": "api/Equipe/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "DotFixAPI.Controllers.SedeDaEmpresaController",
     "Method": "Listar",
     "RelativePath": "api/SedeDaEmpresa",

@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text;
+using DotFixAPI.Applications.Services;
 using DotFixAPI.Contexts;
 using DotFixAPI.Interfaces;
 using DotFixAPI.Repositories;
@@ -52,6 +53,12 @@ builder.Services.AddDbContext<DotFixContext>(options =>
 	options.UseSqlServer("Server=N03S05-1253867;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True;"));
 
 builder.Services.AddScoped<IStatusEquipeRepository, StatusEquipeRepository>();
+builder.Services.AddScoped<ISedeDaEmpresaRepository, SedeDaEmpresaRepository>();
+builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoRepository>();
+builder.Services.AddScoped<ITipoFuncionarioRepository, TipoFuncionarioRepository>();
+builder.Services.AddScoped<IEquipeRepository, EquipeRepository>();
+
+builder.Services.AddScoped<EquipeService>();
 
 var app = builder.Build();
 
