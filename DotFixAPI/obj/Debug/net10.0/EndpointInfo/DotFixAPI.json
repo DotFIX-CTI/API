@@ -5,6 +5,44 @@
     "version": "1.0"
   },
   "paths": {
+    "/api/Agendamento": {
+      "get": {
+        "tags": [
+          "Agendamento"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LerAgendamentoDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LerAgendamentoDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LerAgendamentoDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Equipe": {
       "get": {
         "tags": [
@@ -533,6 +571,20 @@
         },
         "additionalProperties": false
       },
+      "EquipeResumoDto": {
+        "type": "object",
+        "properties": {
+          "equipeID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeEquipe": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "Funcionario": {
         "type": "object",
         "properties": {
@@ -585,6 +637,87 @@
           "email": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LerAgendamentoDto": {
+        "type": "object",
+        "properties": {
+          "agendamentoID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeCliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailCliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefoneCliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "nomeServico": {
+            "type": "string",
+            "nullable": true
+          },
+          "descricao": {
+            "type": "string",
+            "nullable": true
+          },
+          "cep": {
+            "type": "string",
+            "nullable": true
+          },
+          "logradouro": {
+            "type": "string",
+            "nullable": true
+          },
+          "bairro": {
+            "type": "string",
+            "nullable": true
+          },
+          "cidade": {
+            "type": "string",
+            "nullable": true
+          },
+          "estado": {
+            "type": "string",
+            "nullable": true
+          },
+          "complemento": {
+            "type": "string",
+            "nullable": true
+          },
+          "numero": {
+            "type": "string",
+            "nullable": true
+          },
+          "dataAgendamento": {
+            "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "string",
+            "nullable": true
+          },
+          "longitude": {
+            "type": "string",
+            "nullable": true
+          },
+          "equipe": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EquipeResumoDto"
+            },
+            "nullable": true
+          },
+          "statusAgendamentoID": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -751,6 +884,9 @@
     }
   ],
   "tags": [
+    {
+      "name": "Agendamento"
+    },
     {
       "name": "Equipe"
     },

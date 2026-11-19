@@ -113,9 +113,6 @@ namespace DotFixAPI.Applications.Services
                         Email = f.Email
                     }).ToList()
                     : new List<FuncionarioResumoDto>()
-
-
-
             };
         }
     }

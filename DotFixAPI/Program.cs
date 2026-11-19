@@ -50,15 +50,19 @@ builder.Services.AddSwaggerGen(c =>
 
 
 builder.Services.AddDbContext<DotFixContext>(options =>
-	options.UseSqlServer("Server=N03S05-1253867;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True;"));
+	options.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True;"));
 
+// REPOSITORY
+builder.Services.AddScoped<IEquipeRepository, EquipeRepository>();
+builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
 builder.Services.AddScoped<IStatusEquipeRepository, StatusEquipeRepository>();
 builder.Services.AddScoped<ISedeDaEmpresaRepository, SedeDaEmpresaRepository>();
-builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoRepository>();
 builder.Services.AddScoped<ITipoFuncionarioRepository, TipoFuncionarioRepository>();
-builder.Services.AddScoped<IEquipeRepository, EquipeRepository>();
+builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoRepository>();
 
+// SERVICE
 builder.Services.AddScoped<EquipeService>();
+builder.Services.AddScoped<AgendamentoService>();
 
 var app = builder.Build();
 
