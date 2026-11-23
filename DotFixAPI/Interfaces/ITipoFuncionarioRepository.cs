@@ -4,6 +4,7 @@ namespace DotFixAPI.Interfaces
 {
     public interface ITipoFuncionarioRepository
     {
-        List<TipoFuncionario> Listar();
+        // GET
+        Task<List<TipoFuncionario>> ListarAsync(CancellationToken cancellationToken = default);
     }
 }

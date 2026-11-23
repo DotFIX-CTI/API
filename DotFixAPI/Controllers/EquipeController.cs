@@ -1,7 +1,6 @@
 ﻿using DotFixAPI.Applications.Services;
-using DotFixAPI.DTOs.EquipeDto;
+using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DotFixAPI.Controllers
@@ -17,74 +16,99 @@ namespace DotFixAPI.Controllers
             _service = service;
         }
 
-        [HttpGet]
-        public ActionResult<List<LerEquipeDto>> Listar()
+        [HttpGet] // GET
+        public async Task<ActionResult<List<LerEquipeDto>>> Listar(CancellationToken cancellationToken = default)
         {
             try
             {
-                var equipes = _service.Listar();
+                List<LerEquipeDto> equipes = await _service.ListarAsync(cancellationToken);
                 return Ok(equipes);
             }
             catch (DomainException ex)
-            { 
+            {
                 return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao listar equipes." });
             }
         }
 
-        [HttpGet("{id}")]
-        public ActionResult<LerEquipeDto> ObterPorId(int id)
+        [HttpGet("{id:int}")] // GET - ID
+        public async Task<ActionResult<LerEquipeDto>> ObterPorId(int id, CancellationToken cancellationToken = default)
         {
-			try
-			{
-				var equipe = _service.ObterPorId(id);
-				return Ok(equipe);
-			}
-			catch (DomainException ex)
-			{
-				return NotFound(new { mensagem = ex.Message });
-			}
-		}
+            try
+            {
+                LerEquipeDto equipe = await _service.ObterPorIdAsync(id, cancellationToken);
+                return Ok(equipe);
+            }
+            catch (DomainException ex)
+            {
+                return NotFound(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao buscar equipe." });
+            }
+        }
 
-        [HttpPost]
-        public ActionResult<LerEquipeDto> Adicionar([FromBody] CriarEquipeDto equipeDto)
+        [HttpPost] // POST
+        public async Task<ActionResult<LerEquipeDto>> Adicionar(
+            [FromBody] CriarEquipeDto equipeDto,
+            CancellationToken cancellationToken = default)
         {
-			try
-			{
-				var equipeCriada = _service.Adicionar(equipeDto);
-				return StatusCode(201, equipeCriada);
-			}
-			catch (DomainException ex)
-			{
-				return BadRequest(new { mensagem = ex.Message });
-			}
-		}
+            try
+            {
+                LerEquipeDto equipeCriada = await _service.AdicionarAsync(equipeDto, cancellationToken);
+                return CreatedAtAction(nameof(ObterPorId), new { id = equipeCriada.EquipeID }, equipeCriada);
+            }
+            catch (DomainException ex)
+            {
+                return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao cadastrar equipe." });
+            }
+        }
 
-        [HttpPut("{id}")]
-        public ActionResult<LerEquipeDto> Atualizar(int id, [FromBody] AtualizarEquipeDto dto)
+        [HttpPut("{id:int}")] // PUT
+        public async Task<ActionResult<LerEquipeDto>> Atualizar(
+            int id,
+            [FromBody] AtualizarEquipeDto dto,
+            CancellationToken cancellationToken = default)
         {
-			try
-			{
-				var equipeAtualizada = _service.Atualizar(id, dto);
-				return Ok(equipeAtualizada);
-			}
-			catch (DomainException ex)
-			{
-				return BadRequest(new { mensagem = ex.Message });
-			}
-		}
+            try
+            {
+                LerEquipeDto equipeAtualizada = await _service.AtualizarAsync(id, dto, cancellationToken);
+                return Ok(equipeAtualizada);
+            }
+            catch (DomainException ex)
+            {
+                return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao atualizar equipe." });
+            }
+        }
 
-        [HttpDelete("{id}")]
-        public ActionResult Deletar(int id)
+        [HttpDelete("{id:int}")] // DELETE
+        public async Task<IActionResult> Deletar(int id, CancellationToken cancellationToken = default)
         {
-			try
-			{
-				_service.Deletar(id);	
-				return NoContent();
-			}
-			catch (DomainException ex)
-			{
-				return BadRequest(new { mensagem = ex.Message });
-			}
-		}
+            try
+            {
+                await _service.DeletarAsync(id, cancellationToken);
+                return NoContent();
+            }
+            catch (DomainException ex)
+            {
+                return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao excluir equipe." });
+            }
+        }
     }
 }

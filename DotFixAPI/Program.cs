@@ -51,6 +51,7 @@ builder.Services.AddDbContext<DotFixContext>(options =>
 // REPOSITORY
 builder.Services.AddScoped<IEquipeRepository, EquipeRepository>();
 builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
+builder.Services.AddScoped<IFuncionarioRepository, FuncionarioRepository>();
 builder.Services.AddScoped<IStatusEquipeRepository, StatusEquipeRepository>();
 builder.Services.AddScoped<ISedeDaEmpresaRepository, SedeDaEmpresaRepository>();
 builder.Services.AddScoped<ITipoFuncionarioRepository, TipoFuncionarioRepository>();
@@ -59,6 +60,7 @@ builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoReposi
 // SERVICE
 builder.Services.AddScoped<EquipeService>();
 builder.Services.AddScoped<AgendamentoService>();
+builder.Services.AddScoped<FuncionarioService>();
 
 var app = builder.Build();
 

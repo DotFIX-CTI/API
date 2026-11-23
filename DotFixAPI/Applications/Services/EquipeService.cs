@@ -1,5 +1,5 @@
 ﻿using DotFixAPI.Domains;
-using DotFixAPI.DTOs.EquipeDto;
+using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
 using DotFixAPI.Interfaces;
 
@@ -10,19 +10,49 @@ namespace DotFixAPI.Applications.Services
         private readonly IEquipeRepository _repository;
 
         public EquipeService(IEquipeRepository repository)
-        { 
+        {
             _repository = repository;
         }
 
-        public List<LerEquipeDto> Listar()
+        // DTO
+        private static LerEquipeDto MapearParaLerDto(Equipe equipe)
         {
-            var equipes = _repository.Listar();
-            return equipes.Select(e => MapearParaLerDto(e)).ToList();
+            return new LerEquipeDto
+            {
+                EquipeID = equipe.EquipeID,
+                NomeEquipe = equipe.NomeEquipe,
+                Latitude = equipe.Latitude,
+                Longitude = equipe.Longitude,
+                EnderecoAtual = "Rua Salgado de Castro, 46 - Centro (Sede)",
+                StatusEquipe = equipe.StatusEquipe is null
+                    ? null
+                    : new StatusEquipeDto
+                    {
+                        StatusEquipeID = equipe.StatusEquipe.StatusEquipeID,
+                        NomeStatus = equipe.StatusEquipe.NomeStatus
+                    },
+                Funcionarios = equipe.Funcionario?
+                    .Select(f => new FuncionarioResumoDto
+                    {
+                        FuncionarioID = f.FuncionarioID,
+                        Nome = f.Nome,
+                        Email = f.Email
+                    })
+                    .ToList() ?? new List<FuncionarioResumoDto>()
+            };
         }
 
-        public LerEquipeDto ObterPorId(int id)
-        { 
-            var equipe = _repository.ObterPorId(id);
+        // GET
+        public async Task<List<LerEquipeDto>> ListarAsync(CancellationToken cancellationToken = default)
+        {
+            List<Equipe> equipes = await _repository.ListarAsync(cancellationToken);
+            return equipes.Select(MapearParaLerDto).ToList();
+        }
+
+        // GET - ID
+        public async Task<LerEquipeDto> ObterPorIdAsync(int id, CancellationToken cancellationToken = default)
+        {
+            Equipe? equipe = await _repository.ObterPorIdAsync(id, cancellationToken);
             if (equipe == null)
             {
                 throw new DomainException("Equipe não encontrada");
@@ -31,31 +61,33 @@ namespace DotFixAPI.Applications.Services
             return MapearParaLerDto(equipe);
         }
 
-        public LerEquipeDto Adicionar(CriarEquipeDto dto)
+        // POST
+        public async Task<LerEquipeDto> AdicionarAsync(CriarEquipeDto dto, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(dto.NomeEquipe))
             {
                 throw new DomainException("O nome da equipe é obrigatório");
             }
 
+            // Se quiser usar as coordenadas do DTO quando informadas, ajuste conforme sua regra
             var novaEquipe = new Equipe
             {
                 NomeEquipe = dto.NomeEquipe,
-                Latitude = -23.68395m,
-                Longitude = -46.61802m,
-                StatusEquipeID = dto.StatusEquipeID,
+                Latitude = dto.Latitude != 0 ? dto.Latitude : -23.68395m,
+                Longitude = dto.Longitude != 0 ? dto.Longitude : -46.61802m,
+                StatusEquipeID = dto.StatusEquipeID
             };
 
-            _repository.Adicionar(novaEquipe);
+            await _repository.AdicionarAsync(novaEquipe, cancellationToken);
 
-            var equipeCriada = _repository.ObterPorId(novaEquipe.EquipeID);
+            Equipe? equipeCriada = await _repository.ObterPorIdAsync(novaEquipe.EquipeID, cancellationToken);
             return MapearParaLerDto(equipeCriada!);
         }
 
-        public LerEquipeDto Atualizar(int id, AtualizarEquipeDto dto)
+        // PUT
+        public async Task<LerEquipeDto> AtualizarAsync(int id, AtualizarEquipeDto dto, CancellationToken cancellationToken = default)
         {
-            var equipe = _repository.ObterPorId(id);
-
+            Equipe? equipe = await _repository.ObterPorIdAsync(id, cancellationToken);
             if (equipe == null)
             {
                 throw new DomainException("Equipe não encontrada");
@@ -67,18 +99,20 @@ namespace DotFixAPI.Applications.Services
             }
 
             equipe.NomeEquipe = dto.NomeEquipe;
+            equipe.Latitude = dto.Latitude;
+            equipe.Longitude = dto.Longitude;
             equipe.StatusEquipeID = dto.StatusEquipeID;
 
-            _repository.Atualizar(equipe);
+            await _repository.AtualizarAsync(equipe, cancellationToken);
 
-            var equipeAtualizada = _repository.ObterPorId(id);
+            Equipe? equipeAtualizada = await _repository.ObterPorIdAsync(id, cancellationToken);
             return MapearParaLerDto(equipeAtualizada!);
         }
 
-        public void Deletar(int id)
+        // DELETE
+        public async Task DeletarAsync(int id, CancellationToken cancellationToken = default)
         {
-            var equipe = _repository.ObterPorId(id);
-
+            Equipe? equipe = await _repository.ObterPorIdAsync(id, cancellationToken);
             if (equipe == null)
             {
                 throw new DomainException("Equipe não encontrada");
@@ -89,31 +123,7 @@ namespace DotFixAPI.Applications.Services
                 throw new DomainException("Não é possível excluir uma equipe que possui funcionários vinculados");
             }
 
-            _repository.Deletar(equipe);
-        }
-
-        private static LerEquipeDto MapearParaLerDto(Equipe equipe)
-        {
-            return new LerEquipeDto
-            {
-                EquipeID = equipe.EquipeID,
-                NomeEquipe = equipe.NomeEquipe,
-                Latitude = equipe.Latitude,
-                Longitude = equipe.Longitude,
-                StatusEquipeID = equipe.StatusEquipeID,
-                NomeStatus = equipe.StatusEquipe?.NomeStatus,
-
-                EnderecoAtual = "Rua Salgado de Castro, 46 - Centro (Sede)",
-
-                Funcionarios = equipe.Funcionario != null
-                    ? equipe.Funcionario.Select(f => new FuncionarioResumoDto
-                    {
-                        FunionarioID = f.FuncionarioID,
-                        Nome = f.Nome,
-                        Email = f.Email
-                    }).ToList()
-                    : new List<FuncionarioResumoDto>()
-            };
+            await _repository.DeletarAsync(equipe, cancellationToken);
         }
     }
 }

@@ -4,6 +4,7 @@ namespace DotFixAPI.Interfaces
 {
     public interface IAgendamentoRepository
     {
-        public List<Agendamento> Listar();
+        // GET
+        Task<List<Agendamento>> ListarAsync(CancellationToken cancellationToken = default);
     }
 }

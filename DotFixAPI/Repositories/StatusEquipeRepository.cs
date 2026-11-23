@@ -1,6 +1,7 @@
 ﻿using DotFixAPI.Contexts;
 using DotFixAPI.Domains;
 using DotFixAPI.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace DotFixAPI.Repositories
 {
@@ -13,10 +14,10 @@ namespace DotFixAPI.Repositories
             _context = context;
         }
 
-        public List<StatusEquipe> Listar()
+        // GET
+        public async Task<List<StatusEquipe>> ListarAsync(CancellationToken cancellationToken = default)
         {
-            return _context.StatusEquipe.ToList();
+            return await _context.StatusEquipe.ToListAsync(cancellationToken);
         }
-
     }
 }

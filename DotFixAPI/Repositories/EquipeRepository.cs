@@ -10,42 +10,48 @@ namespace DotFixAPI.Repositories
         private readonly DotFixContext _context;
 
         public EquipeRepository(DotFixContext context)
-        { 
+        {
             _context = context;
         }
 
-        public void Adicionar(Equipe equipe)
+        // GET
+        public async Task<List<Equipe>> ListarAsync(CancellationToken cancellationToken = default)
         {
-            _context.Equipe.Add(equipe);
-            _context.SaveChanges();
-        }
-
-        public void Atualizar(Equipe equipe)
-        {
-            _context.Equipe.Update(equipe);
-            _context.SaveChanges();
-        }
-
-        public void Deletar(Equipe equipe)
-        {
-            _context.Equipe.Remove(equipe);
-            _context.SaveChanges();
-        }
-
-        public List<Equipe> Listar()
-        {
-            return _context.Equipe
+            return await _context.Equipe
                 .Include(e => e.Funcionario)
                 .Include(e => e.StatusEquipe)
-                .ToList();
+                .ToListAsync(cancellationToken);
         }
 
-        public Equipe? ObterPorId(int id)
+        // GET - ID
+
+        public async Task<Equipe?> ObterPorIdAsync(int id, CancellationToken cancellationToken = default)
         {
-            return _context.Equipe
-                    .Include(e => e.Funcionario)
-					.Include(e => e.StatusEquipe)
-					.FirstOrDefault(e => e.EquipeID == id);
+            return await _context.Equipe
+                .Include(e => e.Funcionario)
+                .Include(e => e.StatusEquipe)
+                .FirstOrDefaultAsync(e => e.EquipeID == id, cancellationToken);
+        }
+
+        // POST
+        public async Task AdicionarAsync(Equipe equipe, CancellationToken cancellationToken = default)
+        {
+            await _context.Equipe.AddAsync(equipe, cancellationToken);
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+
+        // PUT
+        public async Task AtualizarAsync(Equipe equipe, CancellationToken cancellationToken = default)
+        {
+            _context.Equipe.Update(equipe);
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+
+        // DELETE
+        public async Task DeletarAsync(Equipe equipe, CancellationToken cancellationToken = default)
+        {
+            _context.Equipe.Remove(equipe);
+            await _context.SaveChangesAsync(cancellationToken);
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using DotFixAPI.Domains;
-using DotFixAPI.DTOs.AgendamentoDTO;
+using DotFixAPI.DTOs;
 using DotFixAPI.Interfaces;
 using System.Globalization;
 
@@ -13,16 +13,11 @@ namespace DotFixAPI.Applications.Services
         {
             _repository = repository;
         }
-
-        public List<LerAgendamentoDto> Listar()
-        {
-            var agendamentos = _repository.Listar();
-            return agendamentos.Select(a => MapearParaLerDto(a)).ToList();
-        }
-
+        
+        // DTO
         private static LerAgendamentoDto MapearParaLerDto(Agendamento agendamento)
         {
-            var equipes = new List<EquipeResumoDto>();
+            List<EquipeResumoDto> equipes = new();
 
             if (agendamento.Equipe != null)
             {
@@ -52,8 +47,21 @@ namespace DotFixAPI.Applications.Services
                 Latitude = agendamento.Latitude.ToString(CultureInfo.InvariantCulture),
                 Longitude = agendamento.Longitude.ToString(CultureInfo.InvariantCulture),
                 Equipe = equipes,
-                StatusAgendamentoID = agendamento.StatusAgendamentoID
+                StatusAgendamento = agendamento.StatusAgendamento is null
+                    ? null!
+                    : new StatusAgendamentoDto
+                    {
+                        StatusAgendamentoID = agendamento.StatusAgendamento.StatusAgendamentoID,
+                        NomeStatus = agendamento.StatusAgendamento.NomeStatus
+                    }
             };
+        }
+
+        // GET
+        public async Task<List<LerAgendamentoDto>> ListarAsync(CancellationToken cancellationToken = default)
+        {
+            List<Agendamento> agendamentos = await _repository.ListarAsync(cancellationToken);
+            return agendamentos.Select(MapearParaLerDto).ToList();
         }
     }
 }

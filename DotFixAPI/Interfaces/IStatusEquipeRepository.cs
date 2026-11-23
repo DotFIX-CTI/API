@@ -4,6 +4,7 @@ namespace DotFixAPI.Interfaces
 {
     public interface IStatusEquipeRepository
     {
-        List<StatusEquipe> Listar();
+        // GET
+        Task<List<StatusEquipe>> ListarAsync(CancellationToken cancellationToken = default);
     }
 }

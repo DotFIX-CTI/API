@@ -4,6 +4,7 @@ namespace DotFixAPI.Interfaces
 {
     public interface ISedeDaEmpresaRepository
     {
-        public List<SedeDaEmpresa> Listar();
+        // GET
+        Task<List<SedeDaEmpresa>> ListarAsync(CancellationToken cancellationToken = default);
     }
 }

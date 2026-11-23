@@ -14,12 +14,13 @@ namespace DotFixAPI.Repositories
             _context = context;
         }
 
-        public List<Agendamento> Listar()
+        // GET
+        public async Task<List<Agendamento>> ListarAsync(CancellationToken cancellationToken = default)
         {
-            return _context.Agendamento
-                .Include(e => e.Equipe)
-                .Include(e => e.StatusAgendamento)
-                .ToList();
+            return await _context.Agendamento
+                .Include(a => a.Equipe)
+                .Include(a => a.StatusAgendamento)
+                .ToListAsync(cancellationToken);
         }
     }
 }
