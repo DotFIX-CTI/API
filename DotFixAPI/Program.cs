@@ -1,13 +1,9 @@
-using System.Reflection;
-using System.Text;
 using DotFixAPI.Applications.Services;
 using DotFixAPI.Contexts;
 using DotFixAPI.Interfaces;
 using DotFixAPI.Repositories;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
