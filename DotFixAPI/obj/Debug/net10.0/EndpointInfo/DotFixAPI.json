@@ -5,6 +5,44 @@
     "version": "1.0"
   },
   "paths": {
+    "/api/Agendamento": {
+      "get": {
+        "tags": [
+          "Agendamento"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LerAgendamentoDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LerAgendamentoDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LerAgendamentoDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Equipe": {
       "get": {
         "tags": [
@@ -207,6 +245,305 @@
         }
       }
     },
+    "/api/Funcionario": {
+      "get": {
+        "tags": [
+          "Funcionario"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LerFuncionarioDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LerFuncionarioDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LerFuncionarioDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Funcionario"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "Email",
+                  "Nome",
+                  "Senha"
+                ],
+                "type": "object",
+                "properties": {
+                  "Nome": {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  "Email": {
+                    "maxLength": 150,
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "Senha": {
+                    "maxLength": 32,
+                    "minLength": 6,
+                    "type": "string"
+                  },
+                  "Img": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "Nome": {
+                  "style": "form"
+                },
+                "Email": {
+                  "style": "form"
+                },
+                "Senha": {
+                  "style": "form"
+                },
+                "Img": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LerFuncionarioDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LerFuncionarioDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LerFuncionarioDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Funcionario/{id}": {
+      "get": {
+        "tags": [
+          "Funcionario"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LerFuncionarioDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LerFuncionarioDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LerFuncionarioDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Funcionario"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "Email",
+                  "Nome"
+                ],
+                "type": "object",
+                "properties": {
+                  "Nome": {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  "Email": {
+                    "maxLength": 150,
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "ImgUrl": {
+                    "type": "string"
+                  },
+                  "Img": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "Nome": {
+                  "style": "form"
+                },
+                "Email": {
+                  "style": "form"
+                },
+                "ImgUrl": {
+                  "style": "form"
+                },
+                "Img": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LerFuncionarioDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LerFuncionarioDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LerFuncionarioDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Funcionario"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Funcionario/senha/{id}": {
+      "patch": {
+        "tags": [
+          "Funcionario"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarSenhaDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarSenhaDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizarSenhaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/SedeDaEmpresa": {
       "get": {
         "tags": [
@@ -220,7 +557,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/SedeDaEmpresa"
+                    "$ref": "#/components/schemas/SedeDaEmpresaDto"
                   }
                 }
               },
@@ -228,7 +565,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/SedeDaEmpresa"
+                    "$ref": "#/components/schemas/SedeDaEmpresaDto"
                   }
                 }
               },
@@ -236,7 +573,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/SedeDaEmpresa"
+                    "$ref": "#/components/schemas/SedeDaEmpresaDto"
                   }
                 }
               }
@@ -258,7 +595,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/StatusAgendamento"
+                    "$ref": "#/components/schemas/StatusAgendamentoDto"
                   }
                 }
               },
@@ -266,7 +603,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/StatusAgendamento"
+                    "$ref": "#/components/schemas/StatusAgendamentoDto"
                   }
                 }
               },
@@ -274,7 +611,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/StatusAgendamento"
+                    "$ref": "#/components/schemas/StatusAgendamentoDto"
                   }
                 }
               }
@@ -296,7 +633,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/StatusEquipe"
+                    "$ref": "#/components/schemas/StatusEquipeDto"
                   }
                 }
               },
@@ -304,7 +641,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/StatusEquipe"
+                    "$ref": "#/components/schemas/StatusEquipeDto"
                   }
                 }
               },
@@ -312,7 +649,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/StatusEquipe"
+                    "$ref": "#/components/schemas/StatusEquipeDto"
                   }
                 }
               }
@@ -334,7 +671,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/TipoFuncionario"
+                    "$ref": "#/components/schemas/TipoFuncionarioDto"
                   }
                 }
               },
@@ -342,7 +679,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/TipoFuncionario"
+                    "$ref": "#/components/schemas/TipoFuncionarioDto"
                   }
                 }
               },
@@ -350,7 +687,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/TipoFuncionario"
+                    "$ref": "#/components/schemas/TipoFuncionarioDto"
                   }
                 }
               }
@@ -362,7 +699,117 @@
   },
   "components": {
     "schemas": {
-      "Agendamento": {
+      "AtualizarEquipeDto": {
+        "required": [
+          "nomeEquipe"
+        ],
+        "type": "object",
+        "properties": {
+          "nomeEquipe": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number",
+            "format": "double"
+          },
+          "statusEquipeID": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AtualizarSenhaDto": {
+        "required": [
+          "senha"
+        ],
+        "type": "object",
+        "properties": {
+          "senha": {
+            "maxLength": 32,
+            "minLength": 6,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CriarEquipeDto": {
+        "required": [
+          "nomeEquipe"
+        ],
+        "type": "object",
+        "properties": {
+          "nomeEquipe": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "type": "number",
+            "format": "double"
+          },
+          "statusEquipeID": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EquipeResumoDto": {
+        "type": "object",
+        "properties": {
+          "equipeID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomeEquipe": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FuncionarioResumoDto": {
+        "type": "object",
+        "properties": {
+          "funcionarioID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LerAgendamentoDto": {
         "type": "object",
         "properties": {
           "agendamentoID": {
@@ -419,172 +866,25 @@
           },
           "dataAgendamento": {
             "type": "string",
-            "format": "date-time"
+            "nullable": true
           },
           "latitude": {
-            "type": "number",
-            "format": "double"
+            "type": "string",
+            "nullable": true
           },
           "longitude": {
-            "type": "number",
-            "format": "double"
-          },
-          "equipeID": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "statusAgendamentoID": {
-            "type": "integer",
-            "format": "int32"
+            "type": "string",
+            "nullable": true
           },
           "equipe": {
-            "$ref": "#/components/schemas/Equipe"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EquipeResumoDto"
+            },
+            "nullable": true
           },
           "statusAgendamento": {
-            "$ref": "#/components/schemas/StatusAgendamento"
-          }
-        },
-        "additionalProperties": false
-      },
-      "AtualizarEquipeDto": {
-        "type": "object",
-        "properties": {
-          "nomeEquipe": {
-            "type": "string",
-            "nullable": true
-          },
-          "latitude": {
-            "type": "number",
-            "format": "double"
-          },
-          "longitude": {
-            "type": "number",
-            "format": "double"
-          },
-          "statusEquipeID": {
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "additionalProperties": false
-      },
-      "CriarEquipeDto": {
-        "type": "object",
-        "properties": {
-          "nomeEquipe": {
-            "type": "string",
-            "nullable": true
-          },
-          "latitude": {
-            "type": "number",
-            "format": "double"
-          },
-          "longitude": {
-            "type": "number",
-            "format": "double"
-          },
-          "statusEquipeID": {
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Equipe": {
-        "type": "object",
-        "properties": {
-          "equipeID": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "nomeEquipe": {
-            "type": "string",
-            "nullable": true
-          },
-          "latitude": {
-            "type": "number",
-            "format": "double"
-          },
-          "longitude": {
-            "type": "number",
-            "format": "double"
-          },
-          "statusEquipeID": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "agendamento": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Agendamento"
-            },
-            "nullable": true
-          },
-          "funcionario": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Funcionario"
-            },
-            "nullable": true
-          },
-          "statusEquipe": {
-            "$ref": "#/components/schemas/StatusEquipe"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Funcionario": {
-        "type": "object",
-        "properties": {
-          "funcionarioID": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "nome": {
-            "type": "string",
-            "nullable": true
-          },
-          "email": {
-            "type": "string",
-            "nullable": true
-          },
-          "senha": {
-            "type": "string",
-            "format": "byte",
-            "nullable": true
-          },
-          "equipeID": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "tipoFuncionarioID": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "equipe": {
-            "$ref": "#/components/schemas/Equipe"
-          },
-          "tipoFuncionario": {
-            "$ref": "#/components/schemas/TipoFuncionario"
-          }
-        },
-        "additionalProperties": false
-      },
-      "FuncionarioResumoDto": {
-        "type": "object",
-        "properties": {
-          "funionarioID": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "nome": {
-            "type": "string",
-            "nullable": true
-          },
-          "email": {
-            "type": "string",
-            "nullable": true
+            "$ref": "#/components/schemas/StatusAgendamentoDto"
           }
         },
         "additionalProperties": false
@@ -608,17 +908,12 @@
             "type": "number",
             "format": "double"
           },
-          "statusEquipeID": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "nomeStatus": {
-            "type": "string",
-            "nullable": true
-          },
           "enderecoAtual": {
             "type": "string",
             "nullable": true
+          },
+          "statusEquipe": {
+            "$ref": "#/components/schemas/StatusEquipeDto"
           },
           "funcionarios": {
             "type": "array",
@@ -630,7 +925,32 @@
         },
         "additionalProperties": false
       },
-      "SedeDaEmpresa": {
+      "LerFuncionarioDto": {
+        "type": "object",
+        "properties": {
+          "funcionarioID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nome": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "imgUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoFuncionario": {
+            "$ref": "#/components/schemas/TipoFuncionarioDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SedeDaEmpresaDto": {
         "type": "object",
         "properties": {
           "sedeDaEmpresaID": {
@@ -672,7 +992,7 @@
         },
         "additionalProperties": false
       },
-      "StatusAgendamento": {
+      "StatusAgendamentoDto": {
         "type": "object",
         "properties": {
           "statusAgendamentoID": {
@@ -682,18 +1002,11 @@
           "nomeStatus": {
             "type": "string",
             "nullable": true
-          },
-          "agendamento": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Agendamento"
-            },
-            "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "StatusEquipe": {
+      "StatusEquipeDto": {
         "type": "object",
         "properties": {
           "statusEquipeID": {
@@ -703,18 +1016,11 @@
           "nomeStatus": {
             "type": "string",
             "nullable": true
-          },
-          "equipe": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Equipe"
-            },
-            "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "TipoFuncionario": {
+      "TipoFuncionarioDto": {
         "type": "object",
         "properties": {
           "tipoFuncionarioID": {
@@ -723,13 +1029,6 @@
           },
           "nomeTipo": {
             "type": "string",
-            "nullable": true
-          },
-          "funcionario": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Funcionario"
-            },
             "nullable": true
           }
         },
@@ -752,7 +1051,13 @@
   ],
   "tags": [
     {
+      "name": "Agendamento"
+    },
+    {
       "name": "Equipe"
+    },
+    {
+      "name": "Funcionario"
     },
     {
       "name": "SedeDaEmpresa"

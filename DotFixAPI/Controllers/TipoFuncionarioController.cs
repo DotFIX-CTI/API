@@ -1,8 +1,7 @@
-﻿using System.Net;
-using DotFixAPI.Domains;
+﻿using DotFixAPI.Domains;
+using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
 using DotFixAPI.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DotFixAPI.Controllers
@@ -14,22 +13,35 @@ namespace DotFixAPI.Controllers
         private readonly ITipoFuncionarioRepository _repository;
 
         public TipoFuncionarioController(ITipoFuncionarioRepository repository)
-        { 
+        {
             _repository = repository;
         }
 
-        [HttpGet]
-        public ActionResult<List<TipoFuncionario>> Listar()
+        [HttpGet] // GET
+        public async Task<ActionResult<List<TipoFuncionarioDto>>> Listar(CancellationToken cancellationToken = default)
         {
-			try
-			{
-				var status = _repository.Listar();
-				return Ok(status);
-			}
-			catch (DomainException ex)
-			{
-				return BadRequest(new { mensagem = ex.Message });       
-			}
-		}
+            try
+            {
+                List<TipoFuncionario> tipos = await _repository.ListarAsync(cancellationToken);
+
+                List<TipoFuncionarioDto> resultado = tipos
+                    .Select(t => new TipoFuncionarioDto
+                    {
+                        TipoFuncionarioID = t.TipoFuncionarioID,
+                        NomeTipo = t.NomeTipo
+                    })
+                    .ToList();
+
+                return Ok(resultado);
+            }
+            catch (DomainException ex)
+            {
+                return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao listar tipos de funcionário." });
+            }
+        }
     }
 }

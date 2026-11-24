@@ -1,5 +1,25 @@
 [
   {
+    "ContainingType": "DotFixAPI.Controllers.AgendamentoController",
+    "Method": "Listar",
+    "RelativePath": "api/Agendamento",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.LerAgendamentoDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "DotFixAPI.Controllers.EquipeController",
     "Method": "Listar",
     "RelativePath": "api/Equipe",
@@ -9,7 +29,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.EquipeDto.LerEquipeDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.LerEquipeDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -29,13 +49,13 @@
     "Parameters": [
       {
         "Name": "equipeDto",
-        "Type": "DotFixAPI.DTOs.EquipeDto.CriarEquipeDto",
+        "Type": "DotFixAPI.DTOs.CriarEquipeDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "DotFixAPI.DTOs.EquipeDto.LerEquipeDto",
+        "Type": "DotFixAPI.DTOs.LerEquipeDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -61,7 +81,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "DotFixAPI.DTOs.EquipeDto.LerEquipeDto",
+        "Type": "DotFixAPI.DTOs.LerEquipeDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -86,13 +106,13 @@
       },
       {
         "Name": "dto",
-        "Type": "DotFixAPI.DTOs.EquipeDto.AtualizarEquipeDto",
+        "Type": "DotFixAPI.DTOs.AtualizarEquipeDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "DotFixAPI.DTOs.EquipeDto.LerEquipeDto",
+        "Type": "DotFixAPI.DTOs.LerEquipeDto",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -119,6 +139,176 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "DotFixAPI.Controllers.FuncionarioController",
+    "Method": "Listar",
+    "RelativePath": "api/Funcionario",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.LerFuncionarioDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.FuncionarioController",
+    "Method": "Adicionar",
+    "RelativePath": "api/Funcionario",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Nome",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Email",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Senha",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Img",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DotFixAPI.DTOs.LerFuncionarioDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.FuncionarioController",
+    "Method": "ObterPorId",
+    "RelativePath": "api/Funcionario/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DotFixAPI.DTOs.LerFuncionarioDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.FuncionarioController",
+    "Method": "Atualizar",
+    "RelativePath": "api/Funcionario/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "Nome",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Email",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "ImgUrl",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Img",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DotFixAPI.DTOs.LerFuncionarioDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.FuncionarioController",
+    "Method": "Remover",
+    "RelativePath": "api/Funcionario/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.FuncionarioController",
+    "Method": "AtualizarSenha",
+    "RelativePath": "api/Funcionario/senha/{id}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "atualizarDto",
+        "Type": "DotFixAPI.DTOs.AtualizarSenhaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "DotFixAPI.Controllers.SedeDaEmpresaController",
     "Method": "Listar",
     "RelativePath": "api/SedeDaEmpresa",
@@ -128,7 +318,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.Domains.SedeDaEmpresa, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.SedeDaEmpresaDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -148,7 +338,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.Domains.StatusAgendamento, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.StatusAgendamentoDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -168,7 +358,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.Domains.StatusEquipe, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.StatusEquipeDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -188,7 +378,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.Domains.TipoFuncionario, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.TipoFuncionarioDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

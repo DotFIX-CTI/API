@@ -1,12 +1,9 @@
 ﻿using DotFixAPI.Domains;
+using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
 using DotFixAPI.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-/// GET api/StatusEquipe
-/// <summary>
-/// Lista os itens de StatusEquipe
-/// </summary>
+
 namespace DotFixAPI.Controllers
 {
     [Route("api/[controller]")]
@@ -15,22 +12,35 @@ namespace DotFixAPI.Controllers
     {
         private readonly IStatusEquipeRepository _repository;
 
-        public StatusEquipeController(IStatusEquipeRepository repository) 
-        { 
+        public StatusEquipeController(IStatusEquipeRepository repository)
+        {
             _repository = repository;
         }
 
-        [HttpGet]
-        public ActionResult<List<StatusEquipe>> Listar()
+        [HttpGet] // GET
+        public async Task<ActionResult<List<StatusEquipeDto>>> Listar(CancellationToken cancellationToken = default)
         {
             try
             {
-                var status = _repository.Listar();
-                return Ok(status);
+                List<StatusEquipe> statusList = await _repository.ListarAsync(cancellationToken);
+
+                List<StatusEquipeDto> resultado = statusList
+                    .Select(s => new StatusEquipeDto
+                    {
+                        StatusEquipeID = s.StatusEquipeID,
+                        NomeStatus = s.NomeStatus
+                    })
+                    .ToList();
+
+                return Ok(resultado);
             }
             catch (DomainException ex)
             {
                 return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao listar status da equipe." });
             }
         }
     }

@@ -13,6 +13,8 @@ public partial class Funcionario
 
     public byte[] Senha { get; set; } = null!;
 
+    public byte[]? Imagem { get; set; }
+
     public int? EquipeID { get; set; }
 
     public int TipoFuncionarioID { get; set; }

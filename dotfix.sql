@@ -1,5 +1,20 @@
-CREATE DATABASE DotFix
-USE DotFix
+-- Drop seguro derrubando conexões ativas
+USE master;
+GO
+
+IF EXISTS (SELECT name FROM sys.databases WHERE name = N'DotFix')
+BEGIN
+    ALTER DATABASE DotFix SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE DotFix;
+END
+GO
+--
+
+CREATE DATABASE DotFix;
+GO
+
+USE DotFix;
+GO
 
 CREATE TABLE StatusEquipe(
 	StatusEquipeID INT PRIMARY KEY IDENTITY,
@@ -35,6 +50,7 @@ CREATE TABLE Funcionario(
 	Nome VARCHAR(100) NOT NULL,
 	Email VARCHAR(150) NOT NULL,
 	Senha VARBINARY(32) NOT NULL,
+	Imagem VARBINARY(MAX) NULL,
 	EquipeID INT,
 	TipoFuncionarioID INT NOT NULL,
 
@@ -79,34 +95,4 @@ CREATE TABLE Agendamento(
 	CONSTRAINT FK_Agendamento_EquipeID FOREIGN KEY (EquipeID) REFERENCES Equipe(EquipeID),
 	CONSTRAINT FK_Agendamento_StatusAgendamentoID FOREIGN KEY (StatusAgendamentoID) REFERENCES StatusAgendamento(StatusAgendamentoID)
 );
-GO
-
-INSERT INTO StatusEquipe(NomeStatus) VALUES
-('Livre'),
-('Ocupado')
-GO
-
-INSERT INTO TipoFuncionario(NomeTipo) VALUES
-('Tecnico'),
-('Colaborador')
-GO
-
-INSERT INTO StatusAgendamento(NomeStatus) VALUES
-('Pendente'),
-('Concluido'),
-('Atrasado'),
-('Cancelado')
-GO
-
-INSERT INTO Equipe(NomeEquipe, Latitude, Longitude, StatusEquipeID) VALUES
-('Alpha', -23.68395, -46.61802, 1)
-GO
-
-INSERT INTO Funcionario(Nome, Email, Senha, EquipeID, TipoFuncionarioID) VALUES
-('Diego', 'diego@email.com', HASHBYTES('SHA2_256', '123'), 1, 1),
-('Guilherme', 'guimolina@email.com', HASHBYTES('SHA2_256', '123'), 1, 2)
-GO
-
-INSERT INTO SedeDaEmpresa(CEP, Numero, Logradouro, Bairro, Cidade, Estado, Latitude, Longitude) VALUES
-('09920-690', '46', 'Rua Salgado de Castro', 'Centro', 'Diadema', 'São Paulo', -23.68395, -46.61802)
 GO
