@@ -56,11 +56,15 @@ builder.Services.AddScoped<IStatusEquipeRepository, StatusEquipeRepository>();
 builder.Services.AddScoped<ISedeDaEmpresaRepository, SedeDaEmpresaRepository>();
 builder.Services.AddScoped<ITipoFuncionarioRepository, TipoFuncionarioRepository>();
 builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoRepository>();
+builder.Services.AddHttpClient<IGeolocalizacaoService, GeolocalizacaoService>();
+builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
+
 
 // SERVICE
 builder.Services.AddScoped<EquipeService>();
 builder.Services.AddScoped<AgendamentoService>();
 builder.Services.AddScoped<FuncionarioService>();
+builder.Services.AddScoped<AgendamentoService>();
 
 var app = builder.Build();
 
