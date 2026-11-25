@@ -27,7 +27,11 @@ namespace DotFixAPI.Controllers
             }
             catch (DomainException ex)
             {
-                return BadRequest(ex.Message);
+                return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao realizar autenticação." });
             }
         }
     }

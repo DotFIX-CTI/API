@@ -231,7 +231,7 @@ namespace DotFixAPI.Applications.Services
 				Longitude = coords.Longitude,
 				EquipeID = dto.EquipeID,
 				DataAgendamento = dto.DataAgendamento,
-				StatusAgendamentoID = 1 // 1 = Pendente
+				StatusAgendamentoID = 2 // 2 = Pendente (1 = Concluído, 2 = Pendente, 3 = Atrasado, 4 = Cancelado)
 			};
 
 			// 5. Salva no banco e retorna o DTO mapeado com os dados completos (Equipe e Status)

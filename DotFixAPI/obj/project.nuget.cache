@@ -1,10 +1,6 @@
 {
   "version": 2,
-<<<<<<< HEAD
   "dgSpecHash": "5qD9+3abFIM=",
-=======
-  "dgSpecHash": "qOFJhPofcdQ=",
->>>>>>> 2434bb76f8c48b28afd91ff68725ecfa39dc4f98
   "success": true,
   "projectFilePath": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DotFixAPI.csproj",
   "expectedPackageFiles": [

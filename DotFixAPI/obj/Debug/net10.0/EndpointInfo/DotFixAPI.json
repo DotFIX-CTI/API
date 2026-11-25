@@ -600,6 +600,14 @@
                     "minLength": 6,
                     "type": "string"
                   },
+                  "EquipeID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "TipoFuncionarioID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
                   "Img": {
                     "type": "string",
                     "format": "binary"
@@ -614,6 +622,12 @@
                   "style": "form"
                 },
                 "Senha": {
+                  "style": "form"
+                },
+                "EquipeID": {
+                  "style": "form"
+                },
+                "TipoFuncionarioID": {
                   "style": "form"
                 },
                 "Img": {
@@ -720,12 +734,23 @@
                     "type": "string",
                     "format": "email"
                   },
+                  "EquipeID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "TipoFuncionarioID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
                   "ImgUrl": {
                     "type": "string"
                   },
                   "Img": {
                     "type": "string",
                     "format": "binary"
+                  },
+                  "RemoverImagem": {
+                    "type": "boolean"
                   }
                 }
               },
@@ -736,10 +761,19 @@
                 "Email": {
                   "style": "form"
                 },
+                "EquipeID": {
+                  "style": "form"
+                },
+                "TipoFuncionarioID": {
+                  "style": "form"
+                },
                 "ImgUrl": {
                   "style": "form"
                 },
                 "Img": {
+                  "style": "form"
+                },
+                "RemoverImagem": {
                   "style": "form"
                 }
               }
@@ -770,6 +804,52 @@
         }
       },
       "delete": {
+        "tags": [
+          "Funcionario"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Funcionario/{id}/imagem": {
+      "get": {
+        "tags": [
+          "Funcionario"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Funcionario/imagem/{id}": {
+      "get": {
         "tags": [
           "Funcionario"
         ],
@@ -1297,6 +1377,13 @@
           "email": {
             "type": "string",
             "nullable": true
+          },
+          "imgUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoFuncionario": {
+            "$ref": "#/components/schemas/TipoFuncionarioDto"
           }
         },
         "additionalProperties": false
@@ -1431,6 +1518,14 @@
           "imgUrl": {
             "type": "string",
             "nullable": true
+          },
+          "equipeID": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "equipe": {
+            "$ref": "#/components/schemas/EquipeResumoDto"
           },
           "tipoFuncionario": {
             "$ref": "#/components/schemas/TipoFuncionarioDto"
@@ -1586,6 +1681,9 @@
           "token": {
             "type": "string",
             "nullable": true
+          },
+          "usuario": {
+            "$ref": "#/components/schemas/LerFuncionarioDto"
           }
         },
         "additionalProperties": false

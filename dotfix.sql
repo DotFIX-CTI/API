@@ -24,7 +24,7 @@ GO
 
 CREATE TABLE TipoFuncionario(
 	TipoFuncionarioID INT PRIMARY KEY IDENTITY,
-	NomeTipo VARCHAR(50) NOT NULL
+	NomeTipo VARCHAR(30) NOT NULL
 );
 GO
 

@@ -27,6 +27,8 @@ namespace DotFixAPI.DTOs
         public int FuncionarioID { get; set; }
         public string Nome { get; set; } = null!;
         public string Email { get; set; } = null!;
+        public string? ImgUrl { get; set; }
+        public TipoFuncionarioDto? TipoFuncionario { get; set; }
     }
 
     // POST    

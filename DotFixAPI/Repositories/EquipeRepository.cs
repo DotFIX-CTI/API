@@ -19,6 +19,7 @@ namespace DotFixAPI.Repositories
         {
             return await _context.Equipe
                 .Include(e => e.Funcionario)
+                    .ThenInclude(f => f.TipoFuncionario)
                 .Include(e => e.StatusEquipe)
                 .ToListAsync(cancellationToken);
         }
@@ -29,6 +30,7 @@ namespace DotFixAPI.Repositories
         {
             return await _context.Equipe
                 .Include(e => e.Funcionario)
+                    .ThenInclude(f => f.TipoFuncionario)
                 .Include(e => e.StatusEquipe)
                 .FirstOrDefaultAsync(e => e.EquipeID == id, cancellationToken);
         }

@@ -30,6 +30,7 @@ namespace DotFixAPI.Repositories
         {
             return await _context.Funcionario
                 .Include(f => f.TipoFuncionario)
+                .Include(f => f.Equipe)
                 .ToListAsync(cancellationToken);
         }
 
@@ -38,6 +39,7 @@ namespace DotFixAPI.Repositories
         {
             return await _context.Funcionario
                 .Include(f => f.TipoFuncionario)
+                .Include(f => f.Equipe)
                 .FirstOrDefaultAsync(f => f.FuncionarioID == id, cancellationToken);
         }
 
@@ -45,6 +47,8 @@ namespace DotFixAPI.Repositories
         public async Task<Funcionario?> ObterPorNomeAsync(string nome, CancellationToken cancellationToken = default)
         {
             return await _context.Funcionario
+                .Include(f => f.TipoFuncionario)
+                .Include(f => f.Equipe)
                 .FirstOrDefaultAsync(varAux => varAux.Nome == nome, cancellationToken);
         }
 
@@ -53,6 +57,7 @@ namespace DotFixAPI.Repositories
         {
             return await _context.Funcionario
                 .Include(f => f.TipoFuncionario)
+                .Include(f => f.Equipe)
                 .FirstOrDefaultAsync(f => f.Email == email, cancellationToken);
         }
 

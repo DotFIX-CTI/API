@@ -45,7 +45,11 @@ namespace DotFixAPI.Applications.Services
 
             var token = _tokenJwt.GerarToken(funcionario);
 
-            return new TokenDto { Token = token };
+            return new TokenDto
+            {
+                Token = token,
+                Usuario = FuncionarioService.LerDto(funcionario)
+            };
         }
     }
 }

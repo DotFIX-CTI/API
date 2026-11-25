@@ -9,6 +9,8 @@ namespace DotFixAPI.DTOs
         public string Nome { get; set; } = null!;
         public string Email { get; set; } = null!;
         public string? ImgUrl { get; set; }
+        public int? EquipeID { get; set; }
+        public EquipeResumoDto? Equipe { get; set; }
         public TipoFuncionarioDto? TipoFuncionario { get; set; }
     }
 
@@ -35,6 +37,9 @@ namespace DotFixAPI.DTOs
         [StringLength(32, MinimumLength = 6, ErrorMessage = "A senha deve ter entre 6 e 32 caracteres.")]
         public string Senha { get; set; } = null!;
 
+        public int? EquipeID { get; set; }
+        public int? TipoFuncionarioID { get; set; }
+
         public IFormFile? Img { get; set; }
     }
 
@@ -50,8 +55,12 @@ namespace DotFixAPI.DTOs
         [EmailAddress(ErrorMessage = "E-mail inválido!")]
         public string Email { get; set; } = null!;
 
+        public int? EquipeID { get; set; }
+        public int? TipoFuncionarioID { get; set; }
+
         public string? ImgUrl { get; set; }
         public IFormFile? Img { get; set; }
+        public bool RemoverImagem { get; set; } = false;
     }
 
     // PATCH
