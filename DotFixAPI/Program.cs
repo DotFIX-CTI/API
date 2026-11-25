@@ -1,11 +1,16 @@
+using DotFixAPI.Applications.Autenticacao;
 using DotFixAPI.Applications.Services;
 using DotFixAPI.Contexts;
 using DotFixAPI.Interfaces;
 using DotFixAPI.Repositories;
-using Microsoft.OpenApi;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
+
+//JWT
+builder.Services.AddScoped<GeradorTokenJwt>();
+builder.Services.AddScoped<AutenticacaoService>();
 
 // Add services to the container.
 builder.Services.AddControllers();
@@ -53,18 +58,16 @@ builder.Services.AddScoped<IEquipeRepository, EquipeRepository>();
 builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
 builder.Services.AddScoped<IFuncionarioRepository, FuncionarioRepository>();
 builder.Services.AddScoped<IStatusEquipeRepository, StatusEquipeRepository>();
+builder.Services.AddHttpClient<IGeolocalizacaoService, GeolocalizacaoService>();
 builder.Services.AddScoped<ISedeDaEmpresaRepository, SedeDaEmpresaRepository>();
 builder.Services.AddScoped<ITipoFuncionarioRepository, TipoFuncionarioRepository>();
 builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoRepository>();
-builder.Services.AddHttpClient<IGeolocalizacaoService, GeolocalizacaoService>();
-builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
 
 
 // SERVICE
 builder.Services.AddScoped<EquipeService>();
 builder.Services.AddScoped<AgendamentoService>();
 builder.Services.AddScoped<FuncionarioService>();
-builder.Services.AddScoped<AgendamentoService>();
 
 var app = builder.Build();
 
