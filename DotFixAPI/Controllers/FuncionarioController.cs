@@ -41,9 +41,8 @@ namespace DotFixAPI.Controllers
             }
         }
 
-        [HttpGet("{id:int}/imagem")] // GET - Imagem por ID
-        [HttpGet("imagem/{id:int}")]
-        [ResponseCache(Duration = 3600, Location = ResponseCacheLocation.Client)]
+        [HttpGet("imagem/{id:int}")] // GET - Imagem por ID
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> ObterImagem(int id, CancellationToken cancellationToken = default)
         {
             try

@@ -28,7 +28,7 @@ namespace DotFixAPI.Applications.Services
                 Nome = funcionario.Nome,
                 Email = funcionario.Email,
                 ImgUrl = funcionario.Imagem != null && funcionario.Imagem.Length > 0
-                    ? $"/api/Funcionario/{funcionario.FuncionarioID}/imagem"
+                    ? $"/api/Funcionario/imagem/{funcionario.FuncionarioID}"
                     : null,
                 EquipeID = funcionario.EquipeID,
                 Equipe = funcionario.Equipe is null

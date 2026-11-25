@@ -487,22 +487,6 @@
   {
     "ContainingType": "DotFixAPI.Controllers.FuncionarioController",
     "Method": "ObterImagem",
-    "RelativePath": "api/Funcionario/{id}/imagem",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Int32",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "DotFixAPI.Controllers.FuncionarioController",
-    "Method": "ObterImagem",
     "RelativePath": "api/Funcionario/imagem/{id}",
     "HttpMethod": "GET",
     "IsController": true,

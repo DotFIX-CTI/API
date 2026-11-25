@@ -825,29 +825,6 @@
         }
       }
     },
-    "/api/Funcionario/{id}/imagem": {
-      "get": {
-        "tags": [
-          "Funcionario"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/api/Funcionario/imagem/{id}": {
       "get": {
         "tags": [

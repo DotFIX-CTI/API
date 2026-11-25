@@ -80,7 +80,20 @@ namespace DotFixAPI.Repositories
         // PUT
         public async Task AtualizarAsync(Funcionario funcionario, CancellationToken cancellationToken = default)
         {
-            _context.Funcionario.Update(funcionario);
+            var existente = await _context.Funcionario
+                .FirstOrDefaultAsync(f => f.FuncionarioID == funcionario.FuncionarioID, cancellationToken);
+
+            if (existente == null)
+                return;
+
+            existente.Nome = funcionario.Nome;
+            existente.Email = funcionario.Email;
+            existente.TipoFuncionarioID = funcionario.TipoFuncionarioID;
+            existente.EquipeID = funcionario.EquipeID;
+            existente.Imagem = funcionario.Imagem;
+
+            _context.Entry(existente).Property(f => f.Imagem).IsModified = true;
+
             await _context.SaveChangesAsync(cancellationToken);
         }
 
