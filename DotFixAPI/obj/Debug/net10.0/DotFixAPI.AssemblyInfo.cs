@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DotFixAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+850f66bca5fdeabfdadc53998134d4893d1c2192")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fb65e91063a96be378785c1a2b99c660466da20a")]
 [assembly: System.Reflection.AssemblyProductAttribute("DotFixAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DotFixAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

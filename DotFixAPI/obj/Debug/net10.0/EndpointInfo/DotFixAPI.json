@@ -1392,18 +1392,6 @@
             "minLength": 0,
             "type": "string"
           },
-          "latitude": {
-            "maximum": 90,
-            "minimum": -90,
-            "type": "number",
-            "format": "double"
-          },
-          "longitude": {
-            "maximum": 180,
-            "minimum": -180,
-            "type": "number",
-            "format": "double"
-          },
           "statusEquipeID": {
             "maximum": 2147483647,
             "minimum": 1,
@@ -1578,18 +1566,6 @@
             "minLength": 0,
             "type": "string"
           },
-          "latitude": {
-            "maximum": 90,
-            "minimum": -90,
-            "type": "number",
-            "format": "double"
-          },
-          "longitude": {
-            "maximum": 180,
-            "minimum": -180,
-            "type": "number",
-            "format": "double"
-          },
           "statusEquipeID": {
             "maximum": 2147483647,
             "minimum": 1,
@@ -1728,14 +1704,6 @@
           "nomeEquipe": {
             "type": "string",
             "nullable": true
-          },
-          "latitude": {
-            "type": "number",
-            "format": "double"
-          },
-          "longitude": {
-            "type": "number",
-            "format": "double"
           },
           "enderecoAtual": {
             "type": "string",

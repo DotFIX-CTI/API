@@ -14,29 +14,31 @@ namespace DotFixAPI.Repositories
             _context = context;
         }
 
-        // GET
-        public async Task<List<Equipe>> ListarAsync(CancellationToken cancellationToken = default)
-        {
-            return await _context.Equipe
-                .Include(e => e.Funcionario)
-                    .ThenInclude(f => f.TipoFuncionario)
-                .Include(e => e.StatusEquipe)
-                .ToListAsync(cancellationToken);
-        }
+		// GET
+		public async Task<List<Equipe>> ListarAsync(CancellationToken cancellationToken = default)
+		{
+			return await _context.Equipe
+				.Include(e => e.Funcionario)
+				.Include(e => e.StatusEquipe)
+				.Include(e => e.Agendamento)
+					.ThenInclude(a => a.StatusAgendamento)
+				.ToListAsync(cancellationToken);
+		}
 
-        // GET - ID
+		// GET - ID
 
-        public async Task<Equipe?> ObterPorIdAsync(int id, CancellationToken cancellationToken = default)
-        {
-            return await _context.Equipe
-                .Include(e => e.Funcionario)
-                    .ThenInclude(f => f.TipoFuncionario)
-                .Include(e => e.StatusEquipe)
-                .FirstOrDefaultAsync(e => e.EquipeID == id, cancellationToken);
-        }
+		public async Task<Equipe?> ObterPorIdAsync(int id, CancellationToken cancellationToken = default)
+		{
+			return await _context.Equipe
+				.Include(e => e.Funcionario)
+				.Include(e => e.StatusEquipe)
+				.Include(e => e.Agendamento)
+					.ThenInclude(a => a.StatusAgendamento)
+				.FirstOrDefaultAsync(e => e.EquipeID == id, cancellationToken);
+		}
 
-        // POST
-        public async Task AdicionarAsync(Equipe equipe, CancellationToken cancellationToken = default)
+		// POST
+		public async Task AdicionarAsync(Equipe equipe, CancellationToken cancellationToken = default)
         {
             await _context.Equipe.AddAsync(equipe, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);

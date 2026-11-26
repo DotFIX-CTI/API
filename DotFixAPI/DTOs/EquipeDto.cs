@@ -7,8 +7,6 @@ namespace DotFixAPI.DTOs
     {
         public int EquipeID { get; set; }
         public string NomeEquipe { get; set; } = null!;
-        public decimal Latitude { get; set; }
-        public decimal Longitude { get; set; }
         public string? EnderecoAtual { get; set; }
         public StatusEquipeDto? StatusEquipe { get; set; }
         public List<FuncionarioResumoDto> Funcionarios { get; set; } = new();
@@ -38,12 +36,6 @@ namespace DotFixAPI.DTOs
         [StringLength(100, ErrorMessage = "É permitido no máximo 100 caracteres.")]
         public string NomeEquipe { get; set; } = null!;
 
-        [Range(-90, 90, ErrorMessage = "Latitude inválida.")]
-        public decimal Latitude { get; set; }
-
-        [Range(-180, 180, ErrorMessage = "Longitude inválida.")]
-        public decimal Longitude { get; set; }
-
         [Range(1, int.MaxValue, ErrorMessage = "Status da equipe inválido.")]
         public int StatusEquipeID { get; set; }
     }
@@ -54,12 +46,6 @@ namespace DotFixAPI.DTOs
         [Required(ErrorMessage = "O nome da equipe é obrigatório!")]
         [StringLength(100, ErrorMessage = "É permitido no máximo 100 caracteres.")]
         public string NomeEquipe { get; set; } = null!;
-
-        [Range(-90, 90, ErrorMessage = "Latitude inválida.")]
-        public decimal Latitude { get; set; }
-
-        [Range(-180, 180, ErrorMessage = "Longitude inválida.")]
-        public decimal Longitude { get; set; }
 
         [Range(1, int.MaxValue, ErrorMessage = "Status da equipe inválido.")]
         public int StatusEquipeID { get; set; }
