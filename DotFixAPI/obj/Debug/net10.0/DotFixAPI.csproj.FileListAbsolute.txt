@@ -343,3 +343,4 @@ C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\DotFixAPI.genruntim
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\ref\DotFixAPI.dll
 C:\Users\46581849820\Desktop\API\DotFixAPI\bin\Debug\net10.0\System.Security.Cryptography.Pkcs.dll
 C:\Users\46581849820\Desktop\API\DotFixAPI\bin\Debug\net10.0\runtimes\win\lib\net10.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

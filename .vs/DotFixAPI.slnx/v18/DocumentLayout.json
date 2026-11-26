@@ -40,7 +40,7 @@
               "RelativeDocumentMoniker": "DotFixAPI\\Program.cs",
               "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Program.cs",
               "RelativeToolTip": "DotFixAPI\\Program.cs",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAowG4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAowGwAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-26T20:10:15.8Z",
               "EditorCaption": ""
@@ -55,8 +55,7 @@
               "RelativeToolTip": "DotFixAPI\\Contexts\\DotFixContext.cs",
               "ViewState": "AgIAABEAAAAAAAAAAAAwwBwAAABHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T20:09:19.442Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T20:09:19.442Z"
             },
             {
               "$type": "Document",
@@ -68,8 +67,7 @@
               "RelativeToolTip": "DotFixAPI\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-26T20:09:52.614Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T20:09:52.614Z"
             },
             {
               "$type": "Document",
@@ -81,8 +79,7 @@
               "RelativeToolTip": "DotFixAPI\\Controllers\\EquipeController.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T20:05:48.666Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T20:05:48.666Z"
             },
             {
               "$type": "Document",
@@ -94,8 +91,7 @@
               "RelativeToolTip": "DotFixAPI\\Controllers\\FuncionarioController.cs",
               "ViewState": "AgIAACkAAAAAAAAAAAAwwDkAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-26T20:03:17.357Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T20:03:17.357Z"
             }
           ]
         }
