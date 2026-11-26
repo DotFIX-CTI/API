@@ -39,6 +39,7 @@ CREATE TABLE Equipe(
 	NomeEquipe VARCHAR(100) NOT NULL,
 	Latitude DECIMAL(10,8) NOT NULL,
 	Longitude DECIMAL(11, 8) NOT NULL,
+	Imagem VARBINARY(MAX) NULL,
 	StatusEquipeID INT NOT NULL,
 
 	CONSTRAINT FK_Equipe_StatusEquipeID FOREIGN KEY (StatusEquipeID) REFERENCES StatusEquipe(StatusEquipeID)
@@ -89,6 +90,7 @@ CREATE TABLE Agendamento(
 	DataAgendamento DATETIME2(0) NOT NULL,
 	Latitude DECIMAL(10, 8) NOT NULL,
 	Longitude DECIMAL(11, 8) NOT NULL,
+	JustificativaReagendamento VARCHAR(MAX) NULL,
 	EquipeID INT NOT NULL,
 	StatusAgendamentoID INT NOT NULL,
 
@@ -96,13 +98,3 @@ CREATE TABLE Agendamento(
 	CONSTRAINT FK_Agendamento_StatusAgendamentoID FOREIGN KEY (StatusAgendamentoID) REFERENCES StatusAgendamento(StatusAgendamentoID)
 );
 GO
-
-ALTER TABLE Agendamento
-ADD JustificativaReagendamento VARCHAR(MAX) NULL;
-GO
-
-INSERT INTO StatusAgendamento (NomeStatus)
-VALUES ('Aguardando Reagendamento');
-GO
-
-SELECT * FROM StatusAgendamento

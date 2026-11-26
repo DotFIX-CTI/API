@@ -335,10 +335,11 @@ C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\staticwebassets.bui
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\staticwebassets.development.json
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\DotFixAPI.csproj.Up2Date
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\DotFixAPI.dll
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\refint\DotFixAPI.dll
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\DotFixAPI.pdb
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\DotFixAPI.genruntimeconfig.cache
 C:\Users\46581849820\Desktop\API\DotFixAPI\obj\Debug\net10.0\ref\DotFixAPI.dll
+C:\Users\46581849820\Desktop\API\DotFixAPI\bin\Debug\net10.0\System.Security.Cryptography.Pkcs.dll
+C:\Users\46581849820\Desktop\API\DotFixAPI\bin\Debug\net10.0\runtimes\win\lib\net10.0\System.Security.Cryptography.Pkcs.dll

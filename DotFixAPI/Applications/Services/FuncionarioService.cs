@@ -2,6 +2,7 @@
 using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
 using DotFixAPI.Interfaces;
+using DotFixAPI.Applications.Conversao;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -16,7 +17,7 @@ namespace DotFixAPI.Applications.Services
             _repository = repository;
         }
 
-        // Tipo de Funcionário Padrão = Técnico
+        // Tipo de Funcionário Padrão = Técnico (1)
         private const int TipoFuncionarioPadraoId = 1;
 
         // DTO
@@ -98,13 +99,7 @@ namespace DotFixAPI.Applications.Services
                 throw new DomainException("Já existe um funcionário com este e-mail.");
             }
 
-            byte[]? imagemBytes = null;
-            if (funcionarioDto.Img is { Length: > 0 })
-            {
-                using var ms = new MemoryStream();
-                await funcionarioDto.Img.CopyToAsync(ms, cancellationToken);
-                imagemBytes = ms.ToArray();
-            }
+            byte[]? imagemBytes = await ImagemByte.LerBytesImagemAsync(funcionarioDto.Img, cancellationToken);
 
             Funcionario funcionario = new Funcionario
             {

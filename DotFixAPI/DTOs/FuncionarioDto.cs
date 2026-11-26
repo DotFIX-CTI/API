@@ -39,7 +39,6 @@ namespace DotFixAPI.DTOs
 
         public int? EquipeID { get; set; }
         public int? TipoFuncionarioID { get; set; }
-
         public IFormFile? Img { get; set; }
     }
 
@@ -57,8 +56,6 @@ namespace DotFixAPI.DTOs
 
         public int? EquipeID { get; set; }
         public int? TipoFuncionarioID { get; set; }
-
-        public string? ImgUrl { get; set; }
         public IFormFile? Img { get; set; }
         public bool RemoverImagem { get; set; } = false;
     }

@@ -13,6 +13,8 @@ public partial class Equipe
 
     public decimal Longitude { get; set; }
 
+    public byte[]? Imagem { get; set; }
+
     public int StatusEquipeID { get; set; }
 
     public virtual ICollection<Agendamento> Agendamento { get; set; } = new List<Agendamento>();

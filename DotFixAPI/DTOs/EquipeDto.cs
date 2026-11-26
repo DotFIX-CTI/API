@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Http;
+using System.ComponentModel.DataAnnotations;
 
 namespace DotFixAPI.DTOs
 {
@@ -7,6 +8,7 @@ namespace DotFixAPI.DTOs
     {
         public int EquipeID { get; set; }
         public string NomeEquipe { get; set; } = null!;
+        public string? ImgUrl { get; set; }
         public string? EnderecoAtual { get; set; }
         public StatusEquipeDto? StatusEquipe { get; set; }
         public List<FuncionarioResumoDto> Funcionarios { get; set; } = new();
@@ -29,7 +31,7 @@ namespace DotFixAPI.DTOs
         public TipoFuncionarioDto? TipoFuncionario { get; set; }
     }
 
-    // POST    
+    // POST
     public class CriarEquipeDto
     {
         [Required(ErrorMessage = "O nome da equipe é obrigatório!")]
@@ -38,6 +40,12 @@ namespace DotFixAPI.DTOs
 
         [Range(1, int.MaxValue, ErrorMessage = "Status da equipe inválido.")]
         public int StatusEquipeID { get; set; }
+
+        [Required(ErrorMessage = "Informe os funcionários da equipe.")]
+        [MinLength(2, ErrorMessage = "Selecione pelo menos 2 funcionários.")]
+        public List<int> FuncionariosIds { get; set; } = new();
+
+        public IFormFile? Img { get; set; }
     }
 
     // PUT
@@ -49,5 +57,9 @@ namespace DotFixAPI.DTOs
 
         [Range(1, int.MaxValue, ErrorMessage = "Status da equipe inválido.")]
         public int StatusEquipeID { get; set; }
+
+        public List<int>? FuncionariosIds { get; set; }
+        public IFormFile? Img { get; set; }
+        public bool RemoverImagem { get; set; } = false;
     }
 }

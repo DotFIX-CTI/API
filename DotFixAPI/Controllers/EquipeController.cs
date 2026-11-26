@@ -1,4 +1,5 @@
-﻿using DotFixAPI.Applications.Services;
+﻿using DotFixAPI.Applications.Conversao;
+using DotFixAPI.Applications.Services;
 using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
 using Microsoft.AspNetCore.Mvc;
@@ -16,7 +17,8 @@ namespace DotFixAPI.Controllers
             _service = service;
         }
 
-        [HttpGet] // GET
+        // GET
+        [HttpGet]
         public async Task<ActionResult<List<LerEquipeDto>>> Listar(CancellationToken cancellationToken = default)
         {
             try
@@ -34,7 +36,8 @@ namespace DotFixAPI.Controllers
             }
         }
 
-        [HttpGet("{id:int}")] // GET - ID
+        // GET - ID
+        [HttpGet("{id:int}")]
         public async Task<ActionResult<LerEquipeDto>> ObterPorId(int id, CancellationToken cancellationToken = default)
         {
             try
@@ -52,9 +55,32 @@ namespace DotFixAPI.Controllers
             }
         }
 
-        [HttpPost] // POST
+        // GET - Imagem por ID
+        [HttpGet("imagem/{id:int}")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> ObterImagem(int id, CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                byte[] bytes = await _service.ObterImagemAsync(id, cancellationToken);
+                string contentType = ImagemByte.ObterMimeType(bytes);
+                return File(bytes, contentType);
+            }
+            catch (DomainException)
+            {
+                return NoContent();
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao buscar imagem da equipe." });
+            }
+        }
+
+        // POST
+        [HttpPost]
+        [Consumes("multipart/form-data")]
         public async Task<ActionResult<LerEquipeDto>> Adicionar(
-            [FromBody] CriarEquipeDto equipeDto,
+            [FromForm] CriarEquipeDto equipeDto,
             CancellationToken cancellationToken = default)
         {
             try
@@ -72,10 +98,12 @@ namespace DotFixAPI.Controllers
             }
         }
 
-        [HttpPut("{id:int}")] // PUT
+        // PUT
+        [HttpPut("{id:int}")]
+        [Consumes("multipart/form-data")]
         public async Task<ActionResult<LerEquipeDto>> Atualizar(
             int id,
-            [FromBody] AtualizarEquipeDto dto,
+            [FromForm] AtualizarEquipeDto dto,
             CancellationToken cancellationToken = default)
         {
             try
@@ -93,7 +121,8 @@ namespace DotFixAPI.Controllers
             }
         }
 
-        [HttpDelete("{id:int}")] // DELETE
+        // DELETE
+        [HttpDelete("{id:int}")]
         public async Task<IActionResult> Deletar(int id, CancellationToken cancellationToken = default)
         {
             try

@@ -92,8 +92,6 @@ namespace DotFixAPI.Repositories
             existente.EquipeID = funcionario.EquipeID;
             existente.Imagem = funcionario.Imagem;
 
-            _context.Entry(existente).Property(f => f.Imagem).IsModified = true;
-
             await _context.SaveChangesAsync(cancellationToken);
         }
 
@@ -113,7 +111,9 @@ namespace DotFixAPI.Repositories
         // DELETE
         public async Task RemoverAsync(int id, CancellationToken cancellationToken = default)
         {
-            var usuarioBanco = await ObterPorIdAsync(id, cancellationToken);
+            var usuarioBanco = await _context.Funcionario
+                .FirstOrDefaultAsync(f => f.FuncionarioID == id, cancellationToken);
+
             if (usuarioBanco == null)
                 return;
 

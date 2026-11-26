@@ -1,4 +1,5 @@
-﻿using DotFixAPI.Applications.Services;
+﻿using DotFixAPI.Applications.Conversao;
+using DotFixAPI.Applications.Services;
 using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
 using Microsoft.AspNetCore.Mvc;
@@ -16,14 +17,16 @@ namespace DotFixAPI.Controllers
             _service = service;
         }
 
-        [HttpGet] // GET
+        // GET
+        [HttpGet]
         public async Task<ActionResult<List<LerFuncionarioDto>>> Listar(CancellationToken cancellationToken = default)
         {
             List<LerFuncionarioDto> lista = await _service.ListarAsync(cancellationToken);
             return Ok(lista);
         }
 
-        [HttpGet("{id:int}")] // GET - ID
+        // GET - ID
+        [HttpGet("{id:int}")]
         public async Task<ActionResult<LerFuncionarioDto>> ObterPorId(int id, CancellationToken cancellationToken = default)
         {
             try
@@ -41,17 +44,18 @@ namespace DotFixAPI.Controllers
             }
         }
 
-        [HttpGet("imagem/{id:int}")] // GET - Imagem por ID
+        // GET - Imagem por ID
+        [HttpGet("imagem/{id:int}")]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> ObterImagem(int id, CancellationToken cancellationToken = default)
         {
             try
             {
                 byte[] bytes = await _service.ObterImagemAsync(id, cancellationToken);
-                string contentType = ObterMimeType(bytes);
+                string contentType = ImagemByte.ObterMimeType(bytes);
                 return File(bytes, contentType);
             }
-            catch (DomainException ex)
+            catch (DomainException)
             {
                 return NoContent();
             }
@@ -60,34 +64,9 @@ namespace DotFixAPI.Controllers
                 return StatusCode(500, new { mensagem = "Erro interno ao buscar imagem do funcionário." });
             }
         }
-
-        private static string ObterMimeType(byte[] bytes)
-        {
-            if (bytes == null || bytes.Length < 4)
-                return "application/octet-stream";
-
-            // JPEG: FF D8 FF
-            if (bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF)
-                return "image/jpeg";
-
-            // PNG: 89 50 4E 47
-            if (bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47)
-                return "image/png";
-
-            // GIF: 47 49 46 38
-            if (bytes[0] == 0x47 && bytes[1] == 0x49 && bytes[2] == 0x46 && bytes[3] == 0x38)
-                return "image/gif";
-
-            // WebP: RIFF .... WEBP
-            if (bytes.Length >= 12 &&
-                bytes[0] == 0x52 && bytes[1] == 0x49 && bytes[2] == 0x46 && bytes[3] == 0x46 &&
-                bytes[8] == 0x57 && bytes[9] == 0x45 && bytes[10] == 0x42 && bytes[11] == 0x50)
-                return "image/webp";
-
-            return "image/jpeg";
-        }
-
-        [HttpPost] // POST
+        
+        // POST
+        [HttpPost]
         [Consumes("multipart/form-data")]
         public async Task<ActionResult<LerFuncionarioDto>> Adicionar([FromForm] CriarFuncionarioDto criarDto, CancellationToken cancellationToken = default)
         {
@@ -106,7 +85,8 @@ namespace DotFixAPI.Controllers
             }
         }
 
-        [HttpPut("{id:int}")] // PUT
+        // PUT
+        [HttpPut("{id:int}")]
         [Consumes("multipart/form-data")]
         public async Task<ActionResult<LerFuncionarioDto>> Atualizar(int id, [FromForm] AtualizarFuncionarioDto atualizarDto, CancellationToken cancellationToken = default)
         {
@@ -125,7 +105,8 @@ namespace DotFixAPI.Controllers
             }
         }
 
-        [HttpPatch("senha/{id:int}")] // PATCH
+        // PATCH
+        [HttpPatch("senha/{id:int}")]
         public async Task<IActionResult> AtualizarSenha(int id, [FromBody] AtualizarSenhaDto atualizarDto, CancellationToken cancellationToken = default)
         {
             try
@@ -143,7 +124,8 @@ namespace DotFixAPI.Controllers
             }
         }
 
-        [HttpDelete("{id:int}")] // DELETE
+        // DELETE
+        [HttpDelete("{id:int}")]
         public async Task<IActionResult> Remover(int id, CancellationToken cancellationToken = default)
         {
             try
