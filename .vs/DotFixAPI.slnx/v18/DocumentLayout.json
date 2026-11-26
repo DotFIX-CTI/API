@@ -164,7 +164,7 @@
               "RelativeDocumentMoniker": "DotFixAPI\\Applications\\Services\\AgendamentoService.cs",
               "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Applications\\Services\\AgendamentoService.cs",
               "RelativeToolTip": "DotFixAPI\\Applications\\Services\\AgendamentoService.cs",
-              "ViewState": "AgIAAEsBAAAAAAAAAAAAAOkAAAArAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEkBAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-24T12:47:26.431Z",
               "EditorCaption": ""
@@ -191,8 +191,7 @@
               "RelativeToolTip": "DotFixAPI\\Contexts\\DotFixContext.cs",
               "ViewState": "AgIAABsAAAAAAAAAAAAowCMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.269Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-24T10:57:43.269Z"
             },
             {
               "$type": "Document",
@@ -204,8 +203,7 @@
               "RelativeToolTip": "DotFixAPI\\Controllers\\AgendamentoController.cs",
               "ViewState": "AgIAAE8AAAAAAAAAAAAkwFgAAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T13:13:22.927Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-24T13:13:22.927Z"
             },
             {
               "$type": "Document",
@@ -217,8 +215,7 @@
               "RelativeToolTip": "DotFixAPI\\Controllers\\EquipeController.cs",
               "ViewState": "AgIAAFgAAAAAAAAAAAAAAHEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.052Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-24T10:57:43.052Z"
             },
             {
               "$type": "Document",
@@ -230,8 +227,7 @@
               "RelativeToolTip": "DotFixAPI\\DTOs\\AgendamentoDto.cs",
               "ViewState": "AgIAAEEAAAAAAAAAAAAkwHIAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T12:32:59.563Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-24T12:32:59.563Z"
             },
             {
               "$type": "Document",

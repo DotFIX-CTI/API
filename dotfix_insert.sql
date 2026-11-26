@@ -803,3 +803,7 @@ INSERT INTO Agendamento (
     'Conjunto 304', '1650', '2026-11-13 11:00:00', -23.58750000, -46.63750000, 5, 4
 );
 GO
+
+ALTER TABLE Funcionario
+ADD Imagem VARCHAR(255) NULL;
+GO
