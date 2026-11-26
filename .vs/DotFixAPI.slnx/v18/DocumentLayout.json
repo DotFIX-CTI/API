@@ -1,150 +1,38 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\",
+  "WorkspaceRootPath": "C:\\Users\\46581849820\\Desktop\\API\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\applications\\services\\agendamentoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\services\\agendamentoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\dtos\\agendamentodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\dtos\\agendamentodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\controllers\\equipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\controllers\\equipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\controllers\\agendamentocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\controllers\\agendamentocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\contexts\\dotfixcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\contexts\\dotfixcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\applications\\services\\equipeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\services\\equipeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\applications\\services\\geolocalizacaoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\services\\geolocalizacaoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\repositories\\agendamentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\repositories\\agendamentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\interfaces\\igeolocalizacaoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\interfaces\\igeolocalizacaoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\interfaces\\iagendamentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\interfaces\\iagendamentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\interfaces\\iequiperepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\interfaces\\iequiperepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\repositories\\equiperepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\repositories\\equiperepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\applications\\services\\funcionarioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\applications\\services\\funcionarioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\services\\funcionarioservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\repositories\\tipofuncionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\repositories\\tipofuncionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\repositories\\funcionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\repositories\\funcionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\repositories\\funcionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\controllers\\funcionariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\controllers\\funcionariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\controllers\\funcionariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\interfaces\\ifuncionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\dtos\\funcionariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\dtos\\funcionariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\applications\\services\\autenticacaoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\services\\autenticacaoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\applications\\autenticacao\\geradortokenjwt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\autenticacao\\geradortokenjwt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\interfaces\\ifuncionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\interfaces\\ifuncionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\controllers\\statusequipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\controllers\\statusequipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\controllers\\statusagendamentocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\controllers\\statusagendamentocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\repositories\\statusequiperepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\repositories\\statusequiperepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\interfaces\\istatusequiperepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\interfaces\\istatusequiperepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\repositories\\sededaempresarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\repositories\\sededaempresarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\dotfixapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\dotfixapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\repositories\\statusagendamentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\repositories\\statusagendamentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\interfaces\\isededaempresarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\interfaces\\isededaempresarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\controllers\\tipofuncionariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\controllers\\tipofuncionariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\controllers\\sededaempresacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\controllers\\sededaempresacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\interfaces\\istatusagendamentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\interfaces\\istatusagendamentorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\exceptions\\domainexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\exceptions\\domainexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\interfaces\\itipofuncionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\interfaces\\itipofuncionariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\53278369831\\desktop\\dotfixapi\\dotfixapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\EquipeDto\\CriarEquipeDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DotFixAPI\\DTOs\\EquipeDto\\CriarEquipeDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\EquipeDto\\LerEquipeDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DotFixAPI\\DTOs\\EquipeDto\\LerEquipeDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\EquipeDto\\AtualizarEquipeDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DotFixAPI\\DTOs\\EquipeDto\\AtualizarEquipeDto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\dtos\\autenticacaodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\dtos\\autenticacaodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -154,10 +42,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
+<<<<<<< HEAD
               "DocumentIndex": 0,
               "Title": "AgendamentoService.cs",
               "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Applications\\Services\\AgendamentoService.cs",
@@ -171,423 +60,125 @@
             },
             {
               "$type": "Document",
+=======
+>>>>>>> bc375a34c03169b57d942bdecbe599293b66997f
               "DocumentIndex": 5,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Program.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Program.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Program.cs",
-              "RelativeToolTip": "DotFixAPI\\Program.cs",
-              "ViewState": "AgIAADQAAAAAAAAAAAAAAEIAAAAxAAAAAAAAAA==",
+              "Title": "GeradorTokenJwt.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Applications\\Autenticacao\\GeradorTokenJwt.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\Applications\\Autenticacao\\GeradorTokenJwt.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Applications\\Autenticacao\\GeradorTokenJwt.cs",
+              "RelativeToolTip": "DotFixAPI\\Applications\\Autenticacao\\GeradorTokenJwt.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAmwDAAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:42.937Z"
+              "WhenOpened": "2026-11-25T20:12:32.17Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "DotFixContext.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Contexts\\DotFixContext.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Contexts\\DotFixContext.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Contexts\\DotFixContext.cs",
-              "RelativeToolTip": "DotFixAPI\\Contexts\\DotFixContext.cs",
-              "ViewState": "AgIAABsAAAAAAAAAAAAowCMAAAAAAAAAAAAAAA==",
+              "Title": "AutenticacaoService.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Applications\\Services\\AutenticacaoService.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\Applications\\Services\\AutenticacaoService.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Applications\\Services\\AutenticacaoService.cs",
+              "RelativeToolTip": "DotFixAPI\\Applications\\Services\\AutenticacaoService.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAcwAAAAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+<<<<<<< HEAD
               "WhenOpened": "2026-11-24T10:57:43.269Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "AgendamentoController.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\AgendamentoController.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Controllers\\AgendamentoController.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\AgendamentoController.cs",
-              "RelativeToolTip": "DotFixAPI\\Controllers\\AgendamentoController.cs",
-              "ViewState": "AgIAAE8AAAAAAAAAAAAkwFgAAABGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T13:13:22.927Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "EquipeController.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\EquipeController.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Controllers\\EquipeController.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\EquipeController.cs",
-              "RelativeToolTip": "DotFixAPI\\Controllers\\EquipeController.cs",
-              "ViewState": "AgIAAFgAAAAAAAAAAAAAAHEAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.052Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AgendamentoDto.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\AgendamentoDto.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\DTOs\\AgendamentoDto.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\AgendamentoDto.cs",
-              "RelativeToolTip": "DotFixAPI\\DTOs\\AgendamentoDto.cs",
-              "ViewState": "AgIAAEEAAAAAAAAAAAAkwHIAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T12:32:59.563Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "IAgendamentoRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IAgendamentoRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Interfaces\\IAgendamentoRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IAgendamentoRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Interfaces\\IAgendamentoRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T12:36:00.565Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "EquipeService.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Applications\\Services\\EquipeService.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Applications\\Services\\EquipeService.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Applications\\Services\\EquipeService.cs",
-              "RelativeToolTip": "DotFixAPI\\Applications\\Services\\EquipeService.cs",
-              "ViewState": "AgIAAGcAAAAAAAAAAAAAAIAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.044Z"
+=======
+              "WhenOpened": "2026-11-25T20:12:20.17Z",
+              "EditorCaption": ""
+>>>>>>> bc375a34c03169b57d942bdecbe599293b66997f
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "GeolocalizacaoService.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Applications\\Services\\GeolocalizacaoService.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Applications\\Services\\GeolocalizacaoService.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Applications\\Services\\GeolocalizacaoService.cs",
-              "RelativeToolTip": "DotFixAPI\\Applications\\Services\\GeolocalizacaoService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE4AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T13:12:43.49Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "IGeolocalizacaoService.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IGeolocalizacaoService.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Interfaces\\IGeolocalizacaoService.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IGeolocalizacaoService.cs",
-              "RelativeToolTip": "DotFixAPI\\Interfaces\\IGeolocalizacaoService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T12:39:32.592Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "AgendamentoRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\AgendamentoRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Repositories\\AgendamentoRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\AgendamentoRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Repositories\\AgendamentoRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T12:42:11.573Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "IEquipeRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IEquipeRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Interfaces\\IEquipeRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IEquipeRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Interfaces\\IEquipeRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAcwBUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.041Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "EquipeRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\EquipeRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Repositories\\EquipeRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\EquipeRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Repositories\\EquipeRepository.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAAAqwDgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:42.94Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "FuncionarioRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\FuncionarioRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Repositories\\FuncionarioRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\FuncionarioRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Repositories\\FuncionarioRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:42.921Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "StatusAgendamentoController.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\StatusAgendamentoController.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Controllers\\StatusAgendamentoController.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\StatusAgendamentoController.cs",
-              "RelativeToolTip": "DotFixAPI\\Controllers\\StatusAgendamentoController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:42.932Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "FuncionarioController.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\FuncionarioController.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Controllers\\FuncionarioController.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\FuncionarioController.cs",
-              "RelativeToolTip": "DotFixAPI\\Controllers\\FuncionarioController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:42.782Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "TipoFuncionarioRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\TipoFuncionarioRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Repositories\\TipoFuncionarioRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\TipoFuncionarioRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Repositories\\TipoFuncionarioRepository.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABEAAAA1AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.066Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "FuncionarioService.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Applications\\Services\\FuncionarioService.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Applications\\Services\\FuncionarioService.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Applications\\Services\\FuncionarioService.cs",
-              "RelativeToolTip": "DotFixAPI\\Applications\\Services\\FuncionarioService.cs",
-              "ViewState": "AgIAAHUAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:42.915Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "IFuncionarioRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IFuncionarioRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Interfaces\\IFuncionarioRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IFuncionarioRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Interfaces\\IFuncionarioRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:42.929Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "StatusEquipeController.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\StatusEquipeController.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Controllers\\StatusEquipeController.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\StatusEquipeController.cs",
-              "RelativeToolTip": "DotFixAPI\\Controllers\\StatusEquipeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:42.935Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "CriarEquipeDto.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\EquipeDto\\CriarEquipeDto.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\DTOs\\EquipeDto\\CriarEquipeDto.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\EquipeDto\\CriarEquipeDto.cs",
-              "RelativeToolTip": "DotFixAPI\\DTOs\\EquipeDto\\CriarEquipeDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.036Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "LerEquipeDto.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\EquipeDto\\LerEquipeDto.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\DTOs\\EquipeDto\\LerEquipeDto.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\EquipeDto\\LerEquipeDto.cs",
-              "RelativeToolTip": "DotFixAPI\\DTOs\\EquipeDto\\LerEquipeDto.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAowBIAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.049Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "AtualizarEquipeDto.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\EquipeDto\\AtualizarEquipeDto.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\DTOs\\EquipeDto\\AtualizarEquipeDto.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DTOs\\EquipeDto\\AtualizarEquipeDto.cs",
-              "RelativeToolTip": "DotFixAPI\\DTOs\\EquipeDto\\AtualizarEquipeDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.055Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "StatusEquipeRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\StatusEquipeRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Repositories\\StatusEquipeRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\StatusEquipeRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Repositories\\StatusEquipeRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.059Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "IStatusEquipeRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IStatusEquipeRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Interfaces\\IStatusEquipeRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IStatusEquipeRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Interfaces\\IStatusEquipeRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.062Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "SedeDaEmpresaRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\SedeDaEmpresaRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Repositories\\SedeDaEmpresaRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\SedeDaEmpresaRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Repositories\\SedeDaEmpresaRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.069Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "StatusAgendamentoRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\StatusAgendamentoRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Repositories\\StatusAgendamentoRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Repositories\\StatusAgendamentoRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Repositories\\StatusAgendamentoRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.073Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "DotFixAPI.csproj",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DotFixAPI.csproj",
-              "RelativeDocumentMoniker": "DotFixAPI\\DotFixAPI.csproj",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\DotFixAPI.csproj",
-              "RelativeToolTip": "DotFixAPI\\DotFixAPI.csproj",
+              "Title": "AutenticacaoDto.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DTOs\\AutenticacaoDto.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\DTOs\\AutenticacaoDto.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DTOs\\AutenticacaoDto.cs",
+              "RelativeToolTip": "DotFixAPI\\DTOs\\AutenticacaoDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-11-24T10:57:43.078Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "ISedeDaEmpresaRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\ISedeDaEmpresaRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Interfaces\\ISedeDaEmpresaRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\ISedeDaEmpresaRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Interfaces\\ISedeDaEmpresaRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.239Z"
+<<<<<<< HEAD
+              "WhenOpened": "2026-11-24T13:13:22.927Z"
+=======
+              "WhenOpened": "2026-11-25T20:12:16.72Z",
+              "EditorCaption": ""
+>>>>>>> bc375a34c03169b57d942bdecbe599293b66997f
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "SedeDaEmpresaController.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\SedeDaEmpresaController.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Controllers\\SedeDaEmpresaController.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\SedeDaEmpresaController.cs",
-              "RelativeToolTip": "DotFixAPI\\Controllers\\SedeDaEmpresaController.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAgwB0AAAA1AAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "IFuncionarioRepository.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Interfaces\\IFuncionarioRepository.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\Interfaces\\IFuncionarioRepository.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Interfaces\\IFuncionarioRepository.cs",
+              "RelativeToolTip": "DotFixAPI\\Interfaces\\IFuncionarioRepository.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAiwCUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.246Z"
+<<<<<<< HEAD
+              "WhenOpened": "2026-11-24T10:57:43.052Z"
+=======
+              "WhenOpened": "2026-11-25T17:40:58.638Z",
+              "EditorCaption": ""
+>>>>>>> bc375a34c03169b57d942bdecbe599293b66997f
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "TipoFuncionarioController.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\TipoFuncionarioController.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Controllers\\TipoFuncionarioController.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Controllers\\TipoFuncionarioController.cs",
-              "RelativeToolTip": "DotFixAPI\\Controllers\\TipoFuncionarioController.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB0AAAAEAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "FuncionarioRepository.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Repositories\\FuncionarioRepository.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\Repositories\\FuncionarioRepository.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Repositories\\FuncionarioRepository.cs",
+              "RelativeToolTip": "DotFixAPI\\Repositories\\FuncionarioRepository.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAwwHEAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.249Z"
+<<<<<<< HEAD
+              "WhenOpened": "2026-11-24T12:32:59.563Z"
+=======
+              "WhenOpened": "2026-11-25T17:41:01.058Z",
+              "EditorCaption": ""
+>>>>>>> bc375a34c03169b57d942bdecbe599293b66997f
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "launchSettings.json",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Properties\\launchSettings.json",
-              "RelativeDocumentMoniker": "DotFixAPI\\Properties\\launchSettings.json",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Properties\\launchSettings.json",
-              "RelativeToolTip": "DotFixAPI\\Properties\\launchSettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-24T10:57:43.253Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "IStatusAgendamentoRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IStatusAgendamentoRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Interfaces\\IStatusAgendamentoRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\IStatusAgendamentoRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Interfaces\\IStatusAgendamentoRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAwAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "FuncionarioDto.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DTOs\\FuncionarioDto.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\DTOs\\FuncionarioDto.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DTOs\\FuncionarioDto.cs",
+              "RelativeToolTip": "DotFixAPI\\DTOs\\FuncionarioDto.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAQwDcAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.256Z"
+              "WhenOpened": "2026-11-25T17:34:04.407Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "DomainException.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Exceptions\\DomainException.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Exceptions\\DomainException.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Exceptions\\DomainException.cs",
-              "RelativeToolTip": "DotFixAPI\\Exceptions\\DomainException.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABEAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "FuncionarioService.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Applications\\Services\\FuncionarioService.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\Applications\\Services\\FuncionarioService.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Applications\\Services\\FuncionarioService.cs",
+              "RelativeToolTip": "DotFixAPI\\Applications\\Services\\FuncionarioService.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAcwJ0AAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.259Z"
+              "WhenOpened": "2026-11-25T17:33:51.597Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "ITipoFuncionarioRepository.cs",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\ITipoFuncionarioRepository.cs",
-              "RelativeDocumentMoniker": "DotFixAPI\\Interfaces\\ITipoFuncionarioRepository.cs",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\Interfaces\\ITipoFuncionarioRepository.cs",
-              "RelativeToolTip": "DotFixAPI\\Interfaces\\ITipoFuncionarioRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAnAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "FuncionarioController.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Controllers\\FuncionarioController.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\Controllers\\FuncionarioController.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Controllers\\FuncionarioController.cs",
+              "RelativeToolTip": "DotFixAPI\\Controllers\\FuncionarioController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAuwCwAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T10:57:43.262Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\appsettings.json",
-              "RelativeDocumentMoniker": "DotFixAPI\\appsettings.json",
-              "ToolTip": "C:\\Users\\53278369831\\Desktop\\DotFixAPI\\DotFixAPI\\appsettings.json",
-              "RelativeToolTip": "DotFixAPI\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-24T10:57:43.266Z"
+              "WhenOpened": "2026-11-25T17:35:36.679Z",
+              "EditorCaption": ""
             }
           ]
         }

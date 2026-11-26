@@ -30,6 +30,7 @@ namespace DotFixAPI.Repositories
         {
             return await _context.Funcionario
                 .Include(f => f.TipoFuncionario)
+                .Include(f => f.Equipe)
                 .ToListAsync(cancellationToken);
         }
 
@@ -38,6 +39,7 @@ namespace DotFixAPI.Repositories
         {
             return await _context.Funcionario
                 .Include(f => f.TipoFuncionario)
+                .Include(f => f.Equipe)
                 .FirstOrDefaultAsync(f => f.FuncionarioID == id, cancellationToken);
         }
 
@@ -45,6 +47,8 @@ namespace DotFixAPI.Repositories
         public async Task<Funcionario?> ObterPorNomeAsync(string nome, CancellationToken cancellationToken = default)
         {
             return await _context.Funcionario
+                .Include(f => f.TipoFuncionario)
+                .Include(f => f.Equipe)
                 .FirstOrDefaultAsync(varAux => varAux.Nome == nome, cancellationToken);
         }
 
@@ -52,7 +56,9 @@ namespace DotFixAPI.Repositories
         public async Task<Funcionario?> ObterPorEmailAsync(string email, CancellationToken cancellationToken = default)
         {
             return await _context.Funcionario
-                .FirstOrDefaultAsync(varAux => varAux.Email == email, cancellationToken);
+                .Include(f => f.TipoFuncionario)
+                .Include(f => f.Equipe)
+                .FirstOrDefaultAsync(f => f.Email == email, cancellationToken);
         }
 
         // GET - Imagem
@@ -74,7 +80,20 @@ namespace DotFixAPI.Repositories
         // PUT
         public async Task AtualizarAsync(Funcionario funcionario, CancellationToken cancellationToken = default)
         {
-            _context.Funcionario.Update(funcionario);
+            var existente = await _context.Funcionario
+                .FirstOrDefaultAsync(f => f.FuncionarioID == funcionario.FuncionarioID, cancellationToken);
+
+            if (existente == null)
+                return;
+
+            existente.Nome = funcionario.Nome;
+            existente.Email = funcionario.Email;
+            existente.TipoFuncionarioID = funcionario.TipoFuncionarioID;
+            existente.EquipeID = funcionario.EquipeID;
+            existente.Imagem = funcionario.Imagem;
+
+            _context.Entry(existente).Property(f => f.Imagem).IsModified = true;
+
             await _context.SaveChangesAsync(cancellationToken);
         }
 

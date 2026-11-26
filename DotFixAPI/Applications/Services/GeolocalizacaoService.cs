@@ -70,7 +70,7 @@ namespace DotFixAPI.Applications.Services
 				var item = doc.RootElement[0];
 				decimal lat = decimal.Parse(item.GetProperty("lat").GetString()!, CultureInfo.InvariantCulture);
 				decimal lon = decimal.Parse(item.GetProperty("lon").GetString()!, CultureInfo.InvariantCulture);
-				return (lat, lon);
+				return (Math.Round(lat, 8), Math.Round(lon, 8));
 			}
 
 			return (0, 0);

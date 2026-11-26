@@ -8,7 +8,7 @@ INSERT INTO StatusEquipe(NomeStatus) VALUES
 GO
 
 INSERT INTO TipoFuncionario(NomeTipo) VALUES
-('Tecnico'),     -- 1
+('Técnico'),     -- 1
 ('Colaborador'); -- 2
 GO
 

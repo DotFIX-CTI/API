@@ -36,7 +36,17 @@ namespace DotFixAPI.Applications.Services
                     {
                         FuncionarioID = f.FuncionarioID,
                         Nome = f.Nome,
-                        Email = f.Email
+                        Email = f.Email,
+                        ImgUrl = f.Imagem != null && f.Imagem.Length > 0
+                            ? $"/api/Funcionario/{f.FuncionarioID}/imagem"
+                            : null,
+                        TipoFuncionario = f.TipoFuncionario is null
+                            ? null
+                            : new TipoFuncionarioDto
+                            {
+                                TipoFuncionarioID = f.TipoFuncionario.TipoFuncionarioID,
+                                NomeTipo = f.TipoFuncionario.NomeTipo
+                            }
                     })
                     .ToList() ?? new List<FuncionarioResumoDto>()
             };

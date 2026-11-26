@@ -1,11 +1,42 @@
+using DotFixAPI.Applications.Autenticacao;
 using DotFixAPI.Applications.Services;
 using DotFixAPI.Contexts;
 using DotFixAPI.Interfaces;
 using DotFixAPI.Repositories;
-using Microsoft.OpenApi;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// JWT Services & Authentication
+builder.Services.AddScoped<GeradorTokenJwt>();
+builder.Services.AddScoped<AutenticacaoService>();
+
+var jwtKey = builder.Configuration["Jwt:Key"] ?? "SENHA_SUPER_SECRETA_CRIACAO_DA_CHAVE_JWT_32";
+var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "DotFixApi";
+var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "DotFixFront";
+
+builder.Services.AddAuthentication(options =>
+{
+	options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+	options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+	options.TokenValidationParameters = new TokenValidationParameters
+	{
+		ValidateIssuer = true,
+		ValidateAudience = true,
+		ValidateLifetime = true,
+		ValidateIssuerSigningKey = true,
+		ValidIssuer = jwtIssuer,
+		ValidAudience = jwtAudience,
+		IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+	};
+});
 
 // Add services to the container.
 builder.Services.AddControllers();
@@ -44,27 +75,27 @@ builder.Services.AddSwaggerGen(c =>
 	});
 });
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+	?? "Server=(localdb)\\MSSQLLocalDB;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True;";
 
 builder.Services.AddDbContext<DotFixContext>(options =>
-	options.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True;"));
+	options.UseSqlServer(connectionString));
 
 // REPOSITORY
 builder.Services.AddScoped<IEquipeRepository, EquipeRepository>();
 builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
 builder.Services.AddScoped<IFuncionarioRepository, FuncionarioRepository>();
 builder.Services.AddScoped<IStatusEquipeRepository, StatusEquipeRepository>();
+builder.Services.AddHttpClient<IGeolocalizacaoService, GeolocalizacaoService>();
 builder.Services.AddScoped<ISedeDaEmpresaRepository, SedeDaEmpresaRepository>();
 builder.Services.AddScoped<ITipoFuncionarioRepository, TipoFuncionarioRepository>();
 builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoRepository>();
-builder.Services.AddHttpClient<IGeolocalizacaoService, GeolocalizacaoService>();
-builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
 
 
 // SERVICE
 builder.Services.AddScoped<EquipeService>();
 builder.Services.AddScoped<AgendamentoService>();
 builder.Services.AddScoped<FuncionarioService>();
-builder.Services.AddScoped<AgendamentoService>();
 
 var app = builder.Build();
 

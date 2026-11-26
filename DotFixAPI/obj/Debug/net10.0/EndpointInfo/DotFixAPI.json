@@ -284,6 +284,54 @@
         }
       }
     },
+    "/api/Autenticacao/login": {
+      "post": {
+        "tags": [
+          "Autenticacao"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutenticacaoDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutenticacaoDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutenticacaoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Equipe": {
       "get": {
         "tags": [
@@ -552,6 +600,14 @@
                     "minLength": 6,
                     "type": "string"
                   },
+                  "EquipeID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "TipoFuncionarioID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
                   "Img": {
                     "type": "string",
                     "format": "binary"
@@ -566,6 +622,12 @@
                   "style": "form"
                 },
                 "Senha": {
+                  "style": "form"
+                },
+                "EquipeID": {
+                  "style": "form"
+                },
+                "TipoFuncionarioID": {
                   "style": "form"
                 },
                 "Img": {
@@ -672,12 +734,23 @@
                     "type": "string",
                     "format": "email"
                   },
+                  "EquipeID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "TipoFuncionarioID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
                   "ImgUrl": {
                     "type": "string"
                   },
                   "Img": {
                     "type": "string",
                     "format": "binary"
+                  },
+                  "RemoverImagem": {
+                    "type": "boolean"
                   }
                 }
               },
@@ -688,10 +761,19 @@
                 "Email": {
                   "style": "form"
                 },
+                "EquipeID": {
+                  "style": "form"
+                },
+                "TipoFuncionarioID": {
+                  "style": "form"
+                },
                 "ImgUrl": {
                   "style": "form"
                 },
                 "Img": {
+                  "style": "form"
+                },
+                "RemoverImagem": {
                   "style": "form"
                 }
               }
@@ -722,6 +804,29 @@
         }
       },
       "delete": {
+        "tags": [
+          "Funcionario"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Funcionario/imagem/{id}": {
+      "get": {
         "tags": [
           "Funcionario"
         ],
@@ -1068,6 +1173,20 @@
         },
         "additionalProperties": false
       },
+      "AutenticacaoDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "senha": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "CardSugestaoDto": {
         "type": "object",
         "properties": {
@@ -1235,6 +1354,13 @@
           "email": {
             "type": "string",
             "nullable": true
+          },
+          "imgUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoFuncionario": {
+            "$ref": "#/components/schemas/TipoFuncionarioDto"
           }
         },
         "additionalProperties": false
@@ -1369,6 +1495,14 @@
           "imgUrl": {
             "type": "string",
             "nullable": true
+          },
+          "equipeID": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "equipe": {
+            "$ref": "#/components/schemas/EquipeResumoDto"
           },
           "tipoFuncionario": {
             "$ref": "#/components/schemas/TipoFuncionarioDto"
@@ -1517,6 +1651,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "TokenDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "nullable": true
+          },
+          "usuario": {
+            "$ref": "#/components/schemas/LerFuncionarioDto"
+          }
+        },
+        "additionalProperties": false
       }
     },
     "securitySchemes": {
@@ -1536,6 +1683,9 @@
   "tags": [
     {
       "name": "Agendamento"
+    },
+    {
+      "name": "Autenticacao"
     },
     {
       "name": "Equipe"
