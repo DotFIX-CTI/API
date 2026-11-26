@@ -53,7 +53,7 @@ namespace DotFixAPI.Controllers
             }
             catch (DomainException ex)
             {
-                return NotFound(new { mensagem = ex.Message });
+                return NoContent();
             }
             catch (Exception)
             {

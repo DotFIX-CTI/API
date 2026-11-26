@@ -120,6 +120,68 @@
   },
   {
     "ContainingType": "DotFixAPI.Controllers.AgendamentoController",
+    "Method": "ConfirmarReagendamento",
+    "RelativePath": "api/Agendamento/{id}/confirmar-reagendamento",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "DotFixAPI.DTOs.ConfirmarReagendamentoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DotFixAPI.DTOs.LerAgendamentoDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.AgendamentoController",
+    "Method": "SolicitarReagendamento",
+    "RelativePath": "api/Agendamento/{id}/solicitar-reagendamento",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "DotFixAPI.DTOs.SolicitarReagendamentoDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "DotFixAPI.DTOs.LerAgendamentoDto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.AgendamentoController",
     "Method": "ConsultarCep",
     "RelativePath": "api/Agendamento/consultar-cep/{cep}",
     "HttpMethod": "GET",
@@ -138,6 +200,78 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.AgendamentoController",
+    "Method": "ListarPorEquipe",
+    "RelativePath": "api/Agendamento/equipe/{equipeId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "equipeId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.LerAgendamentoDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.AgendamentoController",
+    "Method": "ListarPorFuncionario",
+    "RelativePath": "api/Agendamento/funcionario/{funcionarioId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "funcionarioId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.LerAgendamentoDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.AgendamentoController",
+    "Method": "ListarReagendamentosPendentes",
+    "RelativePath": "api/Agendamento/reagendamentos-pendentes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[DotFixAPI.DTOs.LerAgendamentoDto, DotFixAPI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "DotFixAPI.Controllers.AgendamentoController",

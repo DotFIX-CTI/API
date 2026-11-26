@@ -96,3 +96,13 @@ CREATE TABLE Agendamento(
 	CONSTRAINT FK_Agendamento_StatusAgendamentoID FOREIGN KEY (StatusAgendamentoID) REFERENCES StatusAgendamento(StatusAgendamentoID)
 );
 GO
+
+ALTER TABLE Agendamento
+ADD JustificativaReagendamento VARCHAR(MAX) NULL;
+GO
+
+INSERT INTO StatusAgendamento (NomeStatus)
+VALUES ('Aguardando Reagendamento');
+GO
+
+SELECT * FROM StatusAgendamento

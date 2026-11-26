@@ -68,6 +68,72 @@ namespace DotFixAPI.Applications.Services
 			return agendamentos.Select(MapearParaLerDto).ToList();
 		}
 
+		public async Task<List<LerAgendamentoDto>> ListarPorEquipeAsync(int equipeId, CancellationToken cancellationToken = default)
+		{
+			if (await _equipeRepository.ObterPorIdAsync(equipeId, cancellationToken) == null)
+				throw new DomainException("Equipe não encontrada.");
+
+			List<Agendamento> agendamentos = await _repository.ListarPorEquipeAsync(equipeId, cancellationToken);
+			return agendamentos.Select(MapearParaLerDto).ToList();
+		}
+
+		public async Task<List<LerAgendamentoDto>> ListarPorFuncionarioAsync(int funcionarioId, CancellationToken cancellationToken = default)
+		{
+			List<Agendamento> agendamentos = await _repository.ListarPorFuncionarioAsync(funcionarioId, cancellationToken);
+			return agendamentos.Select(MapearParaLerDto).ToList();
+		}
+
+		// 1. Mobile: Técnico solicita reagendamento com justificativa
+		public async Task<LerAgendamentoDto> SolicitarReagendamentoAsync(int id, SolicitarReagendamentoDto dto, CancellationToken cancellationToken = default)
+		{
+			Agendamento? agendamento = await _repository.ObterPorIdAsync(id, cancellationToken);
+			if (agendamento == null)
+				throw new DomainException("Agendamento não encontrado.");
+
+			StatusAgendamento statusReagendamento = await _repository.ObterStatusPorNomeAsync("Aguardando Reagendamento", cancellationToken)
+				?? throw new DomainException("Status 'Aguardando Reagendamento' não cadastrado no banco de dados.");
+
+			agendamento.JustificativaReagendamento = dto.Justificativa;
+			agendamento.StatusAgendamentoID = statusReagendamento.StatusAgendamentoID;
+
+			await _repository.AtualizarAsync(agendamento, cancellationToken);
+
+			Agendamento? atualizado = await _repository.ObterPorIdAsync(id, cancellationToken);
+			return MapearParaLerDto(atualizado!);
+		}
+
+		// 2. Web (Tela 1): Lista os agendamentos aguardando validação
+		public async Task<List<LerAgendamentoDto>> ListarReagendamentosPendentesAsync(CancellationToken cancellationToken = default)
+		{
+			List<Agendamento> pendentes = await _repository.ListarReagendamentosPendentesAsync(cancellationToken);
+			return pendentes.Select(MapearParaLerDto).ToList();
+		}
+
+		// 3. Web (Tela 2 - Botão "Agendar"): Confirma a nova data e equipe após validação
+		public async Task<LerAgendamentoDto> ConfirmarReagendamentoAsync(int id, ConfirmarReagendamentoDto dto, CancellationToken cancellationToken = default)
+		{
+			Agendamento? agendamento = await _repository.ObterPorIdAsync(id, cancellationToken);
+			if (agendamento == null)
+				throw new DomainException("Agendamento não encontrado.");
+
+			if (await _equipeRepository.ObterPorIdAsync(dto.EquipeID, cancellationToken) == null)
+				throw new DomainException("Equipe selecionada não encontrada.");
+
+			StatusAgendamento statusPendente = await _repository.ObterStatusPorNomeAsync("Pendente", cancellationToken)
+				?? throw new DomainException("Status 'Pendente' não cadastrado no banco de dados.");
+
+			await ValidarExpedienteEConflitoAsync(dto.EquipeID, dto.NovaDataAgendamento, id, cancellationToken);
+
+			agendamento.EquipeID = dto.EquipeID;
+			agendamento.DataAgendamento = dto.NovaDataAgendamento;
+			agendamento.StatusAgendamentoID = statusPendente.StatusAgendamentoID;
+
+			await _repository.AtualizarAsync(agendamento, cancellationToken);
+
+			Agendamento? atualizado = await _repository.ObterPorIdAsync(id, cancellationToken);
+			return MapearParaLerDto(atualizado!);
+		}
+
 		public async Task<LerAgendamentoDto> ObterPorIdAsync(int id, CancellationToken cancellationToken = default)
 		{
 			Agendamento? agendamento = await _repository.ObterPorIdAsync(id, cancellationToken);

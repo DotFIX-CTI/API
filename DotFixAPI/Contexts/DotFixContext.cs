@@ -34,7 +34,7 @@ public partial class DotFixContext : DbContext
     {
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True");
+            optionsBuilder.UseSqlServer("Server=N03S05-1253867;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True");
         }
     }
 

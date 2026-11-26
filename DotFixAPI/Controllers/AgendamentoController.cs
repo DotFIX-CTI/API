@@ -37,6 +37,101 @@ namespace DotFixAPI.Controllers
 			}
 		}
 
+		[HttpGet("equipe/{equipeId:int}")]
+		public async Task<ActionResult<List<LerAgendamentoDto>>> ListarPorEquipe(int equipeId, CancellationToken cancellationToken = default)
+		{
+			try
+			{
+				List<LerAgendamentoDto> agendamentos = await _service.ListarPorEquipeAsync(equipeId, cancellationToken);
+				return Ok(agendamentos);
+			}
+			catch (DomainException ex)
+			{
+				return NotFound(new { mensagem = ex.Message });
+			}
+			catch (Exception)
+			{
+				return StatusCode(500, new { mensagem = "Erro interno ao listar agendamentos da equipe." });
+			}
+		}
+
+		[HttpGet("funcionario/{funcionarioId:int}")]
+		public async Task<ActionResult<List<LerAgendamentoDto>>> ListarPorFuncionario(int funcionarioId, CancellationToken cancellationToken = default)
+		{
+			try
+			{
+				List<LerAgendamentoDto> agendamentos = await _service.ListarPorFuncionarioAsync(funcionarioId, cancellationToken);
+				return Ok(agendamentos);
+			}
+			catch (DomainException ex)
+			{
+				return BadRequest(new { mensagem = ex.Message });
+			}
+			catch (Exception)
+			{
+				return StatusCode(500, new { mensagem = "Erro interno ao listar agendamentos do funcionário." });
+			}
+		}
+
+		// Mobile: Solicitar reagendamento
+		[HttpPatch("{id:int}/solicitar-reagendamento")]
+		public async Task<ActionResult<LerAgendamentoDto>> SolicitarReagendamento(
+			int id,
+			[FromBody] SolicitarReagendamentoDto dto,
+			CancellationToken cancellationToken = default)
+		{
+			try
+			{
+				var atualizado = await _service.SolicitarReagendamentoAsync(id, dto, cancellationToken);
+				return Ok(atualizado);
+			}
+			catch (DomainException ex)
+			{
+				return BadRequest(new { mensagem = ex.Message });
+			}
+			catch (Exception)
+			{
+				return StatusCode(500, new { mensagem = "Erro interno ao solicitar reagendamento." });
+			}
+		}
+
+		// Web (Tela 1): Listar solicitações de reagendamento
+		[HttpGet("reagendamentos-pendentes")]
+		public async Task<ActionResult<List<LerAgendamentoDto>>> ListarReagendamentosPendentes(CancellationToken cancellationToken = default)
+		{
+			try
+			{
+				var lista = await _service.ListarReagendamentosPendentesAsync(cancellationToken);
+				return Ok(lista);
+			}
+			catch (Exception)
+			{
+				return StatusCode(500, new { mensagem = "Erro interno ao listar reagendamentos pendentes." });
+			}
+		}
+
+		// Web (Tela 2): Confirmar o reagendamento com a nova equipe e data escolhida
+		[HttpPatch("{id:int}/confirmar-reagendamento")]
+		public async Task<ActionResult<LerAgendamentoDto>> ConfirmarReagendamento(
+			int id,
+			[FromBody] ConfirmarReagendamentoDto dto,
+			CancellationToken cancellationToken = default)
+		{
+			try
+			{
+				var atualizado = await _service.ConfirmarReagendamentoAsync(id, dto, cancellationToken);
+				return Ok(atualizado);
+			}
+			catch (DomainException ex)
+			{
+				return BadRequest(new { mensagem = ex.Message });
+			}
+			catch (Exception)
+			{
+				return StatusCode(500, new { mensagem = "Erro interno ao confirmar reagendamento." });
+			}
+		}
+
 		[HttpGet("{id:int}")]
 		public async Task<ActionResult<LerAgendamentoDto>> ObterPorId(int id, CancellationToken cancellationToken = default)
 		{

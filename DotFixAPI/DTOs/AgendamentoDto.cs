@@ -21,6 +21,7 @@ namespace DotFixAPI.DTOs
 		public string DataAgendamento { get; set; } = null!;
 		public string Latitude { get; set; } = null!;
 		public string Longitude { get; set; } = null!;
+		public string? JustificativaReagendamento { get; set; }
 		public EquipeResumoDto? Equipe { get; set; }
 		public StatusAgendamentoDto? StatusAgendamento { get; set; }
 	}
@@ -154,5 +155,20 @@ namespace DotFixAPI.DTOs
 		public int EquipeID { get; set; }
 		[Range(1, int.MaxValue)]
 		public int StatusAgendamentoID { get; set; }
+	}
+
+	public class SolicitarReagendamentoDto
+	{
+		[Required(ErrorMessage = "A justificativa é obrigatória para solicitar reagendamento.")]
+		public string Justificativa { get; set; } = null!;
+	}
+
+	public class ConfirmarReagendamentoDto
+	{
+		[Range(1, int.MaxValue, ErrorMessage = "Selecione uma equipe válida.")]
+		public int EquipeID { get; set; }
+
+		[Required(ErrorMessage = "A nova data e hora são obrigatórias.")]
+		public DateTime NovaDataAgendamento { get; set; }
 	}
 }
