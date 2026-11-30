@@ -6,26 +6,43 @@ namespace DotFixAPI.DTOs
 	public class LerAgendamentoDto
 	{
 		public int AgendamentoID { get; set; }
+
 		public string NomeCliente { get; set; } = null!;
+
 		public string EmailCliente { get; set; } = null!;
+
 		public string TelefoneCliente { get; set; } = null!;
+
 		public string NomeServico { get; set; } = null!;
+
 		public string? Descricao { get; set; }
+
 		public string CEP { get; set; } = null!;
+
 		public string Logradouro { get; set; } = null!;
+
 		public string Bairro { get; set; } = null!;
+
 		public string Cidade { get; set; } = null!;
+
 		public string Estado { get; set; } = null!;
+
 		public string? Complemento { get; set; }
+
 		public string? Numero { get; set; }
+
 		public string DataAgendamento { get; set; } = null!;
+
 		public string Latitude { get; set; } = null!;
+
 		public string Longitude { get; set; } = null!;
+
 		public string? JustificativaReagendamento { get; set; }
+
 		public EquipeResumoDto? Equipe { get; set; }
+
 		public StatusAgendamentoDto? StatusAgendamento { get; set; }
 	}
-
 	public class EquipeResumoDto
 	{
 		public int EquipeID { get; set; }
@@ -84,14 +101,12 @@ namespace DotFixAPI.DTOs
 		[StringLength(100)]
 		public string NomeCliente { get; set; } = null!;
 
-		[Required(ErrorMessage = "O e-mail do cliente é obrigatório.")]
 		[EmailAddress(ErrorMessage = "E-mail inválido.")]
 		[StringLength(150)]
-		public string EmailCliente { get; set; } = null!;
+		public string? EmailCliente { get; set; }
 
-		[Required(ErrorMessage = "O telefone do cliente é obrigatório.")]
 		[StringLength(15)]
-		public string TelefoneCliente { get; set; } = null!;
+		public string? TelefoneCliente { get; set; }
 
 		// Etapa 2 - Problema & Local
 		[Required(ErrorMessage = "O nome do serviço é obrigatório.")]
@@ -131,28 +146,42 @@ namespace DotFixAPI.DTOs
 	{
 		[Required]
 		public string NomeCliente { get; set; } = null!;
+
 		[Required, EmailAddress]
 		public string EmailCliente { get; set; } = null!;
+
 		[Required]
 		public string TelefoneCliente { get; set; } = null!;
+
 		[Required]
 		public string NomeServico { get; set; } = null!;
+
 		public string? Descricao { get; set; }
+
 		[Required]
 		public string CEP { get; set; } = null!;
+
 		[Required]
 		public string Logradouro { get; set; } = null!;
+
 		[Required]
 		public string Bairro { get; set; } = null!;
+
 		[Required]
 		public string Cidade { get; set; } = null!;
+
 		[Required]
 		public string Estado { get; set; } = null!;
+
 		public string? Complemento { get; set; }
+
 		public string? Numero { get; set; }
+
 		public DateTime DataAgendamento { get; set; }
+
 		[Range(1, int.MaxValue)]
 		public int EquipeID { get; set; }
+
 		[Range(1, int.MaxValue)]
 		public int StatusAgendamentoID { get; set; }
 	}

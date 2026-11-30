@@ -171,12 +171,12 @@ namespace DotFixAPI.Applications.Services
         }
 
         // GET - Imagem
-        public async Task<byte[]> ObterImagemAsync(int id, CancellationToken cancellationToken = default)
+        public async Task<byte[]?> ObterImagemAsync(int id, CancellationToken cancellationToken = default)
         {
             byte[]? imagem = await _repository.ObterImgAsync(id, cancellationToken);
             if (imagem == null || imagem.Length == 0)
             {
-                throw new DomainException("Funcionário não possui imagem cadastrada.");
+                return null;
             }
 
             return imagem;

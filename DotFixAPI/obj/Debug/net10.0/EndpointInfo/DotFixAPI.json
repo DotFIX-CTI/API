@@ -1547,12 +1547,10 @@
           "cep",
           "cidade",
           "dataAgendamento",
-          "emailCliente",
           "estado",
           "logradouro",
           "nomeCliente",
-          "nomeServico",
-          "telefoneCliente"
+          "nomeServico"
         ],
         "type": "object",
         "properties": {
@@ -1565,12 +1563,14 @@
             "maxLength": 150,
             "minLength": 0,
             "type": "string",
-            "format": "email"
+            "format": "email",
+            "nullable": true
           },
           "telefoneCliente": {
             "maxLength": 15,
             "minLength": 0,
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "nomeServico": {
             "maxLength": 100,

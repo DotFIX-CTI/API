@@ -51,7 +51,12 @@ namespace DotFixAPI.Controllers
         {
             try
             {
-                byte[] bytes = await _service.ObterImagemAsync(id, cancellationToken);
+                byte[]? bytes = await _service.ObterImagemAsync(id, cancellationToken);
+                if (bytes == null || bytes.Length == 0)
+                {
+                    return NoContent();
+                }
+
                 string contentType = ImagemByte.ObterMimeType(bytes);
                 return File(bytes, contentType);
             }
@@ -64,7 +69,7 @@ namespace DotFixAPI.Controllers
                 return StatusCode(500, new { mensagem = "Erro interno ao buscar imagem do funcionário." });
             }
         }
-        
+
         // POST
         [HttpPost]
         [Consumes("multipart/form-data")]

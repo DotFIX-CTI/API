@@ -11,13 +11,23 @@
             CancellationToken cancellationToken = default)
         {
             byte[]? bytesEnviados = await ImagemByte.LerBytesImagemAsync(fotoEnviada, cancellationToken);
-            if (bytesEnviados is not null)
+            if (bytesEnviados is { Length: > 0 })
                 return bytesEnviados;
 
             if (!removerImagem && imagemAtual is { Length: > 0 })
                 return imagemAtual;
 
-            return avatarService.GerarPng(textoFallback);
+            if (string.IsNullOrWhiteSpace(textoFallback))
+                return Array.Empty<byte>();
+
+            try
+            {
+                return avatarService.GerarPng(textoFallback);
+            }
+            catch
+            {
+                return Array.Empty<byte>();
+            }
         }
     }
 }

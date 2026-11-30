@@ -24,9 +24,15 @@ namespace DotFixAPI.Applications.Conversao
 
         public byte[] GerarPng(string nomeEquipe, int tamanho = 256)
         {
+            if (tamanho <= 0)
+                tamanho = 256;
+
             string iniciais = ExtrairIniciais(nomeEquipe);
 
-            using var surface = SKSurface.Create(new SKImageInfo(tamanho, tamanho, SKColorType.Rgba8888, SKAlphaType.Premul));
+            var info = new SKImageInfo(tamanho, tamanho, SKColorType.Rgba8888, SKAlphaType.Premul);
+            using var surface = SKSurface.Create(info)
+                ?? throw new InvalidOperationException("Não foi possível criar a superfície gráfica para gerar o avatar.");
+
             SKCanvas canvas = surface.Canvas;
             canvas.Clear(SKColors.Transparent);
 
@@ -39,10 +45,11 @@ namespace DotFixAPI.Applications.Conversao
             canvas.DrawRect(0, 0, tamanho, tamanho, bgPaint);
 
             using var typeface = SKTypeface.FromFamilyName(
-                "Sans-Serif",
-                SKFontStyleWeight.SemiBold,
-                SKFontStyleWidth.Normal,
-                SKFontStyleSlant.Upright);
+                    "Sans-Serif",
+                    SKFontStyleWeight.SemiBold,
+                    SKFontStyleWidth.Normal,
+                    SKFontStyleSlant.Upright)
+                ?? SKTypeface.Default;
 
             using var font = new SKFont(typeface, tamanho * 0.32f);
 
@@ -58,9 +65,17 @@ namespace DotFixAPI.Applications.Conversao
 
             canvas.DrawText(iniciais, x, y, SKTextAlign.Center, font, textPaint);
 
-            using SKImage image = surface.Snapshot();
-            using SKData data = image.Encode(SKEncodedImageFormat.Png, 100);
-            return data.ToArray();
+            using SKImage image = surface.Snapshot()
+                ?? throw new InvalidOperationException("Não foi possível capturar o snapshot da imagem gerada.");
+
+            using SKData data = image.Encode(SKEncodedImageFormat.Png, 100)
+                ?? throw new InvalidOperationException("Falha ao codificar a imagem em PNG.");
+
+            byte[] bytes = data.ToArray();
+            if (bytes.Length == 0)
+                throw new InvalidOperationException("A imagem PNG gerada resultou vazia.");
+
+            return bytes;
         }
 
         public string GerarSvg(string nomeEquipe, int tamanho = 128)
