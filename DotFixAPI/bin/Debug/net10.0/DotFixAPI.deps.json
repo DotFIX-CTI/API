@@ -12,8 +12,8 @@
           "Microsoft.EntityFrameworkCore": "10.0.14",
           "Microsoft.EntityFrameworkCore.Design": "10.0.14",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.14",
-          "Swashbuckle.AspNetCore": "10.3.1",
-          "System.Security.Cryptography.Pkcs": "10.0.14"
+          "SkiaSharp": "4.158.0",
+          "Swashbuckle.AspNetCore": "10.3.1"
         },
         "runtime": {
           "DotFixAPI.dll": {}
@@ -371,8 +371,7 @@
           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2",
           "Microsoft.SqlServer.Server": "1.0.0",
           "System.Configuration.ConfigurationManager": "9.0.11",
-          "System.IdentityModel.Tokens.Jwt": "8.19.2",
-          "System.Security.Cryptography.Pkcs": "10.0.14"
+          "System.IdentityModel.Tokens.Jwt": "8.19.2"
         },
         "runtime": {
           "lib/net9.0/Microsoft.Data.SqlClient.dll": {
@@ -707,6 +706,61 @@
           }
         }
       },
+      "SkiaSharp/4.158.0": {
+        "dependencies": {
+          "SkiaSharp.NativeAssets.Win32": "4.158.0",
+          "SkiaSharp.NativeAssets.macOS": "4.158.0"
+        },
+        "runtime": {
+          "lib/net10.0/SkiaSharp.dll": {
+            "assemblyVersion": "4.158.0.0",
+            "fileVersion": "4.158.0.0"
+          }
+        }
+      },
+      "SkiaSharp.NativeAssets.macOS/4.158.0": {
+        "runtimeTargets": {
+          "runtimes/osx/native/libSkiaSharp.dylib": {
+            "rid": "osx",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "SkiaSharp.NativeAssets.Win32/4.158.0": {
+        "runtimeTargets": {
+          "runtimes/win-arm64/native/libSkiaSharp.dll": {
+            "rid": "win-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-arm64/native/libSkiaSharp.pdb": {
+            "rid": "win-arm64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x64/native/libSkiaSharp.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x64/native/libSkiaSharp.pdb": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x86/native/libSkiaSharp.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x86/native/libSkiaSharp.pdb": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
       "Swashbuckle.AspNetCore/10.3.1": {
         "dependencies": {
           "Swashbuckle.AspNetCore.Swagger": "10.3.1",
@@ -851,22 +905,6 @@
           "lib/net8.0/System.Memory.Data.dll": {
             "assemblyVersion": "8.0.0.1",
             "fileVersion": "8.0.1024.46610"
-          }
-        }
-      },
-      "System.Security.Cryptography.Pkcs/10.0.14": {
-        "runtime": {
-          "lib/net10.0/System.Security.Cryptography.Pkcs.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1426.52326"
-          }
-        },
-        "runtimeTargets": {
-          "runtimes/win/lib/net10.0/System.Security.Cryptography.Pkcs.dll": {
-            "rid": "win",
-            "assetType": "runtime",
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1426.52326"
           }
         }
       },
@@ -1131,6 +1169,27 @@
       "path": "newtonsoft.json/13.0.4",
       "hashPath": "newtonsoft.json.13.0.4.nupkg.sha512"
     },
+    "SkiaSharp/4.158.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-EcQW2hYO9N23HaU3JbuqLJOsowxt9uJBBTUvQK9hNvs+sJOz17IBE6gpd5L8R6RcbvalbuRtI4WslZSfS/edVQ==",
+      "path": "skiasharp/4.158.0",
+      "hashPath": "skiasharp.4.158.0.nupkg.sha512"
+    },
+    "SkiaSharp.NativeAssets.macOS/4.158.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KldVRYCbwIQtAfUyGGKnkPeGYZohvRikZI0sHe9f4QxN0LtKqn70j4GB4diEVcfpO5/Tt3+H/aIqUCZ1wRgTdg==",
+      "path": "skiasharp.nativeassets.macos/4.158.0",
+      "hashPath": "skiasharp.nativeassets.macos.4.158.0.nupkg.sha512"
+    },
+    "SkiaSharp.NativeAssets.Win32/4.158.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7+7mqPOFD8oINjuVHS358PpOX2yERNnBZbQDFhPeHxEYLpOmMEaO+k7XzKdhPEUiPRZtLvf3RmG1xJRaAaEUZw==",
+      "path": "skiasharp.nativeassets.win32/4.158.0",
+      "hashPath": "skiasharp.nativeassets.win32.4.158.0.nupkg.sha512"
+    },
     "Swashbuckle.AspNetCore/10.3.1": {
       "type": "package",
       "serviceable": true,
@@ -1235,13 +1294,6 @@
       "sha512": "sha512-BVYuec3jV23EMRDeR7Dr1/qhx7369dZzJ9IWy2xylvb4YfXsrUxspWc4UWYid/tj4zZK58uGZqn2WQiaDMhmAg==",
       "path": "system.memory.data/8.0.1",
       "hashPath": "system.memory.data.8.0.1.nupkg.sha512"
-    },
-    "System.Security.Cryptography.Pkcs/10.0.14": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-Wz+IgL2xpg8KJ4i2VWj6uz1PmZNu4Q0Ljlwd73P9Vze5NcOBtctLii3itV0PB2MpOqwqDEGfB6RCdv94A4E5yQ==",
-      "path": "system.security.cryptography.pkcs/10.0.14",
-      "hashPath": "system.security.cryptography.pkcs.10.0.14.nupkg.sha512"
     },
     "System.Security.Cryptography.ProtectedData/9.0.11": {
       "type": "package",

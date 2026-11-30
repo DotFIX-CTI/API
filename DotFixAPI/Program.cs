@@ -1,5 +1,7 @@
 using DotFixAPI.Applications.Autenticacao;
+using DotFixAPI.Applications.Conversao;
 using DotFixAPI.Applications.Services;
+using DotFixAPI.Applications.Startup;
 using DotFixAPI.Contexts;
 using DotFixAPI.Interfaces;
 using DotFixAPI.Repositories;
@@ -97,6 +99,12 @@ builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoReposi
 builder.Services.AddScoped<EquipeService>();
 builder.Services.AddScoped<AgendamentoService>();
 builder.Services.AddScoped<FuncionarioService>();
+
+// SKIASHARP - Gerador de imagem
+// Inicia fazendo a validação dos funcionários e equipes
+// ↳ caso não possuam imagem, gera uma imagem padrão com as iniciais do nome
+builder.Services.AddScoped<IAvatarService, AvatarService>();
+builder.Services.AddHostedService<InicializadorImagensService>();
 
 var app = builder.Build();
 

@@ -98,3 +98,6 @@ CREATE TABLE Agendamento(
 	CONSTRAINT FK_Agendamento_StatusAgendamentoID FOREIGN KEY (StatusAgendamentoID) REFERENCES StatusAgendamento(StatusAgendamentoID)
 );
 GO
+
+USE DotFix;
+GO

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "vq49QOTng/w=",
+  "dgSpecHash": "ie7fnrD+1+Y=",
   "success": true,
   "projectFilePath": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DotFixAPI.csproj",
   "expectedPackageFiles": [
@@ -43,6 +43,9 @@
     "C:\\Users\\46581849820\\.nuget\\packages\\microsoft.visualstudio.solutionpersistence\\1.0.52\\microsoft.visualstudio.solutionpersistence.1.0.52.nupkg.sha512",
     "C:\\Users\\46581849820\\.nuget\\packages\\mono.texttemplating\\3.0.0\\mono.texttemplating.3.0.0.nupkg.sha512",
     "C:\\Users\\46581849820\\.nuget\\packages\\newtonsoft.json\\13.0.4\\newtonsoft.json.13.0.4.nupkg.sha512",
+    "C:\\Users\\46581849820\\.nuget\\packages\\skiasharp\\4.158.0\\skiasharp.4.158.0.nupkg.sha512",
+    "C:\\Users\\46581849820\\.nuget\\packages\\skiasharp.nativeassets.macos\\4.158.0\\skiasharp.nativeassets.macos.4.158.0.nupkg.sha512",
+    "C:\\Users\\46581849820\\.nuget\\packages\\skiasharp.nativeassets.win32\\4.158.0\\skiasharp.nativeassets.win32.4.158.0.nupkg.sha512",
     "C:\\Users\\46581849820\\.nuget\\packages\\swashbuckle.aspnetcore\\10.3.1\\swashbuckle.aspnetcore.10.3.1.nupkg.sha512",
     "C:\\Users\\46581849820\\.nuget\\packages\\swashbuckle.aspnetcore.swagger\\10.3.1\\swashbuckle.aspnetcore.swagger.10.3.1.nupkg.sha512",
     "C:\\Users\\46581849820\\.nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\10.3.1\\swashbuckle.aspnetcore.swaggergen.10.3.1.nupkg.sha512",

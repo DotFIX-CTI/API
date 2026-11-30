@@ -10,11 +10,13 @@ namespace DotFixAPI.Applications.Services
     {
         // CONSTRUTORES
         private readonly IEquipeRepository _repository;
+        private readonly IAvatarService _avatarService;
         private const string ENDERECO_SEDE = "Rua Salgado de Castro, 46 - Centro (Sede)";
 
-        public EquipeService(IEquipeRepository repository)
+        public EquipeService(IEquipeRepository repository, IAvatarService avatarService)
         {
             _repository = repository;
+            _avatarService = avatarService;
         }
 
         // DTO
@@ -126,7 +128,13 @@ namespace DotFixAPI.Applications.Services
             if (funcionariosEncontrados.Any(f => f.EquipeID != null))
                 throw new DomainException("Um ou mais funcionários já pertencem a outra equipe.");
 
-            byte[]? imagemBytes = await ImagemByte.LerBytesImagemAsync(dto.Img, cancellationToken);
+            byte[] imagemBytes = await ResolucaoImagemHelper.ResolverImagemAsync(
+                fotoEnviada: dto.Img,
+                imagemAtual: null,
+                removerImagem: false,
+                textoFallback: dto.NomeEquipe,
+                avatarService: _avatarService,
+                cancellationToken: cancellationToken);
 
             var novaEquipe = new Equipe
             {
@@ -167,15 +175,13 @@ namespace DotFixAPI.Applications.Services
 
             equipe.NomeEquipe = dto.NomeEquipe;
             equipe.StatusEquipeID = dto.StatusEquipeID;
-
-            if (dto.RemoverImagem)
-            {
-                equipe.Imagem = null;
-            }
-            else if (dto.Img is { Length: > 0 })
-            {
-                equipe.Imagem = await ImagemByte.LerBytesImagemAsync(dto.Img, cancellationToken);
-            }
+            equipe.Imagem = await ResolucaoImagemHelper.ResolverImagemAsync(
+                fotoEnviada: dto.Img,
+                imagemAtual: equipe.Imagem,
+                removerImagem: dto.RemoverImagem,
+                textoFallback: equipe.NomeEquipe,
+                avatarService: _avatarService,
+                cancellationToken: cancellationToken);
 
             await _repository.AtualizarAsync(equipe, dto.FuncionariosIds, cancellationToken);
 
