@@ -252,5 +252,5 @@ namespace DotFixAPI.Controllers
 				return StatusCode(500, new { mensagem = "Erro interno ao deletar agendamento." });
 			}
 		}
-	}
+	}x'
 }
