@@ -1,5 +1,7 @@
 using DotFixAPI.Applications.Autenticacao;
+using DotFixAPI.Applications.Conversao;
 using DotFixAPI.Applications.Services;
+using DotFixAPI.Applications.Startup;
 using DotFixAPI.Contexts;
 using DotFixAPI.Interfaces;
 using DotFixAPI.Repositories;
@@ -11,7 +13,11 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// JWT Services & Authentication
+// Connection string -> Puxando do appsettings.json
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' não configurada.");
+
+// JWT Services & Autenticação
 builder.Services.AddScoped<GeradorTokenJwt>();
 builder.Services.AddScoped<AutenticacaoService>();
 
@@ -75,9 +81,6 @@ builder.Services.AddSwaggerGen(c =>
 	});
 });
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-	?? "Server=(localdb)\\MSSQLLocalDB;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True;";
-
 builder.Services.AddDbContext<DotFixContext>(options =>
 	options.UseSqlServer(connectionString));
 
@@ -97,6 +100,12 @@ builder.Services.AddScoped<EquipeService>();
 builder.Services.AddScoped<AgendamentoService>();
 builder.Services.AddScoped<FuncionarioService>();
 
+// SKIASHARP - Gerador de imagem
+// Inicia fazendo a validação dos funcionários e equipes
+// ↳ caso não possuam imagem, gera uma imagem padrão com as iniciais do nome
+builder.Services.AddScoped<IAvatarService, AvatarService>();
+builder.Services.AddHostedService<InicializadorImagensService>();
+
 var app = builder.Build();
 
 app.UseCors("CorsPolicy");
@@ -115,7 +124,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 
-app.UseAuthentication(); // Importante incluir antes do UseAuthorization
+app.UseAuthentication(); // Importante incluir antes do UseAuthorization!
 app.UseAuthorization();
 app.MapControllers();
 

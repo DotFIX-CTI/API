@@ -629,19 +629,52 @@
         ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/CriarEquipeDto"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CriarEquipeDto"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/CriarEquipeDto"
+                "required": [
+                  "FuncionariosIds",
+                  "NomeEquipe"
+                ],
+                "type": "object",
+                "properties": {
+                  "NomeEquipe": {
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "type": "string"
+                  },
+                  "StatusEquipeID": {
+                    "maximum": 2147483647,
+                    "minimum": 1,
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "FuncionariosIds": {
+                    "minItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  },
+                  "Img": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "NomeEquipe": {
+                  "style": "form"
+                },
+                "StatusEquipeID": {
+                  "style": "form"
+                },
+                "FuncionariosIds": {
+                  "style": "form"
+                },
+                "Img": {
+                  "style": "form"
+                }
               }
             }
           }
@@ -726,19 +759,56 @@
         ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/AtualizarEquipeDto"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AtualizarEquipeDto"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/AtualizarEquipeDto"
+                "required": [
+                  "NomeEquipe"
+                ],
+                "type": "object",
+                "properties": {
+                  "NomeEquipe": {
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "type": "string"
+                  },
+                  "StatusEquipeID": {
+                    "maximum": 2147483647,
+                    "minimum": 1,
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "FuncionariosIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int32"
+                    }
+                  },
+                  "Img": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "RemoverImagem": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "encoding": {
+                "NomeEquipe": {
+                  "style": "form"
+                },
+                "StatusEquipeID": {
+                  "style": "form"
+                },
+                "FuncionariosIds": {
+                  "style": "form"
+                },
+                "Img": {
+                  "style": "form"
+                },
+                "RemoverImagem": {
+                  "style": "form"
+                }
               }
             }
           }
@@ -767,6 +837,29 @@
         }
       },
       "delete": {
+        "tags": [
+          "Equipe"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Equipe/imagem/{id}": {
+      "get": {
         "tags": [
           "Equipe"
         ],
@@ -996,9 +1089,6 @@
                     "type": "integer",
                     "format": "int32"
                   },
-                  "ImgUrl": {
-                    "type": "string"
-                  },
                   "Img": {
                     "type": "string",
                     "format": "binary"
@@ -1019,9 +1109,6 @@
                   "style": "form"
                 },
                 "TipoFuncionarioID": {
-                  "style": "form"
-                },
-                "ImgUrl": {
                   "style": "form"
                 },
                 "Img": {
@@ -1381,26 +1468,6 @@
         },
         "additionalProperties": false
       },
-      "AtualizarEquipeDto": {
-        "required": [
-          "nomeEquipe"
-        ],
-        "type": "object",
-        "properties": {
-          "nomeEquipe": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
-          },
-          "statusEquipeID": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          }
-        },
-        "additionalProperties": false
-      },
       "AtualizarSenhaDto": {
         "required": [
           "senha"
@@ -1480,12 +1547,10 @@
           "cep",
           "cidade",
           "dataAgendamento",
-          "emailCliente",
           "estado",
           "logradouro",
           "nomeCliente",
-          "nomeServico",
-          "telefoneCliente"
+          "nomeServico"
         ],
         "type": "object",
         "properties": {
@@ -1498,12 +1563,14 @@
             "maxLength": 150,
             "minLength": 0,
             "type": "string",
-            "format": "email"
+            "format": "email",
+            "nullable": true
           },
           "telefoneCliente": {
             "maxLength": 15,
             "minLength": 0,
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "nomeServico": {
             "maxLength": 100,
@@ -1551,26 +1618,6 @@
           "dataAgendamento": {
             "type": "string",
             "format": "date-time"
-          }
-        },
-        "additionalProperties": false
-      },
-      "CriarEquipeDto": {
-        "required": [
-          "nomeEquipe"
-        ],
-        "type": "object",
-        "properties": {
-          "nomeEquipe": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
-          },
-          "statusEquipeID": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -1702,6 +1749,10 @@
             "format": "int32"
           },
           "nomeEquipe": {
+            "type": "string",
+            "nullable": true
+          },
+          "imgUrl": {
             "type": "string",
             "nullable": true
           },

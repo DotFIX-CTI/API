@@ -354,9 +354,24 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "equipeDto",
-        "Type": "DotFixAPI.DTOs.CriarEquipeDto",
-        "IsRequired": true
+        "Name": "NomeEquipe",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "StatusEquipeID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "FuncionariosIds",
+        "Type": "System.Collections.Generic.List\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "Img",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": [
@@ -411,9 +426,29 @@
         "IsRequired": true
       },
       {
-        "Name": "dto",
-        "Type": "DotFixAPI.DTOs.AtualizarEquipeDto",
-        "IsRequired": true
+        "Name": "NomeEquipe",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "StatusEquipeID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "FuncionariosIds",
+        "Type": "System.Collections.Generic.List\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "Img",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "RemoverImagem",
+        "Type": "System.Boolean",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": [
@@ -433,6 +468,22 @@
     "Method": "Deletar",
     "RelativePath": "api/Equipe/{id}",
     "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.EquipeController",
+    "Method": "ObterImagem",
+    "RelativePath": "api/Equipe/imagem/{id}",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -572,11 +623,6 @@
       {
         "Name": "TipoFuncionarioID",
         "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
-        "IsRequired": false
-      },
-      {
-        "Name": "ImgUrl",
-        "Type": "System.String",
         "IsRequired": false
       },
       {

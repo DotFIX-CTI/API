@@ -1,3 +1,6 @@
+USE DotFix;
+GO
+
 -- =========================== --
 -- TABELAS DE DOMÍNIO / STATUS --
 -- =========================== --
@@ -16,7 +19,8 @@ INSERT INTO StatusAgendamento(NomeStatus) VALUES
 ('Concluído'), -- 1
 ('Pendente'),  -- 2
 ('Atrasado'),  -- 3
-('Cancelado'); -- 4
+('Cancelado'), -- 4
+('Aguardando Reagendamento'); -- 5
 GO
 
 -- =============================== --
@@ -802,8 +806,4 @@ INSERT INTO Agendamento (
     '04101-100', 'Rua Vergueiro', 'Vila Mariana', 'São Paulo', 'São Paulo',
     'Conjunto 304', '1650', '2026-11-13 11:00:00', -23.58750000, -46.63750000, 5, 4
 );
-GO
-
-ALTER TABLE Funcionario
-ADD Imagem VARCHAR(255) NULL;
 GO

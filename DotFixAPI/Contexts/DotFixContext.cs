@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using DotFixAPI.Domains;
+﻿using DotFixAPI.Domains;
 using Microsoft.EntityFrameworkCore;
 
 namespace DotFixAPI.Contexts;
@@ -30,19 +28,11 @@ public partial class DotFixContext : DbContext
 
     public virtual DbSet<TipoFuncionario> TipoFuncionario { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        if (!optionsBuilder.IsConfigured)
-        {
-            optionsBuilder.UseSqlServer("Server=N03S05-1253867;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True");
-        }
-    }
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Agendamento>(entity =>
         {
-            entity.HasKey(e => e.AgendamentoID).HasName("PK__Agendame__AE013113A9F4E84B");
+            entity.HasKey(e => e.AgendamentoID).HasName("PK__Agendame__AE013113AF317713");
 
             entity.Property(e => e.Bairro).HasMaxLength(100);
             entity.Property(e => e.CEP)
@@ -56,6 +46,7 @@ public partial class DotFixContext : DbContext
                 .HasMaxLength(150)
                 .IsUnicode(false);
             entity.Property(e => e.Estado).HasMaxLength(50);
+            entity.Property(e => e.JustificativaReagendamento).IsUnicode(false);
             entity.Property(e => e.Latitude).HasColumnType("decimal(10, 8)");
             entity.Property(e => e.Logradouro).HasMaxLength(100);
             entity.Property(e => e.Longitude).HasColumnType("decimal(11, 8)");
@@ -83,7 +74,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<Equipe>(entity =>
         {
-            entity.HasKey(e => e.EquipeID).HasName("PK__Equipe__DC0A3763A0E746B6");
+            entity.HasKey(e => e.EquipeID).HasName("PK__Equipe__DC0A3763A0C4E616");
 
             entity.Property(e => e.Latitude).HasColumnType("decimal(10, 8)");
             entity.Property(e => e.Longitude).HasColumnType("decimal(11, 8)");
@@ -99,7 +90,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<Funcionario>(entity =>
         {
-            entity.HasKey(e => e.FuncionarioID).HasName("PK__Funciona__297ECD4A89724FB3");
+            entity.HasKey(e => e.FuncionarioID).HasName("PK__Funciona__297ECD4AEDEE4A88");
 
             entity.Property(e => e.Email)
                 .HasMaxLength(150)
@@ -121,7 +112,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<SedeDaEmpresa>(entity =>
         {
-            entity.HasKey(e => e.SedeDaEmpresaID).HasName("PK__SedeDaEm__5CABBDF8763BF4C7");
+            entity.HasKey(e => e.SedeDaEmpresaID).HasName("PK__SedeDaEm__5CABBDF808D1C828");
 
             entity.Property(e => e.Bairro).HasMaxLength(100);
             entity.Property(e => e.CEP)
@@ -139,7 +130,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<StatusAgendamento>(entity =>
         {
-            entity.HasKey(e => e.StatusAgendamentoID).HasName("PK__StatusAg__0C862FF93E39C2C8");
+            entity.HasKey(e => e.StatusAgendamentoID).HasName("PK__StatusAg__0C862FF9423D6D20");
 
             entity.Property(e => e.NomeStatus)
                 .HasMaxLength(50)
@@ -148,7 +139,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<StatusEquipe>(entity =>
         {
-            entity.HasKey(e => e.StatusEquipeID).HasName("PK__StatusEq__03FE5E0736C3952D");
+            entity.HasKey(e => e.StatusEquipeID).HasName("PK__StatusEq__03FE5E072780461B");
 
             entity.Property(e => e.NomeStatus)
                 .HasMaxLength(50)
@@ -157,10 +148,10 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<TipoFuncionario>(entity =>
         {
-            entity.HasKey(e => e.TipoFuncionarioID).HasName("PK__TipoFunc__C26355AAB21AFB8F");
+            entity.HasKey(e => e.TipoFuncionarioID).HasName("PK__TipoFunc__C26355AA14D2ABC2");
 
             entity.Property(e => e.NomeTipo)
-                .HasMaxLength(50)
+                .HasMaxLength(30)
                 .IsUnicode(false);
         });
 

@@ -37,12 +37,13 @@ public partial class Agendamento
 
     public decimal Longitude { get; set; }
 
+    public string? JustificativaReagendamento { get; set; }
+
     public int EquipeID { get; set; }
 
     public int StatusAgendamentoID { get; set; }
-	public string? JustificativaReagendamento { get; set; }
 
-	public virtual Equipe Equipe { get; set; } = null!;
+    public virtual Equipe Equipe { get; set; } = null!;
 
     public virtual StatusAgendamento StatusAgendamento { get; set; } = null!;
 }
