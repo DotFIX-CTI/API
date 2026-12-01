@@ -45,6 +45,7 @@ namespace DotFixAPI.Applications.Services
 				DataAgendamento = agendamento.DataAgendamento.ToString("yyyy-MM-ddTHH:mm:ss"),
 				Latitude = agendamento.Latitude.ToString(CultureInfo.InvariantCulture),
 				Longitude = agendamento.Longitude.ToString(CultureInfo.InvariantCulture),
+				JustificativaReagendamento = agendamento.JustificativaReagendamento,
 				Equipe = agendamento.Equipe is null
 					? null
 					: new EquipeResumoDto

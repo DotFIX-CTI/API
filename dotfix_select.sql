@@ -1,6 +1,17 @@
 USE DotFix
 GO
 
+-- SELECT para conferência rápida dos totais por status e agendamentos após o ajuste
+SELECT
+    SA.StatusAgendamentoID,
+    SA.NomeStatus,
+    COUNT(A.AgendamentoID) AS TotalAgendamentos
+FROM StatusAgendamento SA
+LEFT JOIN Agendamento A ON A.StatusAgendamentoID = SA.StatusAgendamentoID
+GROUP BY SA.StatusAgendamentoID, SA.NomeStatus
+ORDER BY SA.StatusAgendamentoID;
+GO
+
 -- SELECT dos agendamentos, com nome da equipe e status
 SELECT
     a.AgendamentoID,
