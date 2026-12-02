@@ -1,4 +1,6 @@
-﻿using DotFixAPI.Domains;
+﻿using System;
+using System.Collections.Generic;
+using DotFixAPI.Domains;
 using Microsoft.EntityFrameworkCore;
 
 namespace DotFixAPI.Contexts;
@@ -28,11 +30,15 @@ public partial class DotFixContext : DbContext
 
     public virtual DbSet<TipoFuncionario> TipoFuncionario { get; set; }
 
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True");
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Agendamento>(entity =>
         {
-            entity.HasKey(e => e.AgendamentoID).HasName("PK__Agendame__AE013113AF317713");
+            entity.HasKey(e => e.AgendamentoID).HasName("PK__Agendame__AE013113536A8938");
 
             entity.Property(e => e.Bairro).HasMaxLength(100);
             entity.Property(e => e.CEP)
@@ -74,7 +80,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<Equipe>(entity =>
         {
-            entity.HasKey(e => e.EquipeID).HasName("PK__Equipe__DC0A3763A0C4E616");
+            entity.HasKey(e => e.EquipeID).HasName("PK__Equipe__DC0A3763EB420DC0");
 
             entity.Property(e => e.Latitude).HasColumnType("decimal(10, 8)");
             entity.Property(e => e.Longitude).HasColumnType("decimal(11, 8)");
@@ -90,7 +96,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<Funcionario>(entity =>
         {
-            entity.HasKey(e => e.FuncionarioID).HasName("PK__Funciona__297ECD4AEDEE4A88");
+            entity.HasKey(e => e.FuncionarioID).HasName("PK__Funciona__297ECD4A22FF39B4");
 
             entity.Property(e => e.Email)
                 .HasMaxLength(150)
@@ -112,7 +118,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<SedeDaEmpresa>(entity =>
         {
-            entity.HasKey(e => e.SedeDaEmpresaID).HasName("PK__SedeDaEm__5CABBDF808D1C828");
+            entity.HasKey(e => e.SedeDaEmpresaID).HasName("PK__SedeDaEm__5CABBDF884A06F58");
 
             entity.Property(e => e.Bairro).HasMaxLength(100);
             entity.Property(e => e.CEP)
@@ -130,7 +136,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<StatusAgendamento>(entity =>
         {
-            entity.HasKey(e => e.StatusAgendamentoID).HasName("PK__StatusAg__0C862FF9423D6D20");
+            entity.HasKey(e => e.StatusAgendamentoID).HasName("PK__StatusAg__0C862FF94393B4BD");
 
             entity.Property(e => e.NomeStatus)
                 .HasMaxLength(50)
@@ -139,7 +145,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<StatusEquipe>(entity =>
         {
-            entity.HasKey(e => e.StatusEquipeID).HasName("PK__StatusEq__03FE5E072780461B");
+            entity.HasKey(e => e.StatusEquipeID).HasName("PK__StatusEq__03FE5E071C927985");
 
             entity.Property(e => e.NomeStatus)
                 .HasMaxLength(50)
@@ -148,7 +154,7 @@ public partial class DotFixContext : DbContext
 
         modelBuilder.Entity<TipoFuncionario>(entity =>
         {
-            entity.HasKey(e => e.TipoFuncionarioID).HasName("PK__TipoFunc__C26355AA14D2ABC2");
+            entity.HasKey(e => e.TipoFuncionarioID).HasName("PK__TipoFunc__C26355AA79660F14");
 
             entity.Property(e => e.NomeTipo)
                 .HasMaxLength(30)

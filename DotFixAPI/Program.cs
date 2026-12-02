@@ -1,4 +1,5 @@
 using DotFixAPI.Applications.Autenticacao;
+using DotFixAPI.Applications.Configuracoes;
 using DotFixAPI.Applications.Conversao;
 using DotFixAPI.Applications.Services;
 using DotFixAPI.Applications.Startup;
@@ -7,9 +8,13 @@ using DotFixAPI.Interfaces;
 using DotFixAPI.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Text;
+using DotNetEnv;
+
+Env.Load(); // Carrega o .env antes de construir o WebApplicationBuilder
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -99,6 +104,16 @@ builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoReposi
 builder.Services.AddScoped<EquipeService>();
 builder.Services.AddScoped<AgendamentoService>();
 builder.Services.AddScoped<FuncionarioService>();
+
+// IA - Preenchimento automático de formulário (autofill)
+// ↳ Usa IHttpClientFactory + IOptions<AiSettings> (Endpoint, ApiKey, Model e TimeoutSegundos)
+builder.Services.Configure<AiSettings>(builder.Configuration.GetSection(AiSettings.SectionName));
+builder.Services.AddHttpClient<IFormExtractionService, FormExtractionService>((serviceProvider, client) =>
+{
+	AiSettings aiSettings = serviceProvider.GetRequiredService<IOptions<AiSettings>>().Value;
+	int timeoutSegundos = aiSettings.TimeoutSegundos > 0 ? aiSettings.TimeoutSegundos : 30;
+	client.Timeout = TimeSpan.FromSeconds(timeoutSegundos);
+});
 
 // SKIASHARP - Gerador de imagem
 // Inicia fazendo a validação dos funcionários e equipes
