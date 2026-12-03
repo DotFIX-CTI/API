@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Users\\46581849820\\Desktop\\API\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\.env||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\.env||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\.env.example||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\.env.example||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
@@ -14,11 +22,37 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": ".env.example",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\.env.example",
+              "RelativeDocumentMoniker": "DotFixAPI\\.env.example",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\.env.example",
+              "RelativeToolTip": "DotFixAPI\\.env.example",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAACKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-03T18:12:09.509Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": ".env",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\.env",
+              "RelativeDocumentMoniker": "DotFixAPI\\.env",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\.env",
+              "RelativeToolTip": "DotFixAPI\\.env",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-03T14:51:48.256Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "launchSettings.json",
               "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "DotFixAPI\\Properties\\launchSettings.json",
@@ -26,7 +60,7 @@
               "RelativeToolTip": "DotFixAPI\\Properties\\launchSettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-02T19:52:51.845Z",
+              "WhenOpened": "2026-12-03T14:51:00.767Z",
               "EditorCaption": ""
             }
           ]

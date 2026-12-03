@@ -1,4 +1,6 @@
-﻿using System;
+﻿
+
+using System;
 using System.Collections.Generic;
 using DotFixAPI.Domains;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +20,8 @@ public partial class DotFixContext : DbContext
 
     public virtual DbSet<Agendamento> Agendamento { get; set; }
 
+    public virtual DbSet<CodigoRecuperacaoSenha> CodigoRecuperacaoSenha { get; set; }
+
     public virtual DbSet<Equipe> Equipe { get; set; }
 
     public virtual DbSet<Funcionario> Funcionario { get; set; }
@@ -30,9 +34,15 @@ public partial class DotFixContext : DbContext
 
     public virtual DbSet<TipoFuncionario> TipoFuncionario { get; set; }
 
+    // Só usa o LocalDB quando ninguém configurou a conexão (ex.: ferramentas do EF no PC).
+    // Na API, a conexão vem do Program.cs (appsettings ou variável de ambiente ConnectionStrings__DefaultConnection).
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True");
+    {
+        if (!optionsBuilder.IsConfigured)
+        {
+            optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=DotFix;Trusted_Connection=True;TrustServerCertificate=True");
+        }
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -76,6 +86,23 @@ public partial class DotFixContext : DbContext
                 .HasForeignKey(d => d.StatusAgendamentoID)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Agendamento_StatusAgendamentoID");
+        });
+
+        modelBuilder.Entity<CodigoRecuperacaoSenha>(entity =>
+        {
+            entity.HasKey(e => e.CodigoRecuperacaoSenhaID).HasName("PK__CodigoRe__0B2B5C0A1D0F6F31");
+
+            entity.Property(e => e.CodigoHash)
+                .HasMaxLength(64)
+                .IsUnicode(false)
+                .IsFixedLength();
+
+            entity.Property(e => e.CriadoEm).HasDefaultValueSql("(getutcdate())");
+
+            entity.HasOne(d => d.Funcionario).WithMany()
+                .HasForeignKey(d => d.FuncionarioID)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_CodigoRecuperacaoSenha_FuncionarioID");
         });
 
         modelBuilder.Entity<Equipe>(entity =>

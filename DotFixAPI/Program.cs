@@ -25,6 +25,11 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 // JWT Services & Autenticação
 builder.Services.AddScoped<GeradorTokenJwt>();
 builder.Services.AddScoped<AutenticacaoService>();
+builder.Services.AddScoped<RecuperacaoSenhaService>();
+
+// GOOGLE - Login com Google (validação do ID token)
+// ↳ Usa IOptions<GoogleSettings> (ClientId do OAuth 2.0)
+builder.Services.Configure<GoogleSettings>(builder.Configuration.GetSection(GoogleSettings.SectionName));
 
 var jwtKey = builder.Configuration["Jwt:Key"] ?? "SENHA_SUPER_SECRETA_CRIACAO_DA_CHAVE_JWT_32";
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "DotFixApi";
@@ -98,6 +103,7 @@ builder.Services.AddHttpClient<IGeolocalizacaoService, GeolocalizacaoService>();
 builder.Services.AddScoped<ISedeDaEmpresaRepository, SedeDaEmpresaRepository>();
 builder.Services.AddScoped<ITipoFuncionarioRepository, TipoFuncionarioRepository>();
 builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoRepository>();
+builder.Services.AddScoped<ICodigoRecuperacaoRepository, CodigoRecuperacaoRepository>();
 
 
 // SERVICE
@@ -120,6 +126,16 @@ builder.Services.AddHttpClient<IFormExtractionService, FormExtractionService>((s
 // ↳ caso não possuam imagem, gera uma imagem padrão com as iniciais do nome
 builder.Services.AddScoped<IAvatarService, AvatarService>();
 builder.Services.AddHostedService<InicializadorImagensService>();
+
+// MAILJET - Envio de e-mail (código de recuperação de senha)
+// ↳ Usa IHttpClientFactory + IOptions<MailjetSettings> (BaseUrl, ApiKey, ApiSecret, RemetenteEmail e TimeoutSegundos)
+builder.Services.Configure<MailjetSettings>(builder.Configuration.GetSection(MailjetSettings.SectionName));
+builder.Services.AddHttpClient<IEmailService, MailjetEmailService>((serviceProvider, client) =>
+{
+	MailjetSettings mailjetSettings = serviceProvider.GetRequiredService<IOptions<MailjetSettings>>().Value;
+	int timeoutSegundos = mailjetSettings.TimeoutSegundos > 0 ? mailjetSettings.TimeoutSegundos : 30;
+	client.Timeout = TimeSpan.FromSeconds(timeoutSegundos);
+});
 
 var app = builder.Build();
 
