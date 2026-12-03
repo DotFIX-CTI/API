@@ -327,6 +327,22 @@
   },
   {
     "ContainingType": "DotFixAPI.Controllers.AutenticacaoController",
+    "Method": "EsqueciSenha",
+    "RelativePath": "api/Autenticacao/esqueci-senha",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "DotFixAPI.DTOs.EsqueciSenhaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.AutenticacaoController",
     "Method": "Login",
     "RelativePath": "api/Autenticacao/login",
     "HttpMethod": "POST",
@@ -350,6 +366,22 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "DotFixAPI.Controllers.AutenticacaoController",
+    "Method": "RedefinirSenha",
+    "RelativePath": "api/Autenticacao/redefinir-senha",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "DotFixAPI.DTOs.RedefinirSenhaDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "DotFixAPI.Controllers.EquipeController",

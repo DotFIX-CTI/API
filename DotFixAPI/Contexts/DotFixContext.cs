@@ -18,6 +18,8 @@ public partial class DotFixContext : DbContext
 
     public virtual DbSet<Agendamento> Agendamento { get; set; }
 
+    public virtual DbSet<CodigoRecuperacaoSenha> CodigoRecuperacaoSenha { get; set; }
+
     public virtual DbSet<Equipe> Equipe { get; set; }
 
     public virtual DbSet<Funcionario> Funcionario { get; set; }
@@ -76,6 +78,23 @@ public partial class DotFixContext : DbContext
                 .HasForeignKey(d => d.StatusAgendamentoID)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Agendamento_StatusAgendamentoID");
+        });
+
+        modelBuilder.Entity<CodigoRecuperacaoSenha>(entity =>
+        {
+            entity.HasKey(e => e.CodigoRecuperacaoSenhaID).HasName("PK__CodigoRe__0B2B5C0A1D0F6F31");
+
+            entity.Property(e => e.CodigoHash)
+                .HasMaxLength(64)
+                .IsUnicode(false)
+                .IsFixedLength();
+
+            entity.Property(e => e.CriadoEm).HasDefaultValueSql("(getutcdate())");
+
+            entity.HasOne(d => d.Funcionario).WithMany()
+                .HasForeignKey(d => d.FuncionarioID)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_CodigoRecuperacaoSenha_FuncionarioID");
         });
 
         modelBuilder.Entity<Equipe>(entity =>

@@ -60,6 +60,18 @@ CREATE TABLE Funcionario(
 );
 GO
 
+CREATE TABLE CodigoRecuperacaoSenha(
+	CodigoRecuperacaoSenhaID INT PRIMARY KEY IDENTITY,
+	FuncionarioID INT NOT NULL,
+	CodigoHash CHAR(64) NOT NULL,
+	ExpiraEm DATETIME2 NOT NULL,
+	Usado BIT NOT NULL DEFAULT 0,
+	CriadoEm DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+
+	CONSTRAINT FK_CodigoRecuperacaoSenha_FuncionarioID FOREIGN KEY (FuncionarioID) REFERENCES Funcionario(FuncionarioID)
+);
+GO
+
 CREATE TABLE SedeDaEmpresa(
 	SedeDaEmpresaID INT PRIMARY KEY IDENTITY,
 	CEP VARCHAR(12) NOT NULL,
