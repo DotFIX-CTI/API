@@ -1,5 +1,4 @@
-USE DotFix
-GO
+-- Execute conectado ao banco DotFix (Database=DotFix); Azure SQL não suporta USE
 
 -- SELECT para conferência rápida dos totais por status e agendamentos após o ajuste
 SELECT
