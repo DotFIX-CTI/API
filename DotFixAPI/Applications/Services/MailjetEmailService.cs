@@ -24,9 +24,11 @@ namespace DotFixAPI.Applications.Services
 		{
 			if (string.IsNullOrWhiteSpace(_settings.ApiKey) ||
 				string.IsNullOrWhiteSpace(_settings.ApiSecret) ||
-				string.IsNullOrWhiteSpace(_settings.RemetenteEmail))
-				throw new InvalidOperationException("Serviço de e-mail não configurado. Defina ApiKey, ApiSecret e RemetenteEmail na seção 'Mailjet' da configuração.");
+				string.IsNullOrWhiteSpace(_settings.RemetenteEmail) ||
+				_settings.TemplateId <= 0)
+				throw new InvalidOperationException("Serviço de e-mail não configurado. Defina ApiKey, ApiSecret, RemetenteEmail e TemplateId na seção 'Mailjet' da configuração.");
 
+			// Usa o template salvo no Mailjet; o assunto fica definido no próprio template
 			var mensagem = new
 			{
 				Messages = new[]
@@ -46,13 +48,13 @@ namespace DotFixAPI.Applications.Services
 								Name = nomeDestinatario
 							}
 						},
-						Subject = "DotFix - Código de recuperação de senha",
-						TextPart = $"Olá, {nomeDestinatario}!\n\nSeu código de recuperação de senha é: {codigo}\n\nO código expira em 15 minutos. Se você não solicitou a troca de senha, ignore este e-mail.",
-						HTMLPart = $@"<h3>Recuperação de senha - DotFix</h3>
-<p>Olá, {nomeDestinatario}!</p>
-<p>Seu código de recuperação de senha é:</p>
-<p style=""font-size:28px;font-weight:bold;letter-spacing:6px;"">{codigo}</p>
-<p>O código expira em <strong>15 minutos</strong>. Se você não solicitou a troca de senha, ignore este e-mail.</p>"
+						TemplateID = _settings.TemplateId,
+						TemplateLanguage = true,
+						Variables = new
+						{
+							nome = nomeDestinatario,
+							codigo
+						}
 					}
 				}
 			};
