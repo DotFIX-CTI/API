@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\47132586874\\Desktop\\DofFix - Deploy\\API\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\47132586874\\desktop\\doffix - deploy\\api\\dotfixapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\47132586874\\desktop\\doffix - deploy\\api\\dotfixapi\\controllers\\agendamentocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\controllers\\agendamentocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\47132586874\\desktop\\doffix - deploy\\api\\dotfixapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\47132586874\\desktop\\doffix - deploy\\api\\dotfixapi\\applications\\services\\equipeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -159,7 +159,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
@@ -199,7 +199,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\47132586874\\Desktop\\DofFix - Deploy\\API\\DotFixAPI\\Program.cs",
               "RelativeDocumentMoniker": "DotFixAPI\\Program.cs",
@@ -236,13 +236,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "AgendamentoController.cs",
               "DocumentMoniker": "C:\\Users\\47132586874\\Desktop\\DofFix - Deploy\\API\\DotFixAPI\\Controllers\\AgendamentoController.cs",
               "RelativeDocumentMoniker": "DotFixAPI\\Controllers\\AgendamentoController.cs",
               "ToolTip": "C:\\Users\\47132586874\\Desktop\\DofFix - Deploy\\API\\DotFixAPI\\Controllers\\AgendamentoController.cs",
               "RelativeToolTip": "DotFixAPI\\Controllers\\AgendamentoController.cs",
-              "ViewState": "AgIAAOUAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAOAAAAAAAAAAAIAwwDMBAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T11:26:50.791Z",
               "EditorCaption": ""
