@@ -1,38 +1,25 @@
--- Drop seguro derrubando conexões ativas
-USE master;
-GO
-
-IF EXISTS (SELECT name FROM sys.databases WHERE name = N'DotFix')
+IF DB_NAME() <> N'DotFix'
 BEGIN
-    ALTER DATABASE DotFix SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-    DROP DATABASE DotFix;
+    ;THROW 50000, 'Conecte-se ao banco DotFix (Database=DotFix) antes de executar este script.', 1;
 END
-GO
---
 
-CREATE DATABASE DotFix;
-GO
-
-USE DotFix;
-GO
+SET XACT_ABORT ON;
+BEGIN TRANSACTION;
 
 CREATE TABLE StatusEquipe(
 	StatusEquipeID INT PRIMARY KEY IDENTITY,
 	NomeStatus VARCHAR(50) NOT NULL
 );
-GO
 
 CREATE TABLE TipoFuncionario(
 	TipoFuncionarioID INT PRIMARY KEY IDENTITY,
 	NomeTipo VARCHAR(30) NOT NULL
 );
-GO
 
 CREATE TABLE StatusAgendamento(
 	StatusAgendamentoID INT PRIMARY KEY IDENTITY,
 	NomeStatus VARCHAR(50) NOT NULL
 );
-GO
 
 CREATE TABLE Equipe(
 	EquipeID INT PRIMARY KEY IDENTITY,
@@ -44,7 +31,6 @@ CREATE TABLE Equipe(
 
 	CONSTRAINT FK_Equipe_StatusEquipeID FOREIGN KEY (StatusEquipeID) REFERENCES StatusEquipe(StatusEquipeID)
 );
-GO
 
 CREATE TABLE Funcionario(
 	FuncionarioID INT PRIMARY KEY IDENTITY,
@@ -58,7 +44,6 @@ CREATE TABLE Funcionario(
 	CONSTRAINT FK_Funcionario_EquipeID FOREIGN KEY (EquipeID) REFERENCES Equipe(EquipeID),
 	CONSTRAINT FK_Funcionario_TipoFuncionarioID FOREIGN KEY(TipoFuncionarioID) REFERENCES TipoFuncionario(TipoFuncionarioID)
 );
-GO
 
 CREATE TABLE CodigoRecuperacaoSenha(
 	CodigoRecuperacaoSenhaID INT PRIMARY KEY IDENTITY,
@@ -70,7 +55,6 @@ CREATE TABLE CodigoRecuperacaoSenha(
 
 	CONSTRAINT FK_CodigoRecuperacaoSenha_FuncionarioID FOREIGN KEY (FuncionarioID) REFERENCES Funcionario(FuncionarioID)
 );
-GO
 
 CREATE TABLE SedeDaEmpresa(
 	SedeDaEmpresaID INT PRIMARY KEY IDENTITY,
@@ -83,7 +67,6 @@ CREATE TABLE SedeDaEmpresa(
 	Latitude DECIMAL(10, 8) NOT NULL,
 	Longitude DECIMAL(11, 8) NOT NULL
 );
-GO
 
 CREATE TABLE Agendamento(
 	AgendamentoID INT PRIMARY KEY IDENTITY,
@@ -109,7 +92,5 @@ CREATE TABLE Agendamento(
 	CONSTRAINT FK_Agendamento_EquipeID FOREIGN KEY (EquipeID) REFERENCES Equipe(EquipeID),
 	CONSTRAINT FK_Agendamento_StatusAgendamentoID FOREIGN KEY (StatusAgendamentoID) REFERENCES StatusAgendamento(StatusAgendamentoID)
 );
-GO
 
-USE DotFix;
-GO
+COMMIT TRANSACTION;

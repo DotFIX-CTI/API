@@ -37,6 +37,24 @@ namespace DotFixAPI.Controllers
             }
         }
 
+        [HttpPost("google")]
+        public async Task<ActionResult<TokenDto>> LoginGoogle(GoogleLoginDto dto, CancellationToken cancellationToken)
+        {
+            try
+            {
+                var token = await _service.LoginComGoogleAsync(dto, cancellationToken);
+                return Ok(token);
+            }
+            catch (DomainException ex)
+            {
+                return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao autenticar com o Google." });
+            }
+        }
+
         // POST - solicita o envio do código de recuperação por e-mail
         [HttpPost("esqueci-senha")]
         public async Task<IActionResult> EsqueciSenha(EsqueciSenhaDto dto, CancellationToken cancellationToken)

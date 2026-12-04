@@ -14,6 +14,8 @@ namespace DotFixAPI.Applications.Configuracoes
 
 		public string RemetenteNome { get; set; } = "DotFix";
 
+		public long TemplateId { get; set; }
+
 		public int TimeoutSegundos { get; set; } = 30;
 	}
 }
