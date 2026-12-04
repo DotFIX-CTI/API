@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DotFixAPI.csproj": {}
+    "C:\\Users\\47132586874\\Desktop\\DofFix - Deploy\\API\\DotFixAPI\\DotFixAPI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DotFixAPI.csproj": {
+    "C:\\Users\\47132586874\\Desktop\\DofFix - Deploy\\API\\DotFixAPI\\DotFixAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DotFixAPI.csproj",
+        "projectUniqueName": "C:\\Users\\47132586874\\Desktop\\DofFix - Deploy\\API\\DotFixAPI\\DotFixAPI.csproj",
         "projectName": "DotFixAPI",
-        "projectPath": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DotFixAPI.csproj",
-        "packagesPath": "C:\\Users\\46581849820\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\obj\\",
+        "projectPath": "C:\\Users\\47132586874\\Desktop\\DofFix - Deploy\\API\\DotFixAPI\\DotFixAPI.csproj",
+        "packagesPath": "C:\\Users\\47132586874\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\47132586874\\Desktop\\DofFix - Deploy\\API\\DotFixAPI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\46581849820\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\47132586874\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

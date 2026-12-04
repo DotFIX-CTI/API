@@ -37,62 +37,62 @@ var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "DotFixFront";
 
 builder.Services.AddAuthentication(options =>
 {
-	options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-	options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
 })
 .AddJwtBearer(options =>
 {
-	options.TokenValidationParameters = new TokenValidationParameters
-	{
-		ValidateIssuer = true,
-		ValidateAudience = true,
-		ValidateLifetime = true,
-		ValidateIssuerSigningKey = true,
-		ValidIssuer = jwtIssuer,
-		ValidAudience = jwtAudience,
-		IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
-	};
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = jwtIssuer,
+        ValidAudience = jwtAudience,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+    };
 });
 
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddCors(options =>
 {
-	options.AddDefaultPolicy(policy =>
-	{
-		policy.AllowAnyOrigin()
-			  .AllowAnyHeader()
-			  .AllowAnyMethod();
-	});
-	options.AddPolicy("CorsPolicy", policy =>
-	{
-		policy.AllowAnyOrigin()
-			  .AllowAnyHeader()
-			  .AllowAnyMethod();
-	});
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+    options.AddPolicy("CorsPolicy", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
 });
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-	c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-	{
-		Name = "Authorization",
-		Type = SecuritySchemeType.Http,
-		Scheme = "bearer",
-		BearerFormat = "JWT",
-		In = ParameterLocation.Header,
-		Description = "Insira o token JWT desta forma: Bearer {seu_token}"
-	});
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Insira o token JWT desta forma: Bearer {seu_token}"
+    });
 
-	c.AddSecurityRequirement(document => new OpenApiSecurityRequirement
-	{
-		[new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
-	});
+    c.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
+    });
 });
 
 builder.Services.AddDbContext<DotFixContext>(options =>
-	options.UseSqlServer(connectionString));
+    options.UseSqlServer(connectionString));
 
 // REPOSITORY
 builder.Services.AddScoped<IEquipeRepository, EquipeRepository>();
@@ -116,9 +116,9 @@ builder.Services.AddScoped<FuncionarioService>();
 builder.Services.Configure<AiSettings>(builder.Configuration.GetSection(AiSettings.SectionName));
 builder.Services.AddHttpClient<IFormExtractionService, FormExtractionService>((serviceProvider, client) =>
 {
-	AiSettings aiSettings = serviceProvider.GetRequiredService<IOptions<AiSettings>>().Value;
-	int timeoutSegundos = aiSettings.TimeoutSegundos > 0 ? aiSettings.TimeoutSegundos : 30;
-	client.Timeout = TimeSpan.FromSeconds(timeoutSegundos);
+    AiSettings aiSettings = serviceProvider.GetRequiredService<IOptions<AiSettings>>().Value;
+    int timeoutSegundos = aiSettings.TimeoutSegundos > 0 ? aiSettings.TimeoutSegundos : 30;
+    client.Timeout = TimeSpan.FromSeconds(timeoutSegundos);
 });
 
 // SKIASHARP - Gerador de imagem
@@ -132,26 +132,20 @@ builder.Services.AddHostedService<InicializadorImagensService>();
 builder.Services.Configure<MailjetSettings>(builder.Configuration.GetSection(MailjetSettings.SectionName));
 builder.Services.AddHttpClient<IEmailService, MailjetEmailService>((serviceProvider, client) =>
 {
-	MailjetSettings mailjetSettings = serviceProvider.GetRequiredService<IOptions<MailjetSettings>>().Value;
-	int timeoutSegundos = mailjetSettings.TimeoutSegundos > 0 ? mailjetSettings.TimeoutSegundos : 30;
-	client.Timeout = TimeSpan.FromSeconds(timeoutSegundos);
+    MailjetSettings mailjetSettings = serviceProvider.GetRequiredService<IOptions<MailjetSettings>>().Value;
+    int timeoutSegundos = mailjetSettings.TimeoutSegundos > 0 ? mailjetSettings.TimeoutSegundos : 30;
+    client.Timeout = TimeSpan.FromSeconds(timeoutSegundos);
 });
 
 var app = builder.Build();
 
 app.UseCors("CorsPolicy");
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-	app.UseSwagger();
-	app.UseSwaggerUI();
-}
+// Swagger liberado também no servidor (projeto acadêmico: facilita testar a API publicada)
+app.UseSwagger();
+app.UseSwaggerUI();
 
-if (!app.Environment.IsDevelopment())
-{
-	app.UseHttpsRedirection();
-}
+// O HTTPS fica no Caddy (proxy na frente da API), que já redireciona http para https
 
 app.UseStaticFiles();
 
