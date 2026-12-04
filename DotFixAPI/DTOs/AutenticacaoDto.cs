@@ -6,6 +6,11 @@
         public string Senha { get; set; } = null!;
     }
 
+    public class GoogleLoginDto
+    {
+        public string IdToken { get; set; } = null!;
+    }
+
     public class TokenDto
     {
         public string Token { get; set; } = null!;

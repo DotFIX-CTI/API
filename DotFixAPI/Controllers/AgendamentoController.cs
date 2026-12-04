@@ -1,7 +1,9 @@
-﻿using DotFixAPI.Applications.Services;
+﻿using System.Text.Json;
+using DotFixAPI.Applications.Services;
 using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
 using DotFixAPI.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DotFixAPI.Controllers
@@ -12,11 +14,16 @@ namespace DotFixAPI.Controllers
 	{
 		private readonly AgendamentoService _service;
 		private readonly IGeolocalizacaoService _geoService;
+		private readonly IFormExtractionService _formExtractionService;
 
-		public AgendamentoController(AgendamentoService service, IGeolocalizacaoService geoService)
+		public AgendamentoController(
+			AgendamentoService service,
+			IGeolocalizacaoService geoService,
+			IFormExtractionService formExtractionService)
 		{
 			_service = service;
 			_geoService = geoService;
+			_formExtractionService = formExtractionService;
 		}
 
 		[HttpGet]
@@ -196,6 +203,53 @@ namespace DotFixAPI.Controllers
 					detalhe = ex.Message,
 					inner = ex.InnerException?.Message
 				});
+			}
+		}
+
+		// Autofill: extrai os campos do formulário a partir de texto livre (não persiste no banco)
+		[HttpPost("autofill")]
+		[Authorize]
+		public async Task<ActionResult<AutofillResponseDto>> Autofill([FromBody] AutofillRequestDto dto, CancellationToken cancellationToken = default)
+		{
+			try
+			{
+				AutofillResponseDto resposta = await _formExtractionService.ExtrairAsync(dto, cancellationToken);
+				return Ok(resposta);
+			}
+			catch (DomainException ex)
+			{
+				return Problem(
+					statusCode: StatusCodes.Status400BadRequest,
+					title: "Requisição inválida.",
+					detail: ex.Message);
+			}
+			catch (TimeoutException)
+			{
+				return Problem(
+					statusCode: StatusCodes.Status504GatewayTimeout,
+					title: "Serviço de IA indisponível.",
+					detail: "O serviço de IA não respondeu dentro do tempo esperado. Tente novamente.");
+			}
+			catch (HttpRequestException)
+			{
+				return Problem(
+					statusCode: StatusCodes.Status502BadGateway,
+					title: "Falha no serviço de IA.",
+					detail: "Não foi possível obter uma resposta válida do serviço de IA.");
+			}
+			catch (JsonException)
+			{
+				return Problem(
+					statusCode: StatusCodes.Status502BadGateway,
+					title: "Resposta inválida do serviço de IA.",
+					detail: "O serviço de IA retornou uma resposta que não pôde ser interpretada.");
+			}
+			catch (Exception)
+			{
+				return Problem(
+					statusCode: StatusCodes.Status500InternalServerError,
+					title: "Erro interno.",
+					detail: "Erro interno ao processar o preenchimento automático.");
 			}
 		}
 

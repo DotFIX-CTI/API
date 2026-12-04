@@ -3,16 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\46581849820\\Desktop\\API\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\applications\\conversao\\resolucaoimagemhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\conversao\\resolucaoimagemhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\applications\\services\\recuperacaosenhaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\services\\recuperacaosenhaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\applications\\conversao\\avatar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\conversao\\avatar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\dtos\\recuperacaosenhadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\dtos\\recuperacaosenhadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\applications\\conversao\\imagem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\applications\\conversao\\imagem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\.env||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\.env||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\.env.example||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\.env.example||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|c:\\users\\46581849820\\desktop\\api\\dotfixapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{CDA67B06-C8BD-45C5-5CF8-4A488CD591E3}|DotFixAPI\\DotFixAPI.csproj|solutionrelative:dotfixapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,10 +30,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
+<<<<<<< HEAD
 <<<<<<< HEAD
               "DocumentIndex": 2,
               "Title": "EquipeDto.cs",
@@ -126,12 +135,22 @@
               "RelativeToolTip": "DotFixAPI\\Applications\\Conversao\\ResolucaoImagemHelper.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA9AAAAAAAAAA==",
 >>>>>>> 9461a0873a45d3381879877cef8b3e9e5e2c8f2c
+=======
+              "DocumentIndex": 0,
+              "Title": "RecuperacaoSenhaService.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Applications\\Services\\RecuperacaoSenhaService.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\Applications\\Services\\RecuperacaoSenhaService.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Applications\\Services\\RecuperacaoSenhaService.cs",
+              "RelativeToolTip": "DotFixAPI\\Applications\\Services\\RecuperacaoSenhaService.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAkwDYAAABrAAAAAAAAAA==",
+>>>>>>> dc81de176534f22920158a4f471033920fff4543
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T20:04:12.408Z",
+              "WhenOpened": "2026-12-03T18:57:23.04Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+<<<<<<< HEAD
 <<<<<<< HEAD
               "DocumentIndex": 6,
               "Title": "FuncionarioController.cs",
@@ -436,8 +455,53 @@
               "RelativeToolTip": "DotFixAPI\\Applications\\Conversao\\Imagem.cs",
 >>>>>>> 9461a0873a45d3381879877cef8b3e9e5e2c8f2c
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+=======
+              "DocumentIndex": 1,
+              "Title": "RecuperacaoSenhaDto.cs",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DTOs\\RecuperacaoSenhaDto.cs",
+              "RelativeDocumentMoniker": "DotFixAPI\\DTOs\\RecuperacaoSenhaDto.cs",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\DTOs\\RecuperacaoSenhaDto.cs",
+              "RelativeToolTip": "DotFixAPI\\DTOs\\RecuperacaoSenhaDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAyAAAAAAAAAA==",
+>>>>>>> dc81de176534f22920158a4f471033920fff4543
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T20:04:11.355Z"
+              "WhenOpened": "2026-12-03T18:56:06.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": ".env.example",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\.env.example",
+              "RelativeDocumentMoniker": "DotFixAPI\\.env.example",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\.env.example",
+              "RelativeToolTip": "DotFixAPI\\.env.example",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAACKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-03T18:12:09.509Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": ".env",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\.env",
+              "RelativeDocumentMoniker": "DotFixAPI\\.env",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\.env",
+              "RelativeToolTip": "DotFixAPI\\.env",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAACjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-03T14:51:48.256Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "DotFixAPI\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\46581849820\\Desktop\\API\\DotFixAPI\\Properties\\launchSettings.json",
+              "RelativeToolTip": "DotFixAPI\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-03T14:51:00.767Z"
             }
           ]
         }

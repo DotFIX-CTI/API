@@ -1,4 +1,5 @@
 using DotFixAPI.Applications.Autenticacao;
+using DotFixAPI.Applications.Configuracoes;
 using DotFixAPI.Applications.Conversao;
 using DotFixAPI.Applications.Services;
 using DotFixAPI.Applications.Startup;
@@ -7,9 +8,13 @@ using DotFixAPI.Interfaces;
 using DotFixAPI.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Text;
+using DotNetEnv;
+
+Env.Load(); // Carrega o .env antes de construir o WebApplicationBuilder
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +25,11 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 // JWT Services & Autenticação
 builder.Services.AddScoped<GeradorTokenJwt>();
 builder.Services.AddScoped<AutenticacaoService>();
+builder.Services.AddScoped<RecuperacaoSenhaService>();
+
+// GOOGLE - Login com Google (validação do ID token)
+// ↳ Usa IOptions<GoogleSettings> (ClientId do OAuth 2.0)
+builder.Services.Configure<GoogleSettings>(builder.Configuration.GetSection(GoogleSettings.SectionName));
 
 var jwtKey = builder.Configuration["Jwt:Key"] ?? "SENHA_SUPER_SECRETA_CRIACAO_DA_CHAVE_JWT_32";
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "DotFixApi";
@@ -93,6 +103,7 @@ builder.Services.AddHttpClient<IGeolocalizacaoService, GeolocalizacaoService>();
 builder.Services.AddScoped<ISedeDaEmpresaRepository, SedeDaEmpresaRepository>();
 builder.Services.AddScoped<ITipoFuncionarioRepository, TipoFuncionarioRepository>();
 builder.Services.AddScoped<IStatusAgendamentoRepository, StatusAgendamentoRepository>();
+builder.Services.AddScoped<ICodigoRecuperacaoRepository, CodigoRecuperacaoRepository>();
 
 
 // SERVICE
@@ -100,11 +111,31 @@ builder.Services.AddScoped<EquipeService>();
 builder.Services.AddScoped<AgendamentoService>();
 builder.Services.AddScoped<FuncionarioService>();
 
+// IA - Preenchimento automático de formulário (autofill)
+// ↳ Usa IHttpClientFactory + IOptions<AiSettings> (Endpoint, ApiKey, Model e TimeoutSegundos)
+builder.Services.Configure<AiSettings>(builder.Configuration.GetSection(AiSettings.SectionName));
+builder.Services.AddHttpClient<IFormExtractionService, FormExtractionService>((serviceProvider, client) =>
+{
+	AiSettings aiSettings = serviceProvider.GetRequiredService<IOptions<AiSettings>>().Value;
+	int timeoutSegundos = aiSettings.TimeoutSegundos > 0 ? aiSettings.TimeoutSegundos : 30;
+	client.Timeout = TimeSpan.FromSeconds(timeoutSegundos);
+});
+
 // SKIASHARP - Gerador de imagem
 // Inicia fazendo a validação dos funcionários e equipes
 // ↳ caso não possuam imagem, gera uma imagem padrão com as iniciais do nome
 builder.Services.AddScoped<IAvatarService, AvatarService>();
 builder.Services.AddHostedService<InicializadorImagensService>();
+
+// MAILJET - Envio de e-mail (código de recuperação de senha)
+// ↳ Usa IHttpClientFactory + IOptions<MailjetSettings> (BaseUrl, ApiKey, ApiSecret, RemetenteEmail e TimeoutSegundos)
+builder.Services.Configure<MailjetSettings>(builder.Configuration.GetSection(MailjetSettings.SectionName));
+builder.Services.AddHttpClient<IEmailService, MailjetEmailService>((serviceProvider, client) =>
+{
+	MailjetSettings mailjetSettings = serviceProvider.GetRequiredService<IOptions<MailjetSettings>>().Value;
+	int timeoutSegundos = mailjetSettings.TimeoutSegundos > 0 ? mailjetSettings.TimeoutSegundos : 30;
+	client.Timeout = TimeSpan.FromSeconds(timeoutSegundos);
+});
 
 var app = builder.Build();
 
