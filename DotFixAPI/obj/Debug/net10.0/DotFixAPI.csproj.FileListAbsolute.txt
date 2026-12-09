@@ -516,7 +516,6 @@ C:\Users\45255137804\Desktop\API\DotFixAPI\obj\Debug\net10.0\refint\DotFixAPI.dl
 C:\Users\45255137804\Desktop\API\DotFixAPI\obj\Debug\net10.0\DotFixAPI.pdb
 C:\Users\45255137804\Desktop\API\DotFixAPI\obj\Debug\net10.0\DotFixAPI.genruntimeconfig.cache
 C:\Users\45255137804\Desktop\API\DotFixAPI\obj\Debug\net10.0\ref\DotFixAPI.dll
-C:\Users\45255137804\Desktop\API\DotFixAPI\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\45255137804\Desktop\API\DotFixAPI\bin\Debug\net10.0\Microsoft.Extensions.Configuration.dll
 C:\Users\45255137804\Desktop\API\DotFixAPI\bin\Debug\net10.0\Microsoft.Extensions.Configuration.Abstractions.dll
 C:\Users\45255137804\Desktop\API\DotFixAPI\bin\Debug\net10.0\Microsoft.Extensions.Configuration.FileExtensions.dll
