@@ -7,13 +7,30 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Npgsql;
 using System.Text;
+
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Connection string -> Puxando do appsettings.json
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' não configurada.");
+// Connection string -> variável de ambiente (ConnectionStrings__DefaultConnection ou DATABASE_URL)
+// ou appsettings.json. Aceita tanto o formato Npgsql quanto uma URI postgres://... (padrão Supabase/Render).
+var connectionString = ResolverConnectionString(builder.Configuration)
+    ?? throw new InvalidOperationException(
+        "Connection string 'DefaultConnection' não configurada. " +
+        "Defina a variável de ambiente ConnectionStrings__DefaultConnection (ou DATABASE_URL).");
+
+connectionString = NormalizarConnectionString(connectionString);
+
+if (connectionString.Contains("supabase.co", StringComparison.OrdinalIgnoreCase) &&
+    !connectionString.Contains("pooler.supabase.com", StringComparison.OrdinalIgnoreCase))
+{
+    Console.WriteLine(
+        "[AVISO] A conexão direta 'db.<projeto>.supabase.co' só funciona por IPv6. " +
+        "Em Render/hospedagens sem IPv6 use o Pooler: Host=aws-0-<região>.pooler.supabase.com;Port=5432;" +
+        "Username=postgres.<projeto>;Password=<senha>;Database=postgres;SSL Mode=Require;Trust Server Certificate=true");
+}
 
 // JWT Services & Autenticação
 builder.Services.AddScoped<GeradorTokenJwt>();
@@ -80,7 +97,8 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 builder.Services.AddDbContext<DotFixContext>(options =>
-	options.UseSqlServer(connectionString));
+	options.UseNpgsql(connectionString, npgsql =>
+		npgsql.EnableRetryOnFailure(maxRetryCount: 3, maxRetryDelay: TimeSpan.FromSeconds(5), errorCodesToAdd: null)));
 
 // REPOSITORY
 builder.Services.AddScoped<IEquipeRepository, EquipeRepository>();
@@ -100,6 +118,31 @@ builder.Services.AddScoped<FuncionarioService>();
 
 var app = builder.Build();
 
+// Loga qualquer exceção não tratada com o stack trace completo (facilita diagnosticar erros 500).
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next();
+    }
+    catch (Exception ex)
+    {
+        var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Erro não tratado em {Metodo} {Caminho}", context.Request.Method, context.Request.Path);
+
+        if (!context.Response.HasStarted)
+        {
+            context.Response.Clear();
+            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            await context.Response.WriteAsJsonAsync(new
+            {
+                mensagem = "Erro interno no servidor.",
+                detalhe = app.Environment.IsDevelopment() ? ex.ToString() : ex.Message
+            });
+        }
+    }
+});
+
 app.UseCors("CorsPolicy");
 
 // Configure the HTTP request pipeline.
@@ -118,4 +161,60 @@ app.MapGet("/api/teste", () =>
     return Results.Ok("API funcionando!");
 });
 
+// Diagnóstico da conexão com o banco. Acesse /health no navegador para ver o erro real.
+app.MapGet("/health", async (CancellationToken cancellationToken) =>
+{
+    try
+    {
+        await using var conexao = new NpgsqlConnection(connectionString);
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(10));
+
+        await conexao.OpenAsync(timeout.Token);
+        return Results.Ok(new { status = "ok", banco = "conectado" });
+    }
+    catch (Exception ex)
+    {
+        return Results.Json(
+            new { status = "erro", banco = ex.GetBaseException().Message },
+            statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+}).ExcludeFromDescription();
+
 app.Run();
+
+static string? ResolverConnectionString(IConfiguration configuration)
+{
+    var daConfiguracao = configuration.GetConnectionString("DefaultConnection");
+    if (!string.IsNullOrWhiteSpace(daConfiguracao))
+        return daConfiguracao;
+
+    var databaseUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
+    return string.IsNullOrWhiteSpace(databaseUrl) ? null : databaseUrl;
+}
+
+static string NormalizarConnectionString(string connectionString)
+{
+    connectionString = connectionString.Trim();
+
+    // Aceita postgres://usuario:senha@host:porta/banco (formato comum no Render/Supabase)
+    if (Uri.TryCreate(connectionString, UriKind.Absolute, out var uri) &&
+        (uri.Scheme.Equals("postgres", StringComparison.OrdinalIgnoreCase) ||
+         uri.Scheme.Equals("postgresql", StringComparison.OrdinalIgnoreCase)))
+    {
+        var userInfo = uri.UserInfo.Split(':', 2);
+        var builder = new NpgsqlConnectionStringBuilder
+        {
+            Host = uri.Host,
+            Port = uri.IsDefaultPort ? 5432 : uri.Port,
+            Database = Uri.UnescapeDataString(uri.AbsolutePath.Trim('/')),
+            Username = Uri.UnescapeDataString(userInfo[0]),
+            Password = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : string.Empty,
+            SslMode = SslMode.Require
+        };
+
+        return builder.ConnectionString;
+    }
+
+    return connectionString;
+}
