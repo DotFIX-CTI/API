@@ -10,13 +10,11 @@ namespace DotFixAPI.Applications.Services
     {
         // CONSTRUTORES
         private readonly IEquipeRepository _repository;
-        private readonly IAvatarService _avatarService;
         private const string ENDERECO_SEDE = "Rua Salgado de Castro, 46 - Centro (Sede)";
 
-        public EquipeService(IEquipeRepository repository, IAvatarService avatarService)
+        public EquipeService(IEquipeRepository repository)
         {
             _repository = repository;
-            _avatarService = avatarService;
         }
 
         // DTO
@@ -102,11 +100,11 @@ namespace DotFixAPI.Applications.Services
         }
 
         // GET - Imagem por ID
-        public async Task<byte[]?> ObterImagemAsync(int id, CancellationToken cancellationToken = default)
+        public async Task<byte[]> ObterImagemAsync(int id, CancellationToken cancellationToken = default)
         {
             byte[]? imagem = await _repository.ObterImgAsync(id, cancellationToken);
             if (imagem == null || imagem.Length == 0)
-                return null;
+                throw new DomainException("Equipe não possui imagem cadastrada.");
 
             return imagem;
         }
@@ -128,13 +126,7 @@ namespace DotFixAPI.Applications.Services
             if (funcionariosEncontrados.Any(f => f.EquipeID != null))
                 throw new DomainException("Um ou mais funcionários já pertencem a outra equipe.");
 
-            byte[] imagemBytes = await ResolucaoImagemHelper.ResolverImagemAsync(
-                fotoEnviada: dto.Img,
-                imagemAtual: null,
-                removerImagem: false,
-                textoFallback: dto.NomeEquipe,
-                avatarService: _avatarService,
-                cancellationToken: cancellationToken);
+            byte[]? imagemBytes = await ImagemByte.LerBytesImagemAsync(dto.Img, cancellationToken);
 
             var novaEquipe = new Equipe
             {
@@ -175,13 +167,15 @@ namespace DotFixAPI.Applications.Services
 
             equipe.NomeEquipe = dto.NomeEquipe;
             equipe.StatusEquipeID = dto.StatusEquipeID;
-            equipe.Imagem = await ResolucaoImagemHelper.ResolverImagemAsync(
-                fotoEnviada: dto.Img,
-                imagemAtual: equipe.Imagem,
-                removerImagem: dto.RemoverImagem,
-                textoFallback: equipe.NomeEquipe,
-                avatarService: _avatarService,
-                cancellationToken: cancellationToken);
+
+            if (dto.RemoverImagem)
+            {
+                equipe.Imagem = null;
+            }
+            else if (dto.Img is { Length: > 0 })
+            {
+                equipe.Imagem = await ImagemByte.LerBytesImagemAsync(dto.Img, cancellationToken);
+            }
 
             await _repository.AtualizarAsync(equipe, dto.FuncionariosIds, cancellationToken);
 

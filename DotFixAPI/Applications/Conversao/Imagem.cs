@@ -18,6 +18,7 @@ public static class ImagemByte
         return ms.ToArray();
     }
 
+    // Obtém o tipo da Imagem
     public static string ObterMimeType(byte[] bytes)
     {
         if (bytes == null || bytes.Length < 4)

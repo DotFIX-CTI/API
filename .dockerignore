@@ -1,5 +1,10 @@
+.git/
+.github/
+.vs/
 **/bin/
 **/obj/
-.vs/
-deploy/
+**/*.user
+**/*.suo
 *.sql
+Dockerfile
+.dockerignore

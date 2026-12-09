@@ -11,12 +11,10 @@ namespace DotFixAPI.Applications.Services
     public class FuncionarioService
     {
         private readonly IFuncionarioRepository _repository;
-        private readonly IAvatarService _avatarService;
 
-        public FuncionarioService(IFuncionarioRepository repository, IAvatarService avatarService)
+        public FuncionarioService(IFuncionarioRepository repository)
         {
             _repository = repository;
-            _avatarService = avatarService;
         }
 
         // Tipo de Funcionário Padrão = Técnico (1)
@@ -101,13 +99,7 @@ namespace DotFixAPI.Applications.Services
                 throw new DomainException("Já existe um funcionário com este e-mail.");
             }
 
-            byte[] imagemBytes = await ResolucaoImagemHelper.ResolverImagemAsync(
-                fotoEnviada: funcionarioDto.Img,
-                imagemAtual: null,
-                removerImagem: false,
-                textoFallback: funcionarioDto.Nome,
-                avatarService: _avatarService,
-                cancellationToken: cancellationToken);
+            byte[]? imagemBytes = await ImagemByte.LerBytesImagemAsync(funcionarioDto.Img, cancellationToken);
 
             Funcionario funcionario = new Funcionario
             {
@@ -156,13 +148,16 @@ namespace DotFixAPI.Applications.Services
                 funcionarioBanco.EquipeID = funcionarioDto.EquipeID.Value > 0 ? funcionarioDto.EquipeID.Value : null;
             }
 
-            funcionarioBanco.Imagem = await ResolucaoImagemHelper.ResolverImagemAsync(
-                fotoEnviada: funcionarioDto.Img,
-                imagemAtual: funcionarioBanco.Imagem,
-                removerImagem: funcionarioDto.RemoverImagem,
-                textoFallback: funcionarioBanco.Nome,
-                avatarService: _avatarService,
-                cancellationToken: cancellationToken);
+            if (funcionarioDto.RemoverImagem)
+            {
+                funcionarioBanco.Imagem = null;
+            }
+            else if (funcionarioDto.Img is { Length: > 0 })
+            {
+                using var ms = new MemoryStream();
+                await funcionarioDto.Img.CopyToAsync(ms, cancellationToken);
+                funcionarioBanco.Imagem = ms.ToArray();
+            }
 
             await _repository.AtualizarAsync(funcionarioBanco, cancellationToken);
 
@@ -171,12 +166,12 @@ namespace DotFixAPI.Applications.Services
         }
 
         // GET - Imagem
-        public async Task<byte[]?> ObterImagemAsync(int id, CancellationToken cancellationToken = default)
+        public async Task<byte[]> ObterImagemAsync(int id, CancellationToken cancellationToken = default)
         {
             byte[]? imagem = await _repository.ObterImgAsync(id, cancellationToken);
             if (imagem == null || imagem.Length == 0)
             {
-                return null;
+                throw new DomainException("Funcionário não possui imagem cadastrada.");
             }
 
             return imagem;

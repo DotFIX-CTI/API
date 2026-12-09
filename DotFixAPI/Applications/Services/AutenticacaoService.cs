@@ -1,11 +1,8 @@
 ﻿using DotFixAPI.Applications.Autenticacao;
-using DotFixAPI.Applications.Configuracoes;
 using DotFixAPI.Domains;
 using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
 using DotFixAPI.Interfaces;
-using Google.Apis.Auth;
-using Microsoft.Extensions.Options;
 
 namespace DotFixAPI.Applications.Services
 {
@@ -13,16 +10,11 @@ namespace DotFixAPI.Applications.Services
     {
         private readonly IFuncionarioRepository _repository;
         private readonly GeradorTokenJwt _tokenJwt;
-        private readonly IOptions<GoogleSettings> _googleSettings;
 
-        public AutenticacaoService(
-            IFuncionarioRepository repository,
-            GeradorTokenJwt tokenJwt,
-            IOptions<GoogleSettings> googleSettings)
+        public AutenticacaoService(IFuncionarioRepository repository, GeradorTokenJwt tokenJwt)
         {
             _repository = repository;
             _tokenJwt = tokenJwt;
-            _googleSettings = googleSettings;
         }
 
         private static bool VerificarSenha(string senhaDigitada, byte[] senhaHashBanco)
@@ -50,50 +42,6 @@ namespace DotFixAPI.Applications.Services
             // {
             //     throw new DomainException("Funcionário está inativado.");
             // }
-
-            var token = _tokenJwt.GerarToken(funcionario);
-
-            return new TokenDto
-            {
-                Token = token,
-                Usuario = FuncionarioService.LerDto(funcionario)
-            };
-        }
-
-        public async Task<TokenDto> LoginComGoogleAsync(GoogleLoginDto googleDto, CancellationToken cancellationToken = default)
-        {
-            var clientId = _googleSettings.Value.ClientId;
-
-            if (string.IsNullOrWhiteSpace(clientId))
-            {
-                throw new InvalidOperationException("Configuração 'Google:ClientId' não encontrada.");
-            }
-
-            GoogleJsonWebSignature.Payload payload;
-
-            try
-            {
-                payload = await GoogleJsonWebSignature.ValidateAsync(googleDto.IdToken, new GoogleJsonWebSignature.ValidationSettings
-                {
-                    Audience = new[] { clientId }
-                });
-            }
-            catch (InvalidJwtException)
-            {
-                throw new DomainException("Token do Google inválido ou expirado.");
-            }
-
-            if (!payload.EmailVerified || string.IsNullOrWhiteSpace(payload.Email))
-            {
-                throw new DomainException("Não foi possível validar o e-mail da conta Google.");
-            }
-
-            Funcionario? funcionario = await _repository.ObterPorEmailAsync(payload.Email, cancellationToken);
-
-            if (funcionario == null)
-            {
-                throw new DomainException("Este e-mail não está cadastrado no sistema. Procure um administrador.");
-            }
 
             var token = _tokenJwt.GerarToken(funcionario);
 

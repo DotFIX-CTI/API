@@ -182,32 +182,6 @@
   },
   {
     "ContainingType": "DotFixAPI.Controllers.AgendamentoController",
-    "Method": "Autofill",
-    "RelativePath": "api/Agendamento/autofill",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "DotFixAPI.DTOs.AutofillRequestDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "DotFixAPI.DTOs.AutofillResponseDto",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "DotFixAPI.Controllers.AgendamentoController",
     "Method": "ConsultarCep",
     "RelativePath": "api/Agendamento/consultar-cep/{cep}",
     "HttpMethod": "GET",
@@ -327,48 +301,6 @@
   },
   {
     "ContainingType": "DotFixAPI.Controllers.AutenticacaoController",
-    "Method": "EsqueciSenha",
-    "RelativePath": "api/Autenticacao/esqueci-senha",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "DotFixAPI.DTOs.EsqueciSenhaDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "DotFixAPI.Controllers.AutenticacaoController",
-    "Method": "LoginGoogle",
-    "RelativePath": "api/Autenticacao/google",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "DotFixAPI.DTOs.GoogleLoginDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "DotFixAPI.DTOs.TokenDto",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "DotFixAPI.Controllers.AutenticacaoController",
     "Method": "Login",
     "RelativePath": "api/Autenticacao/login",
     "HttpMethod": "POST",
@@ -392,22 +324,6 @@
         "StatusCode": 200
       }
     ]
-  },
-  {
-    "ContainingType": "DotFixAPI.Controllers.AutenticacaoController",
-    "Method": "RedefinirSenha",
-    "RelativePath": "api/Autenticacao/redefinir-senha",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "DotFixAPI.DTOs.RedefinirSenhaDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
   },
   {
     "ContainingType": "DotFixAPI.Controllers.EquipeController",
@@ -841,6 +757,22 @@
           "application/json",
           "text/json"
         ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Program\u002B\u003C\u003Ec",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_5",
+    "RelativePath": "api/teste",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
         "StatusCode": 200
       }
     ]
