@@ -34,5 +34,23 @@ namespace DotFixAPI.Controllers
                 return StatusCode(500, new { mensagem = "Erro interno ao realizar autenticação." });
             }
         }
+
+        [HttpPost("google")]
+        public async Task<ActionResult<TokenDto>> LoginComGoogle(GoogleLoginDto loginDto, CancellationToken cancellationToken)
+        {
+            try
+            {
+                var token = await _service.LoginComGoogleAsync(loginDto, cancellationToken);
+                return Ok(token);
+            }
+            catch (DomainException ex)
+            {
+                return BadRequest(new { mensagem = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { mensagem = "Erro interno ao realizar autenticação com Google." });
+            }
+        }
     }
 }

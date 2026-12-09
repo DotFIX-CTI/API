@@ -55,10 +55,12 @@ namespace DotFixAPI.Repositories
         // GET - Email
         public async Task<Funcionario?> ObterPorEmailAsync(string email, CancellationToken cancellationToken = default)
         {
+            var emailNormalizado = (email ?? string.Empty).Trim().ToLower();
+
             return await _context.Funcionario
                 .Include(f => f.TipoFuncionario)
                 .Include(f => f.Equipe)
-                .FirstOrDefaultAsync(f => f.Email == email, cancellationToken);
+                .FirstOrDefaultAsync(f => f.Email.ToLower() == emailNormalizado, cancellationToken);
         }
 
         // GET - Imagem
