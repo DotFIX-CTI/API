@@ -28,6 +28,8 @@ public partial class DotFixContext : DbContext
 
     public virtual DbSet<TipoFuncionario> TipoFuncionario { get; set; }
 
+    public virtual DbSet<CodigoRecuperacaoSenha> CodigoRecuperacaoSenha { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Agendamento>(entity =>
@@ -153,6 +155,34 @@ public partial class DotFixContext : DbContext
             entity.Property(e => e.NomeTipo)
                 .HasMaxLength(30)
                 .IsUnicode(false);
+        });
+
+        modelBuilder.Entity<CodigoRecuperacaoSenha>(entity =>
+        {
+            entity.ToTable("codigo_recuperacao_senha");
+
+            entity.HasKey(e => e.CodigoRecuperacaoSenhaID)
+                .HasName("codigo_recuperacao_senha_pkey");
+
+            entity.Property(e => e.CodigoRecuperacaoSenhaID)
+                .HasColumnName("codigo_recuperacao_senha_id");
+            entity.Property(e => e.FuncionarioID)
+                .HasColumnName("funcionario_id");
+            entity.Property(e => e.CodigoHash)
+                .HasColumnName("codigo_hash")
+                .HasMaxLength(64);
+            entity.Property(e => e.ExpiraEm)
+                .HasColumnName("expira_em");
+            entity.Property(e => e.Usado)
+                .HasColumnName("usado");
+            entity.Property(e => e.CriadoEm)
+                .HasColumnName("criado_em");
+
+            entity.HasOne(d => d.Funcionario)
+                .WithMany()
+                .HasForeignKey(d => d.FuncionarioID)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("fk_codigo_recuperacao_senha_funcionario_id");
         });
 
         OnModelCreatingPartial(modelBuilder);
