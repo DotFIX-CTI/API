@@ -250,7 +250,7 @@ INSERT INTO "Funcionario" ("Nome", "Email", "Senha", "EquipeID", "TipoFuncionari
 ('Diego',              'carloshenrique261007@gmail.com',    extensions.digest('123', 'sha256'),      27, 1);
 
 -- =========================================================================
--- AGENDAMENTOS (107 chamados variados)
+-- AGENDAMENTOS (156 chamados variados - validados)
 -- =========================================================================
 
 INSERT INTO "Agendamento" (
@@ -268,7 +268,7 @@ INSERT INTO "Agendamento" (
     'Carlos Eduardo Lima', 'carlos.lima@outlook.com', '11991223344',
     'Instalação de Câmeras IP', 'Instalação e configuração de 4 câmeras externas com gravação em NVR.',
     '09020-000', 'Rua das Figueiras', 'Jardim', 'Santo André', 'São Paulo',
-    'Casa dos fundos', '1125', '2026-11-18 14:30:00', -23.66290000, -46.54480000, 2, 2
+    'Casa dos fundos', '1125', '2026-11-18 14:30:00', -23.66290000, -46.54480000, 2, 1
 ),
 (
     'Fernanda Ribeiro', 'fernanda.ribeiro@yahoo.com.br', '11976540987',
@@ -280,13 +280,13 @@ INSERT INTO "Agendamento" (
     'Ricardo Tavares', 'ricardo.tavares@empresa.com', '11985432109',
     'Configuração de Wi-Fi Corporativo', 'Instalação de 2 access points em malha com roaming e rede de visitantes.',
     '09910-060', 'Avenida Rotary', 'Centro', 'Diadema', 'São Paulo',
-    NULL, '320', '2026-11-21 15:00:00', -23.68610000, -46.62050000, 1, 1
+    NULL, '320', '2026-11-23 15:00:00', -23.68610000, -46.62050000, 1, 1
 ),
 (
     'Patrícia Gomes', 'patricia.gomes@gmail.com', '11994567812',
     'Diagnóstico de Queda de Internet', 'Verificação de sinal óptico, roteador e estabilidade da conexão.',
     '04101-300', 'Rua Vergueiro', 'Vila Mariana', 'São Paulo', 'São Paulo',
-    'Apto 84, Torre B', '2150', '2026-11-19 11:00:00', -23.58890000, -46.63820000, 5, 2
+    'Apto 84, Torre B', '2150', '2026-11-19 11:00:00', -23.58890000, -46.63820000, 5, 1
 ),
 (
     'Marcelo Nogueira', 'marcelo.nogueira@gmail.com', '11981112233',
@@ -298,7 +298,7 @@ INSERT INTO "Agendamento" (
     'Larissa Carvalho', 'larissa.carvalho@hotmail.com', '11977889900',
     'Instalação de No-Break e Aterramento', 'Instalação de no-break senoidal de 2200VA e medição de tensão.',
     '09890-000', 'Avenida Piraporinha', 'Piraporinha', 'Diadema', 'São Paulo',
-    NULL, '945', '2026-11-22 13:00:00', -23.70180000, -46.59840000, 7, 1
+    NULL, '945', '2026-11-23 13:00:00', -23.70180000, -46.59840000, 7, 1
 ),
 (
     'Eduardo Martins', 'eduardo.martins@gmail.com', '11996338520',
@@ -316,7 +316,7 @@ INSERT INTO "Agendamento" (
     'Renata Vasconcelos', 'renata.v@escritoriocontabil.com', '11993334455',
     'Reparo em Impressora Fiscal e Rede', 'Correção de fila de impressão e IP fixo para impressora multifuncional.',
     '09070-220', 'Avenida Dom Pedro II', 'Campestre', 'Santo André', 'São Paulo',
-    'Sala 23', '610', '2026-11-15 10:30:00', -23.64950000, -46.55100000, 2, 2
+    'Sala 23', '610', '2026-11-16 10:30:00', -23.64950000, -46.55100000, 2, 3
 ),
 (
     'Henrique Batista', 'henrique.batista@logisticaabc.com.br', '11984445566',
@@ -328,7 +328,7 @@ INSERT INTO "Agendamento" (
     'Cláudia Nascimento', 'claudia.nascimento@gmail.com', '11975556677',
     'Formatação e Backup de Notebook', 'Backup completo de 350GB, troca de HD por SSD NVMe e reinstalação do sistema.',
     '09940-310', 'Rua Prudente de Moraes', 'Vila Nogueira', 'Diadema', 'São Paulo',
-    'Casa 2', '184', '2026-11-14 15:00:00', -23.67900000, -46.60520000, 1, 2
+    'Casa 2', '184', '2026-11-16 15:00:00', -23.67900000, -46.60520000, 1, 1
 ),
 (
     'Fábio Peixoto', 'fabio.peixoto@padariacentral.com.br', '11996667788',
@@ -346,13 +346,13 @@ INSERT INTO "Agendamento" (
     'Leandro Pires', 'leandro.pires@metalurgicaabc.com', '11998889900',
     'Troca de Switch Core', 'Substituição de switch 24 portas queimado por modelo Gigabit PoE+ gerenciável.',
     '09950-000', 'Avenida Fagundes de Oliveira', 'Piraporinha', 'Diadema', 'São Paulo',
-    'Portaria Industrial', '1510', '2026-11-19 08:30:00', -23.69640000, -46.59180000, 7, 2
+    'Portaria Industrial', '1510', '2026-11-19 08:30:00', -23.69640000, -46.59180000, 7, 5
 ),
 (
     'Mônica Siqueira', 'monica.siqueira@gmail.com', '11971234567',
     'Instalação de Roteador Mesh', 'Configuração de kit Mesh 3 nós em sobrado de 3 andares.',
     '03306-000', 'Rua Serra de Bragança', 'Vila Gomes Cardim', 'São Paulo', 'São Paulo',
-    NULL, '1040', '2026-11-21 10:30:00', -23.54680000, -46.56890000, 10, 1
+    NULL, '1040', '2026-11-23 10:30:00', -23.54680000, -46.56890000, 10, 1
 ),
 (
     'Alexandre Farias', 'alexandre.farias@autocenter.com.br', '11982345678',
@@ -370,7 +370,7 @@ INSERT INTO "Agendamento" (
     'Wagner Souza', 'wagner.souza@hotmail.com', '11974567890',
     'Limpeza Interna e Troca de Pasta Térmica', 'Manutenção preventiva completa em 2 computadores gamer com superaquecimento.',
     '09618-010', 'Rua Javaés', 'Rudge Ramos', 'São Bernardo do Campo', 'São Paulo',
-    'Bloco 3, Apto 31', '420', '2026-11-13 13:30:00', -23.65510000, -46.57440000, 4, 2
+    'Bloco 3, Apto 31', '420', '2026-11-13 13:30:00', -23.65510000, -46.57440000, 4, 3
 ),
 (
     'Cristina Andrade', 'cristina.andrade@escolainfantil.com.br', '11985678901',
@@ -382,7 +382,7 @@ INSERT INTO "Agendamento" (
     'Roberto Cunha', 'roberto.cunha@imobiliariaabc.com', '11996789012',
     'Cabeamento de Telefonia VoIP', 'Instalação de 8 ramais IP e configuração de PABX em nuvem.',
     '09510-200', 'Rua Manoel Coelho', 'Centro', 'São Caetano do Sul', 'São Paulo',
-    'Sobreloja', '500', '2026-11-22 09:30:00', -23.61520000, -46.56980000, 3, 1
+    'Sobreloja', '500', '2026-11-23 09:30:00', -23.61520000, -46.56980000, 3, 1
 ),
 (
     'Tatiana Lopes', 'tatiana.lopes@clinicaodonto.com.br', '11977890123',
@@ -442,73 +442,73 @@ INSERT INTO "Agendamento" (
     'Diego Santana', 'diego.santana@mercadomaua.com.br', '11979011098',
     'Reparo em Balança e Terminal PDV', 'Configuração de comunicação serial/USB e atualização de tabela de preços.',
     '09370-000', 'Avenida Capitão João', 'Matriz', 'Mauá', 'São Paulo',
-    NULL, '950', '2026-11-28 08:30:00', -23.66980000, -46.46350000, 9, 1
+    NULL, '950', '2026-11-30 08:30:00', -23.66980000, -46.46350000, 9, 1
 ),
 (
     'Vanessa Teixeira', 'vanessa.teixeira@gmail.com', '11980120987',
     'Configuração de Automação Residencial', 'Integração de interruptores inteligentes, hub Zigbee e assistente de voz.',
     '03316-000', 'Rua Itapura', 'Vila Gomes Cardim', 'São Paulo', 'São Paulo',
-    'Apto 112', '740', '2026-11-28 11:00:00', -23.54520000, -46.56410000, 10, 1
+    'Apto 112', '740', '2026-11-30 11:00:00', -23.54520000, -46.56410000, 10, 1
 ),
 (
     'Gustavo Moraes', 'gustavo.moraes@hotmail.com', '11991234501',
     'Formatação e Otimização de PC', 'Instalação limpa do Windows 11 Pro, pacote Office e drivers atualizados.',
     '09930-210', 'Rua Oriente', 'Conceição', 'Diadema', 'São Paulo',
-    'Casa 4', '210', '2026-11-12 09:00:00', -23.68850000, -46.61220000, 1, 2
+    'Casa 4', '210', '2026-11-12 09:00:00', -23.68850000, -46.61220000, 1, 1
 ),
 (
     'Aline Cardoso', 'aline.cardoso@contabilidade.com.br', '11982345612',
     'Instalação de Certificado Digital e Token', 'Configuração de certificados A1 e A3 em 5 estações do setor fiscal.',
     '09080-500', 'Avenida Industrial', 'Campestre', 'Santo André', 'São Paulo',
-    'Sala 44', '1680', '2026-11-14 14:00:00', -23.64510000, -46.54890000, 2, 2
+    'Sala 44', '1680', '2026-11-16 14:00:00', -23.64510000, -46.54890000, 2, 1
 ),
 (
     'Pedro Henrique Alves', 'pedro.alves@gmail.com', '11973456723',
     'Expansão de Rede Wi-Fi', 'Instalação de repetidor cabeado via PLC para cobertura no quintal e edícula.',
     '09550-050', 'Rua Amazonas', 'Centro', 'São Caetano do Sul', 'São Paulo',
-    NULL, '920', '2026-11-15 16:00:00', -23.61950000, -46.56380000, 3, 2
+    NULL, '920', '2026-11-16 16:00:00', -23.61950000, -46.56380000, 3, 3
 ),
 (
     'Sandra Regina Costa', 'sandra.costa@escolatec.com.br', '11994567834',
     'Manutenção em Laboratório de Informática', 'Revisão de 15 computadores, troca de cabos VGA/HDMI e limpeza de teclados.',
     '09770-420', 'Rua Jurubatuba', 'Centro', 'São Bernardo do Campo', 'São Paulo',
-    '2º piso', '1150', '2026-11-16 10:00:00', -23.70250000, -46.55020000, 4, 2
+    '2º piso', '1150', '2026-11-16 10:00:00', -23.70250000, -46.55020000, 4, 5
 ),
 (
     'Felipe Macedo', 'felipe.macedo@consultoria.com', '11985678945',
     'Substituição de Roteador Principal', 'Migração de configurações PPPoE, redirecionamento de portas e DDNS.',
     '04140-000', 'Avenida Bosque da Saúde', 'Saúde', 'São Paulo', 'São Paulo',
-    'Conjunto 31', '512', '2026-11-17 09:30:00', -23.61680000, -46.63150000, 5, 2
+    'Conjunto 31', '512', '2026-11-17 09:30:00', -23.61680000, -46.63150000, 5, 1
 ),
 (
     'Tatiana Figueiredo', 'tatiana.fig@transportadora.com.br', '11976789056',
     'Reparo em Sistema CFTV', 'Troca de fonte colmeia 12V 20A e conectores BNC com mau contato.',
     '09230-700', 'Rua Oratório', 'Parque das Nações', 'Santo André', 'São Paulo',
-    'Portaria 2', '2340', '2026-11-18 11:00:00', -23.63890000, -46.52450000, 6, 2
+    'Portaria 2', '2340', '2026-11-18 11:00:00', -23.63890000, -46.52450000, 6, 3
 ),
 (
     'Bruno Cesar Lima', 'bruno.cesar@gmail.com', '11997890167',
     'Montagem de Rack de Parede 12U', 'Fixação de rack, organização com guia de cabos e instalação de régua de tomadas.',
     '09980-000', 'Avenida Nossa Senhora dos Navegantes', 'Eldorado', 'Diadema', 'São Paulo',
-    'Loja 3', '880', '2026-11-13 15:30:00', -23.72150000, -46.61500000, 7, 2
+    'Loja 3', '880', '2026-11-13 15:30:00', -23.72150000, -46.61500000, 7, 1
 ),
 (
     'Helena Bittencourt', 'helena.b@galeriadearte.com.br', '11988901278',
     'Instalação de Câmeras Discretas Dome', 'Instalação de 3 câmeras dome Full HD internas com acesso remoto via celular.',
     '01420-001', 'Alameda Lorena', 'Jardim Paulista', 'São Paulo', 'São Paulo',
-    'Térreo', '1240', '2026-11-16 14:00:00', -23.56650000, -46.66480000, 8, 2
+    'Térreo', '1240', '2026-11-16 14:00:00', -23.56650000, -46.66480000, 8, 1
 ),
 (
     'Igor Vasconcelos', 'igor.vasconcelos@oficinamecanica.com', '11979012389',
     'Troca de Placa de Rede e Cabo', 'Instalação de placa PCIe Gigabit e passagem de cabo blindado na oficina.',
     '09320-130', 'Avenida Barão de Mauá', 'Jardim Pilar', 'Mauá', 'São Paulo',
-    NULL, '1560', '2026-11-17 08:30:00', -23.66120000, -46.45820000, 9, 2
+    NULL, '1560', '2026-11-17 08:30:00', -23.66120000, -46.45820000, 9, 3
 ),
 (
     'Débora Assis', 'debora.assis@petshopzl.com.br', '11990123490',
     'Configuração de Impressora Térmica', 'Instalação de impressora não fiscal USB para emissão de recibos no caixa.',
     '03071-000', 'Rua Melo Freire', 'Tatuapé', 'São Paulo', 'São Paulo',
-    'Box 14', '630', '2026-11-19 10:00:00', -23.53820000, -46.57850000, 10, 2
+    'Box 14', '630', '2026-11-19 10:00:00', -23.53820000, -46.57850000, 10, 1
 ),
 (
     'Rodrigo Nascimento', 'rodrigo.nasc@metalurgica.com.br', '11981230011',
@@ -532,19 +532,19 @@ INSERT INTO "Agendamento" (
     'Patrícia Rezende', 'patricia.rezende@autopecas.com.br', '11984560044',
     'Instalação de Leitor Biométrico', 'Configuração de relógio de ponto eletrônico e integração com rede local.',
     '09810-300', 'Avenida Capitão Casa', 'Dos Casa', 'São Bernardo do Campo', 'São Paulo',
-    'Recepção', '1090', '2026-11-21 09:00:00', -23.71920000, -46.56880000, 4, 3
+    'Recepção', '1090', '2026-11-23 09:00:00', -23.71920000, -46.56880000, 4, 3
 ),
 (
     'Andréia Souza', 'andreia.souza@gmail.com', '11995670055',
     'Troca de Tela e Teclado de Notebook', 'Substituição de display Full HD 15.6" e teclado ABNT2 retroiluminado.',
     '04082-003', 'Alameda dos Maracatins', 'Indianópolis', 'São Paulo', 'São Paulo',
-    'Apto 91', '1180', '2026-11-21 14:00:00', -23.60850000, -46.65820000, 5, 3
+    'Apto 91', '1180', '2026-11-23 14:00:00', -23.60850000, -46.65820000, 5, 3
 ),
 (
     'Caio Ferreira', 'caio.ferreira@outlook.com', '11976780066',
     'Configuração de DVR e Acesso Remoto', 'Atualização de firmware do DVR Intelbras e liberação de visualização via Cloud.',
     '09270-400', 'Avenida Sorocaba', 'Parque João Ramalho', 'Santo André', 'São Paulo',
-    NULL, '510', '2026-11-22 10:30:00', -23.65820000, -46.50950000, 6, 3
+    NULL, '510', '2026-11-23 10:30:00', -23.65820000, -46.50950000, 6, 3
 ),
 (
     'Luciana Martins', 'luciana.martins@gmail.com', '11987890077',
@@ -568,7 +568,7 @@ INSERT INTO "Agendamento" (
     'Victor Hugo Andrade', 'victor.andrade@gmail.com', '11980120010',
     'Crimpagem e Identificação de Pontos', 'Refazer 12 conectores RJ45 blindados e etiquetar patch panel.',
     '03320-000', 'Rua Apucarana', 'Tatuapé', 'São Paulo', 'São Paulo',
-    'Sobreloja', '455', '2026-11-21 16:00:00', -23.54950000, -46.56620000, 10, 4
+    'Sobreloja', '455', '2026-11-23 16:00:00', -23.54950000, -46.56620000, 10, 4
 ),
 (
     'Elaine Cristina Santos', 'elaine.santos@farmaciaabc.com.br', '11991112200',
@@ -586,19 +586,19 @@ INSERT INTO "Agendamento" (
     'Renato Barros', 'renato.barros@gmail.com', '11973334422',
     'Upgrade de SSD em MacBook Pro', 'Clonagem de sistema macOS e instalação de SSD NVMe de 1TB com adaptador.',
     '09521-310', 'Rua Alegre', 'Barcelona', 'São Caetano do Sul', 'São Paulo',
-    'Apto 72', '680', '2026-11-28 14:30:00', -23.61890000, -46.54950000, 3, 1
+    'Apto 72', '680', '2026-11-30 14:30:00', -23.61890000, -46.54950000, 3, 1
 ),
 (
     'Kátia Regina Moreira', 'katia.moreira@logistica.com.br', '11994445533',
     'Manutenção em Coletores Honeywell', 'Atualização de sistema operacional Android industrial e pareamento Wi-Fi.',
     '09840-000', 'Estrada dos Alvarengas', 'Assunção', 'São Bernardo do Campo', 'São Paulo',
-    'Doca 1', '3100', '2026-11-29 08:30:00', -23.73850000, -46.58120000, 4, 1
+    'Doca 1', '3100', '2026-11-30 08:30:00', -23.73850000, -46.58120000, 4, 1
 ),
 (
     'Guilherme Monteiro', 'guilherme.mont@startup.io', '11985556644',
     'Infraestrutura de Rede para Coworking', 'Instalação de 4 access points Ubiquiti UniFi gerenciados via Cloud Key.',
     '04011-060', 'Rua Joaquim Távora', 'Vila Mariana', 'São Paulo', 'São Paulo',
-    'Casa Comercial', '1020', '2026-11-29 13:30:00', -23.58620000, -46.63950000, 5, 1
+    'Casa Comercial', '1020', '2026-11-30 13:30:00', -23.58620000, -46.63950000, 5, 1
 ),
 (
     'Daniela Vasques', 'daniela.vasques@gmail.com', '11976667755',
@@ -618,138 +618,137 @@ INSERT INTO "Agendamento" (
     '01305-000', 'Rua Augusta', 'Consolação', 'São Paulo', 'São Paulo',
     'Conjunto 88', '1490', '2026-11-30 16:30:00', -23.55680000, -46.65890000, 8, 1
 ),
--- Novos agendamentos (61 a 107)
 (
     'Paulo Henrique Prado', 'paulo.prado@mauaindustria.com.br', '11981114455',
     'Instalação de Sensor de Temperatura em Rack', 'Monitoramento térmico contínuo com alerta por e-mail para sala de servidores.',
     '09310-200', 'Rua Campos Sales', 'Centro', 'Mauá', 'São Paulo',
-    'Sala TI', '280', '2026-11-24 11:00:00', -23.66620000, -46.46280000, 9, 2
+    'Sala TI', '280', '2026-11-24 11:00:00', -23.66620000, -46.46280000, 9, 1
 ),
 (
     'Sabrina Almeida', 'sabrina.almeida@gmail.com', '11992225566',
     'Configuração de Chromecast e Smart TV', 'Integração de dispositivos de mídia, rede 5GHz e controle por voz.',
     '03311-000', 'Rua Azevedo Soares', 'Tatuapé', 'São Paulo', 'São Paulo',
-    'Apto 43', '1650', '2026-11-24 15:30:00', -23.54350000, -46.56920000, 10, 2
+    'Apto 43', '1650', '2026-11-24 15:30:00', -23.54350000, -46.56920000, 10, 3
 ),
 (
     'Rogério Magalhães', 'rogerio.magalhaes@diademaauto.com', '11973336677',
     'Troca de HD por SSD em Servidor PDV', 'Migração de sistema de caixa sem perda de dados e otimização de leitura.',
     '09920-010', 'Rua Graciosa', 'Centro', 'Diadema', 'São Paulo',
-    'Escritório', '95', '2026-11-25 08:30:00', -23.68450000, -46.61680000, 1, 2
+    'Escritório', '95', '2026-11-25 08:30:00', -23.68450000, -46.61680000, 1, 1
 ),
 (
     'Bianca Vasconcelos', 'bianca.v@clinicamedica.com.br', '11984447788',
     'Configuração de Impressão em Rede', 'Mapeamento de 4 impressoras térmicas para recepção e consultórios.',
     '09010-020', 'Rua Siqueira Campos', 'Centro', 'Santo André', 'São Paulo',
-    '1º andar', '190', '2026-11-25 14:00:00', -23.66100000, -46.53050000, 2, 2
+    '1º andar', '190', '2026-11-25 14:00:00', -23.66100000, -46.53050000, 2, 5
 ),
 (
     'Arthur Neves', 'arthur.neves@scsnegocios.com.br', '11995558899',
     'Revisão de Ponto de Rede Cat6', 'Teste de continuidade e substituição de keystone jack em 4 mesas.',
     '09520-010', 'Rua Heloísa Pamplona', 'Fundação', 'São Caetano do Sul', 'São Paulo',
-    'Sala 07', '310', '2026-11-26 10:30:00', -23.61220000, -46.55410000, 3, 2
+    'Sala 07', '310', '2026-11-26 10:30:00', -23.61220000, -46.55410000, 3, 3
 ),
 (
     'Cíntia Moraes', 'cintia.moraes@sbcengenharia.com', '11976669900',
     'Instalação de No-Break Rack 19"', 'Montagem de nobreak 1500VA em rack de telecomunicações e teste de autonomia.',
     '09725-210', 'Avenida Aldino Pinotti', 'Centro', 'São Bernardo do Campo', 'São Paulo',
-    'Sala Técnica', '640', '2026-11-26 14:30:00', -23.69750000, -46.55600000, 4, 2
+    'Sala Técnica', '640', '2026-11-26 14:30:00', -23.69750000, -46.55600000, 4, 1
 ),
 (
     'Vinícius Tavares', 'vinicius.tavares@spdigital.io', '11987770011',
     'Otimização de Roteamento e DNS', 'Configuração de DNS redundante, cache local e análise de latência.',
     '04116-030', 'Rua Domingos de Morais', 'Vila Mariana', 'São Paulo', 'São Paulo',
-    'Conjunto 602', '1840', '2026-11-27 09:00:00', -23.59200000, -46.63650000, 5, 2
+    'Conjunto 602', '1840', '2026-11-27 09:00:00', -23.59200000, -46.63650000, 5, 1
 ),
 (
     'Débora Cristina Rocha', 'debora.rocha@utingsaude.com.br', '11998881122',
     'Instalação de Câmera Bullet Externa', 'Fixação de câmera IP com visão noturna IR e vedação contra chuva.',
     '09220-000', 'Avenida Presidente Costa e Silva', 'Utinga', 'Santo André', 'São Paulo',
-    'Estacionamento', '820', '2026-11-27 13:30:00', -23.63800000, -46.53500000, 6, 2
+    'Estacionamento', '820', '2026-11-27 13:30:00', -23.63800000, -46.53500000, 6, 3
 ),
 (
     'Rafael Duarte', 'rafael.duarte@gmail.com', '11979992233',
     'Montagem e Configuração de PC Escritório', 'Montagem completa de máquina para planilhas, ERP e impressão fiscal.',
     '09941-200', 'Rua das Paineiras', 'Conceição', 'Diadema', 'São Paulo',
-    'Casa 1', '125', '2026-11-28 10:00:00', -23.68680000, -46.60750000, 7, 2
+    'Casa 1', '125', '2026-11-30 10:00:00', -23.68680000, -46.60750000, 7, 5
 ),
 (
     'Letícia Monteiro', 'leticia.monteiro@paulistacorp.com', '11980003344',
     'Configuração de Acesso Remoto RDP/VPN', 'Liberação segura de acesso remoto com autenticação multifator e log de conexões.',
     '01311-000', 'Avenida Paulista', 'Bela Vista', 'São Paulo', 'São Paulo',
-    '21º andar', '2073', '2026-11-28 15:00:00', -23.55950000, -46.66050000, 8, 2
+    '21º andar', '2073', '2026-11-30 15:00:00', -23.55950000, -46.66050000, 8, 1
 ),
 (
     'Eduardo Henrique Lima', 'eduardo.lima@mauacomercio.com.br', '11991114466',
     'Troca de Fonte de Alimentação PDV', 'Substituição de fonte 12V dedicada em terminal de autoatendimento.',
     '09310-330', 'Rua General Osório', 'Centro', 'Mauá', 'São Paulo',
-    'Loja 4', '470', '2026-11-29 09:30:00', -23.66500000, -46.46020000, 9, 2
+    'Loja 4', '470', '2026-11-30 09:30:00', -23.66500000, -46.46020000, 9, 3
 ),
 (
     'Amanda Cristina Silva', 'amanda.silva@zlfitness.com.br', '11972225577',
     'Configuração de Wi-Fi para Alunos', 'Criação de portal cativo e limitação de banda para rede de visitantes.',
     '03060-000', 'Rua Serra de Botucatu', 'Tatuapé', 'São Paulo', 'São Paulo',
-    'Recepção', '1310', '2026-11-29 14:00:00', -23.54100000, -46.57250000, 10, 2
+    'Recepção', '1310', '2026-11-30 14:00:00', -23.54100000, -46.57250000, 10, 1
 ),
 (
     'José Carlos Ferreira', 'jose.ferreira@diademalog.com.br', '11983336688',
     'Substituição de Cabo de Rede Externo', 'Troca de cabo UTP exposto por cabo blindado com proteção UV.',
     '09930-000', 'Avenida Antônio Sylvio Cunha Bueno', 'Conceição', 'Diadema', 'São Paulo',
-    'Guarita', '560', '2026-11-30 08:30:00', -23.69020000, -46.60900000, 1, 2
+    'Guarita', '560', '2026-11-30 08:30:00', -23.69020000, -46.60900000, 1, 1
 ),
 (
     'Bruna Carvalho', 'bruna.carvalho@abcservicos.com.br', '11994447799',
     'Atualização de Antivírus Corporativo', 'Implantação de console centralizado e varredura completa em 10 estações.',
     '09070-000', 'Rua das Figueiras', 'Jardim', 'Santo André', 'São Paulo',
-    'Sala 302', '850', '2026-11-30 11:00:00', -23.66050000, -46.54250000, 2, 2
+    'Sala 302', '850', '2026-11-30 11:00:00', -23.66050000, -46.54250000, 2, 3
 ),
 (
     'Thiago Mendes', 'thiago.mendes@scsolucoes.com.br', '11975558800',
     'Configuração de Switch Gerenciável L2', 'Configuração de portas trunk, STP e monitoramento SNMP.',
     '09510-001', 'Rua Visconde de Inhaúma', 'Oswaldo Cruz', 'São Caetano do Sul', 'São Paulo',
-    '2º andar', '730', '2026-11-30 15:30:00', -23.61600000, -46.55500000, 3, 2
+    '2º andar', '730', '2026-11-30 15:30:00', -23.61600000, -46.55500000, 3, 1
 ),
 (
     'Natália Souza', 'natalia.souza@sbccomercio.com.br', '11986669911',
     'Instalação de Leitor de Código de Barras', 'Configuração de leitores 2D sem fio em 3 estações de expedição.',
     '09750-300', 'Rua Marechal Deodoro', 'Centro', 'São Bernardo do Campo', 'São Paulo',
-    'Expedição', '1520', '2026-12-01 09:00:00', -23.70400000, -46.55350000, 4, 2
+    'Expedição', '1520', '2026-12-01 09:00:00', -23.70400000, -46.55350000, 4, 1
 ),
 (
     'Gabriel Martins', 'gabriel.martins@saudetech.com', '11997770022',
     'Configuração de Backup Incremental', 'Agendamento de cópia diária em nuvem com retenção de 30 dias.',
     '04141-000', 'Rua Vergueiro', 'Saúde', 'São Paulo', 'São Paulo',
-    'Conjunto 901', '3420', '2026-12-01 13:30:00', -23.60400000, -46.63500000, 5, 2
+    'Conjunto 901', '3420', '2026-12-01 13:30:00', -23.60400000, -46.63500000, 5, 3
 ),
 (
     'Patrícia Andrade', 'patricia.andrade@camilaodonto.com.br', '11978881133',
     'Troca de Placa de Rede Wi-Fi em Notebook', 'Substituição de adaptador interno dual-band e atualização de drivers.',
     '09210-120', 'Rua Coronel Sezefredo Fagundes', 'Utinga', 'Santo André', 'São Paulo',
-    'Consultório 2', '240', '2026-12-01 16:00:00', -23.64250000, -46.53800000, 6, 2
+    'Consultório 2', '240', '2026-12-01 16:00:00', -23.64250000, -46.53800000, 6, 1
 ),
 (
     'Lucas Oliveira', 'lucas.oliveira@diademaindustria.com', '11989992244',
     'Revisão de CFTV e Gravação NVR', 'Verificação de capacidade de disco e ajuste de detecção de movimento.',
     '09960-000', 'Avenida São José', 'Piraporinha', 'Diadema', 'São Paulo',
-    'Portaria', '1120', '2026-12-02 08:30:00', -23.70050000, -46.59400000, 7, 2
+    'Portaria', '1120', '2026-12-02 08:30:00', -23.70050000, -46.59400000, 7, 5
 ),
 (
     'Mariana Santos', 'mariana.santos@jardinsarq.com.br', '11970003355',
     'Instalação de Roteador Empresarial', 'Configuração de failover WAN e rede convidada isolada.',
     '01415-001', 'Rua Bela Cintra', 'Consolação', 'São Paulo', 'São Paulo',
-    'Estúdio', '980', '2026-12-02 11:00:00', -23.55500000, -46.66300000, 8, 2
+    'Estúdio', '980', '2026-12-02 11:00:00', -23.55500000, -46.66300000, 8, 3
 ),
 (
     'Fernando Barbosa', 'fernando.barbosa@mauamercado.com.br', '11981115566',
     'Limpeza e Manutenção em Computadores PDV', 'Limpeza interna, troca de pasta térmica e verificação de coolers.',
     '09320-000', 'Avenida João Ramalho', 'Vila Vitória', 'Mauá', 'São Paulo',
-    'Caixa 1 a 4', '615', '2026-12-02 14:30:00', -23.66200000, -46.45700000, 9, 2
+    'Caixa 1 a 4', '615', '2026-12-02 14:30:00', -23.66200000, -46.45700000, 9, 1
 ),
 (
     'Camila Teixeira', 'camila.teixeira@tatuapevet.com.br', '11992226677',
     'Configuração de Rede Local e Compartilhamento', 'Configuração de pastas de rede, permissões de usuário e impressora.',
     '03305-000', 'Rua Coelho Lisboa', 'Tatuapé', 'São Paulo', 'São Paulo',
-    'Clínica', '410', '2026-12-03 09:00:00', -23.54450000, -46.56550000, 10, 2
+    'Clínica', '410', '2026-12-03 09:00:00', -23.54450000, -46.56550000, 10, 1
 ),
 (
     'Rodrigo Gomes', 'rodrigo.gomes@gmail.com', '11973337788',
@@ -791,25 +790,25 @@ INSERT INTO "Agendamento" (
     'Diego Ferreira', 'diego.ferreira@diademapecas.com.br', '11979993344',
     'Troca de Bateria CMOS e Ajuste de BIOS', 'Substituição de bateria CR2032, ajuste de data/hora e ordem de boot.',
     '09940-000', 'Rua Américo Brasiliense', 'Centro', 'Diadema', 'São Paulo',
-    'Balcão', '340', '2026-11-14 10:00:00', -23.68300000, -46.61550000, 7, 1
+    'Balcão', '340', '2026-11-16 10:00:00', -23.68300000, -46.61550000, 7, 1
 ),
 (
     'Helena Rocha', 'helena.rocha@consulado.com.br', '11980004455',
     'Instalação de Ponto de Rede para Ramal', 'Passagem de cabo Cat6 e crimpagem de tomada RJ45 para telefone IP.',
     '01304-001', 'Rua da Consolação', 'Consolação', 'São Paulo', 'São Paulo',
-    'Conjunto 405', '2410', '2026-11-14 15:30:00', -23.55400000, -46.66150000, 8, 1
+    'Conjunto 405', '2410', '2026-11-16 15:30:00', -23.55400000, -46.66150000, 8, 1
 ),
 (
     'Gustavo Carvalho', 'gustavo.carvalho@mauaplast.com.br', '11991115577',
     'Configuração de Switch 16 Portas', 'Instalação de switch rackmount e organização de cabos na sala técnica.',
     '09350-000', 'Avenida Portugal', 'Jardim Pedroso', 'Mauá', 'São Paulo',
-    'Sala Técnica', '1190', '2026-11-15 09:00:00', -23.66750000, -46.45300000, 9, 1
+    'Sala Técnica', '1190', '2026-11-16 09:00:00', -23.66750000, -46.45300000, 9, 1
 ),
 (
     'Larissa Ribeiro', 'larissa.ribeiro@tatuapeestetica.com', '11972226688',
     'Instalação de Roteador Mesh Duplo', 'Cobertura de Wi-Fi estável em clínica de dois pavimentos.',
     '03312-000', 'Rua Antônio de Barros', 'Tatuapé', 'São Paulo', 'São Paulo',
-    'Recepção', '885', '2026-11-15 14:00:00', -23.54250000, -46.56700000, 10, 1
+    'Recepção', '885', '2026-11-16 14:00:00', -23.54250000, -46.56700000, 10, 1
 ),
 (
     'Matheus Lima', 'matheus.lima@diadematech.com.br', '11983337799',
@@ -851,19 +850,19 @@ INSERT INTO "Agendamento" (
     'Renato Ferreira', 'renato.ferreira@diademaauto.com', '11989993355',
     'Instalação de No-Break para Caixa', 'Instalação de no-break 700VA para proteção de terminal PDV.',
     '09930-150', 'Rua Oriente', 'Conceição', 'Diadema', 'São Paulo',
-    'Caixa 2', '485', '2026-11-21 11:30:00', -23.68800000, -46.61100000, 7, 3
+    'Caixa 2', '485', '2026-11-23 11:30:00', -23.68800000, -46.61100000, 7, 3
 ),
 (
     'Sandra Barbosa', 'sandra.barbosa@paulistaeng.com.br', '11970004466',
     'Revisão de Cabeamento Estruturado', 'Identificação de portas no patch panel e troca de conectores.',
     '01414-000', 'Rua Haddock Lobo', 'Cerqueira César', 'São Paulo', 'São Paulo',
-    '12º andar', '1320', '2026-11-22 14:00:00', -23.56250000, -46.66450000, 8, 3
+    '12º andar', '1320', '2026-11-23 14:00:00', -23.56250000, -46.66450000, 8, 3
 ),
 (
     'Wagner Rocha', 'wagner.rocha@mauatecnica.com.br', '11981116677',
     'Instalação de Roteador Wi-Fi Dual Band', 'Substituição de roteador antigo e configuração de senha segura.',
     '09310-100', 'Rua Campos Sales', 'Centro', 'Mauá', 'São Paulo',
-    'Escritório', '140', '2026-11-22 16:00:00', -23.66580000, -46.46150000, 9, 3
+    'Escritório', '140', '2026-11-23 16:00:00', -23.66580000, -46.46150000, 9, 3
 ),
 (
     'Priscila Silva', 'priscila.silva@tatuapelojas.com.br', '11992227788',
@@ -900,6 +899,300 @@ INSERT INTO "Agendamento" (
     'Instalação de Suporte de Monitor Duplo', 'Montagem de suporte articulado para dois monitores de 24 polegadas.',
     '04101-100', 'Rua Vergueiro', 'Vila Mariana', 'São Paulo', 'São Paulo',
     'Conjunto 304', '1650', '2026-11-13 11:00:00', -23.58750000, -46.63750000, 5, 4
+),
+(
+    'Marcos Vinícius Prado', 'marcos.prado@diademacorp.com.br', '11981122334',
+    'Implantação de Rede Mesh Corporativa', 'Instalação e configuração de 3 pontos de acesso Wi-Fi 6 em escritório administrativo.',
+    '09920-690', 'Rua Salgado de Castro', 'Centro', 'Diadema', 'São Paulo',
+    'Sala 02', '120', '2026-12-11 08:30:00', -23.68410000, -46.61820000, 1, 2
+),
+(
+    'Fernanda Monteiro', 'fernanda.monteiro@abcmetal.com.br', '11992233445',
+    'Manutenção Preventiva de Servidores', 'Limpeza interna, verificação de RAID e atualização de firmware em servidor rack.',
+    '09020-110', 'Rua das Figueiras', 'Jardim', 'Santo André', 'São Paulo',
+    'Galpão A', '890', '2026-12-11 10:00:00', -23.66750000, -46.56050000, 2, 2
+),
+(
+    'Ricardo Alencar', 'ricardo.alencar@scslog.com.br', '11973344556',
+    'Troca de Switch Gerenciável 24P', 'Substituição de switch principal e reorganização dos patch cords no rack.',
+    '09520-120', 'Avenida Goiás', 'Centro', 'São Caetano do Sul', 'São Paulo',
+    '3º andar', '610', '2026-12-11 14:00:00', -23.61800000, -46.55620000, 3, 2
+),
+(
+    'Juliana Siqueira', 'juliana.siqueira@sbcplast.com.br', '11984455667',
+    'Instalação de Câmeras IP Externas', 'Fixação de 4 câmeras bullet Full HD com gravação contínua no NVR.',
+    '09720-000', 'Avenida Kennedy', 'Jardim do Mar', 'São Bernardo do Campo', 'São Paulo',
+    NULL, '1150', '2026-12-11 16:30:00', -23.71450000, -46.55120000, 4, 2
+),
+(
+    'André Luiz Costa', 'andre.costa@vilamarianatech.com', '11995566778',
+    'Configuração de Firewall e VPN', 'Criação de regras de segurança e túneis VPN para equipe em home office.',
+    '04101-300', 'Rua Vergueiro', 'Vila Mariana', 'São Paulo', 'São Paulo',
+    'Conjunto 71', '2450', '2026-12-14 09:00:00', -23.60180000, -46.63380000, 5, 2
+),
+(
+    'Patrícia Vasconcelos', 'patricia.v@utingalog.com.br', '11976677889',
+    'Cabeamento Estruturado Cat6', 'Passagem de 8 pontos de rede novos e certificação com testador.',
+    '09210-580', 'Avenida dos Estados', 'Utinga', 'Santo André', 'São Paulo',
+    'Doca 3', '1980', '2026-12-14 11:30:00', -23.65220000, -46.52690000, 6, 2
+),
+(
+    'Eduardo Nascimento', 'eduardo.nasc@diademaindustria.com', '11987788990',
+    'Substituição de Baterias de No-Break', 'Troca do banco de baterias estacionárias em no-break senoidal 3kVA.',
+    '09890-000', 'Avenida Piraporinha', 'Piraporinha', 'Diadema', 'São Paulo',
+    'Subestação', '1020', '2026-12-14 15:00:00', -23.67910000, -46.59080000, 7, 2
+),
+(
+    'Camila Bittencourt', 'camila.b@paulistaadv.com.br', '11998899001',
+    'Implantação de NAS em Rede', 'Configuração de storage de 4 baias com espelhamento e backup em nuvem.',
+    '01310-200', 'Avenida Paulista', 'Bela Vista', 'São Paulo', 'São Paulo',
+    '15º andar', '1842', '2026-12-15 08:00:00', -23.56100000, -46.65550000, 8, 2
+),
+(
+    'Rodrigo Tavares', 'rodrigo.tavares@mauapecas.com.br', '11979900112',
+    'Manutenção em Terminais PDV', 'Revisão de 5 frentes de caixa, leitores de código de barras e impressoras.',
+    '09310-010', 'Rua Boa Vista', 'Centro', 'Mauá', 'São Paulo',
+    'Loja 1', '415', '2026-12-15 10:30:00', -23.66280000, -46.46120000, 9, 2
+),
+(
+    'Larissa Ferraz', 'larissa.ferraz@tatuapeclinica.com', '11980011223',
+    'Configuração de Telefonia VoIP', 'Instalação de 6 ramais IP e integração com central PABX em nuvem.',
+    '03306-000', 'Rua Serra de Bragança', 'Vila Gomes Cardim', 'São Paulo', 'São Paulo',
+    'Sala 04', '980', '2026-12-15 14:30:00', -23.54150000, -46.57380000, 10, 2
+),
+(
+    'Gustavo Henrique Rocha', 'gustavo.rocha@santoamaroind.com.br', '11991122335',
+    'Auditoria de Rede e Wi-Fi Industrial', 'Mapeamento de sinal wireless e eliminação de zonas de sombra no galpão.',
+    '04753-060', 'Avenida das Nações Unidas', 'Santo Amaro', 'São Paulo', 'São Paulo',
+    'Galpão 4', '18500', '2026-12-16 09:00:00', -23.62250000, -46.69820000, 11, 2
+),
+(
+    'Mariana Campos', 'mariana.campos@lapadesign.com.br', '11972233446',
+    'Upgrade de Estações Gráficas', 'Instalação de SSD NVMe 2TB e 64GB RAM DDR5 em 3 workstations.',
+    '05069-010', 'Rua Clélia', 'Lapa', 'São Paulo', 'São Paulo',
+    'Conjunto 32', '1420', '2026-12-16 13:30:00', -23.52880000, -46.67800000, 12, 2
+),
+(
+    'Felipe Barbosa', 'felipe.barbosa@santanacargo.com.br', '11983344557',
+    'Reparo em Sistema de Controle de Acesso', 'Substituição de fechadura eletromagnética e cadastro de biometria.',
+    '02011-200', 'Rua Voluntários da Pátria', 'Santana', 'São Paulo', 'São Paulo',
+    'Portaria', '2310', '2026-12-16 17:00:00', -23.50120000, -46.62420000, 13, 2
+),
+(
+    'Tatiana Nunes', 'tatiana.nunes@moocatextil.com.br', '11994455668',
+    'Organização de Rack e Patch Panel', 'Reestruturação de cabeamento vertical e etiquetagem de 48 portas.',
+    '03104-002', 'Rua da Mooca', 'Mooca', 'São Paulo', 'São Paulo',
+    '2º piso', '3120', '2026-12-17 08:30:00', -23.56290000, -46.59600000, 14, 2
+),
+(
+    'Bruno César Monteiro', 'bruno.monteiro@osascolog.com.br', '11975566779',
+    'Instalação de Link Redundante Failover', 'Configuração de roteador multi-WAN com troca automática entre operadoras.',
+    '06010-060', 'Avenida dos Autonomistas', 'Centro', 'Osasco', 'São Paulo',
+    'Sala TI', '2540', '2026-12-17 11:00:00', -23.53250000, -46.79120000, 15, 2
+),
+(
+    'Aline Cardoso', 'aline.cardoso@gruaero.com.br', '11986677880',
+    'Manutenção de CFTV e Gravação', 'Troca de HD Surveillance 4TB e ajuste de ângulo de 8 câmeras.',
+    '07110-000', 'Avenida Tiradentes', 'Centro', 'Guarulhos', 'São Paulo',
+    'Guarita 2', '1640', '2026-12-17 15:30:00', -23.46250000, -46.53280000, 16, 2
+),
+(
+    'Vitor Hugo Almeida', 'vitor.almeida@alphatech.com.br', '11997788991',
+    'Implantação de VLANs e Segurança', 'Segmentação de rede corporativa, diretoria e convidados em switches L3.',
+    '06454-000', 'Alameda Rio Negro', 'Alphaville', 'Barueri', 'São Paulo',
+    '11º andar', '585', '2026-12-18 09:30:00', -23.50500000, -46.84880000, 17, 2
+),
+(
+    'Sabrina Oliveira', 'sabrina.oliveira@suzanopapel.com.br', '11978899002',
+    'Passagem de Fibra Óptica Interna', 'Lançamento e fusão de fibra monomodo entre o prédio administrativo e fábrica.',
+    '08674-000', 'Rua General Francisco Glicério', 'Centro', 'Suzano', 'São Paulo',
+    'Bloco B', '910', '2026-12-18 14:00:00', -23.54280000, -46.31020000, 18, 2
+),
+(
+    'Alexandre Cunha', 'alexandre.cunha@mogimotors.com.br', '11989900113',
+    'Configuração de Impressoras em Rede', 'Instalação de servidores de impressão e filas departamentais em 12 PCs.',
+    '08710-200', 'Rua Doutor Deodato Wertheimer', 'Centro', 'Mogi das Cruzes', 'São Paulo',
+    'Showroom', '1340', '2026-12-21 08:30:00', -23.52200000, -46.18790000, 19, 2
+),
+(
+    'Elaine Vasconcelos', 'elaine.v@ribeiraopiresmed.com.br', '11990011224',
+    'Backup Automatizado em Nuvem', 'Configuração de rotina criptografada diária para banco de dados clínico.',
+    '09400-000', 'Rua Felipe Sabbag', 'Centro', 'Ribeirão Pires', 'São Paulo',
+    'Consultório 5', '230', '2026-12-21 13:00:00', -23.71120000, -46.41200000, 20, 2
+),
+(
+    'Arthur Sales', 'arthur.sales@vilaprudenteind.com', '11971122336',
+    'Troca de Cabeamento Exposto', 'Substituição de cabos UTP externos por cabos blindados com proteção UV.',
+    '03132-000', 'Avenida Professor Luiz Ignácio Anhaia Mello', 'Vila Prudente', 'São Paulo', 'São Paulo',
+    'Galpão 1', '4120', '2026-12-22 09:00:00', -23.58800000, -46.58150000, 21, 2
+),
+(
+    'Bárbara Pires', 'barbara.pires@centrojuridico.com.br', '11982233447',
+    'Atualização de Antivírus e Endpoint', 'Implantação de proteção gerenciada em 25 estações de trabalho.',
+    '01045-001', 'Avenida Ipiranga', 'República', 'São Paulo', 'São Paulo',
+    '8º andar', '794', '2026-12-22 14:30:00', -23.54850000, -46.63820000, 22, 2
+),
+(
+    'Pablo Pedroza', 'pablo.pedroza@pinheirosstudio.com', '11993344558',
+    'Instalação de Switch PoE+ para Câmeras', 'Montagem de switch gerenciável e alimentação de 8 câmeras IP.',
+    '05422-001', 'Rua Teodoro Sampaio', 'Pinheiros', 'São Paulo', 'São Paulo',
+    'Sobreloja', '1890', '2026-12-23 10:00:00', -23.56680000, -46.70100000, 23, 2
+),
+(
+    'Helena Siqueira', 'helena.siqueira@itaqueracargo.com', '11974455669',
+    'Cobertura Wi-Fi em Centro Logístico', 'Instalação de 5 access points de longo alcance para coletores RF.',
+    '08210-000', 'Avenida José Pinheiro Borges', 'Itaquera', 'São Paulo', 'São Paulo',
+    'Docas 1 a 6', '2400', '2026-12-23 15:00:00', -23.54420000, -46.47080000, 24, 2
+),
+(
+    'Maurício Duarte', 'mauricio.duarte@berrinicorp.com.br', '11985566770',
+    'Configuração de Sala de Videoconferência', 'Instalação de câmera 4K, microfone de mesa e integração Microsoft Teams.',
+    '04571-010', 'Avenida Engenheiro Luís Carlos Berrini', 'Brooklin', 'São Paulo', 'São Paulo',
+    '19º andar', '1297', '2026-12-28 09:00:00', -23.60780000, -46.69700000, 25, 2
+),
+(
+    'Renata Bittencourt', 'renata.b@taboaopack.com.br', '11996677881',
+    'Manutenção Preventiva de Estações', 'Limpeza interna, troca de pasta térmica e otimização em 8 computadores.',
+    '06754-000', 'Rodovia Régis Bittencourt', 'Centro', 'Taboão da Serra', 'São Paulo',
+    'Administração', '1450', '2026-12-28 13:30:00', -23.64800000, -46.75180000, 26, 2
+),
+(
+    'Carlos Henrique Souza', 'carlos.henrique@diadematech.com.br', '11977788992',
+    'Instalação de Rack de Parede e Switch', 'Fixação de mini rack 12U, patch panel 24 portas e organização de cabos.',
+    '09920-690', 'Rua Salgado de Castro', 'Centro', 'Diadema', 'São Paulo',
+    'Sala 08', '310', '2026-12-29 08:30:00', -23.68380000, -46.61790000, 27, 2
+),
+(
+    'Diego Ferreira', 'diego.f@diademaexpress.com.br', '11988899003',
+    'Diagnóstico de Queda de Link Óptico', 'Teste de atenuação de sinal e reconfiguração de ONT em modo bridge.',
+    '09910-060', 'Avenida Rotary', 'Centro', 'Diadema', 'São Paulo',
+    NULL, '510', '2026-12-29 14:00:00', -23.68580000, -46.62010000, 1, 2
+),
+(
+    'Lucas Silva', 'lucas.silva@santoandreauto.com.br', '11999900114',
+    'Instalação de Leitor Biométrico Ponto', 'Fixação e integração de relógio de ponto eletrônico na rede interna.',
+    '09070-220', 'Avenida Dom Pedro II', 'Campestre', 'Santo André', 'São Paulo',
+    'Recepção', '780', '2026-12-30 09:30:00', -23.64900000, -46.55050000, 2, 2
+),
+(
+    'Rafael Souza', 'rafael.souza@scsclinica.com.br', '11970011225',
+    'Configuração de Servidor de Arquivos', 'Ajuste de permissões SMB, cotas de disco e compartilhamento departamental.',
+    '09540-000', 'Avenida Presidente Kennedy', 'Santa Paula', 'São Caetano do Sul', 'São Paulo',
+    'Sala 10', '940', '2026-12-30 15:00:00', -23.62420000, -46.56480000, 3, 2
+),
+(
+    'Bruno Ferreira', 'bruno.f@sbcmetalurgica.com.br', '11981122337',
+    'Revisão de CFTV e Alarme Perimetral', 'Teste de sensores infravermelhos e ajuste de gravação por movimento.',
+    '09850-550', 'Estrada Galvão Bueno', 'Batistini', 'São Bernardo do Campo', 'São Paulo',
+    'Portaria 1', '3890', '2027-01-04 08:30:00', -23.76750000, -46.58250000, 4, 2
+),
+(
+    'Thiago Santos', 'thiago.santos@saudeoffice.com.br', '11992233448',
+    'Substituição de Roteador Principal', 'Migração de regras NAT, DHCP estático e rede convidada isolada.',
+    '04140-000', 'Avenida Bosque da Saúde', 'Saúde', 'São Paulo', 'São Paulo',
+    'Conjunto 42', '630', '2027-01-04 13:30:00', -23.61620000, -46.63100000, 5, 2
+),
+(
+    'Gabriel Pereira', 'gabriel.p@utingaplast.com.br', '11973344559',
+    'Manutenção em Coletores de Dados', 'Atualização de sistema e pareamento Wi-Fi em 10 coletores industriais.',
+    '09230-700', 'Rua Oratório', 'Parque das Nações', 'Santo André', 'São Paulo',
+    'Expedição', '1950', '2027-01-05 09:00:00', -23.63820000, -46.52400000, 6, 2
+),
+(
+    'Felipe Carvalho', 'felipe.c@eldoradocomercio.com.br', '11984455660',
+    'Instalação de No-Break para Servidores', 'Instalação elétrica dedicada e configuração de desligamento automático.',
+    '09980-000', 'Avenida Nossa Senhora dos Navegantes', 'Eldorado', 'Diadema', 'São Paulo',
+    'Loja 2', '1120', '2027-01-05 14:30:00', -23.72100000, -46.61450000, 7, 2
+),
+(
+    'Rodrigo Martins', 'rodrigo.m@jardinsinvest.com.br', '11995566771',
+    'Auditoria de Segurança de Rede', 'Revisão de regras de firewall, portas abertas e atualização de gateways.',
+    '01420-001', 'Alameda Lorena', 'Jardim Paulista', 'São Paulo', 'São Paulo',
+    '7º andar', '1410', '2027-01-06 10:00:00', -23.56600000, -46.66420000, 8, 2
+),
+(
+    'Matheus Barbosa', 'matheus.b@mauasuper.com.br', '11976677882',
+    'Troca de Cabeamento de Checkouts', 'Substituição de 10 pontos de rede danificados nos caixas do supermercado.',
+    '09370-000', 'Avenida Capitão João', 'Matriz', 'Mauá', 'São Paulo',
+    NULL, '1120', '2027-01-06 15:30:00', -23.66920000, -46.46300000, 9, 5
+),
+(
+    'André Cardoso', 'andre.c@tatuapecoworking.com.br', '11987788993',
+    'Expansão de Cobertura Wi-Fi 6', 'Instalação de 3 access points de teto gerenciados por controladora.',
+    '03316-000', 'Rua Itapura', 'Vila Gomes Cardim', 'São Paulo', 'São Paulo',
+    '2º andar', '890', '2027-01-07 08:30:00', -23.54480000, -46.56350000, 10, 2
+),
+(
+    'Henrique Borges', 'henrique.b@santoamaromed.com.br', '11998899004',
+    'Configuração de Impressoras Térmicas', 'Mapeamento de impressoras de etiquetas e pulseiras na recepção.',
+    '04751-000', 'Rua Barão do Rio Branco', 'Santo Amaro', 'São Paulo', 'São Paulo',
+    'Térreo', '420', '2027-01-07 13:00:00', -23.65120000, -46.70550000, 11, 2
+),
+(
+    'Caio Monteiro', 'caio.m@perdizesstudio.com.br', '11979900115',
+    'Montagem de Setup Multi-Monitor', 'Instalação de suportes articulados e docks Thunderbolt em 4 mesas.',
+    '05014-001', 'Rua Cardoso de Almeida', 'Perdizes', 'São Paulo', 'São Paulo',
+    'Sala 61', '1180', '2027-01-08 09:30:00', -23.53850000, -46.67120000, 12, 2
+),
+(
+    'Leandro Campos', 'leandro.c@santanatech.com.br', '11980011226',
+    'Formatação e Migração para SSD', 'Clonagem de sistema operacional e troca de discos em 5 notebooks.',
+    '02012-010', 'Rua Alfredo Pujol', 'Santana', 'São Paulo', 'São Paulo',
+    'Conjunto 14', '670', '2027-01-08 14:30:00', -23.50350000, -46.62850000, 13, 2
+),
+(
+    'Marcelo Castro', 'marcelo.c@moocalogistica.com.br', '11991122338',
+    'Instalação de Câmeras Dome Internas', 'Monitoramento interno do estoque com acesso remoto via aplicativo.',
+    '03167-020', 'Rua dos Trilhos', 'Mooca', 'São Paulo', 'São Paulo',
+    'Galpão 3', '1540', '2027-01-11 08:30:00', -23.55650000, -46.59250000, 14, 2
+),
+(
+    'Renato Macedo', 'renato.m@osascoexpress.com.br', '11972233449',
+    'Crimpagem e Certificação de Pontos', 'Refazer 16 conectores RJ45 blindados e identificar painel de rede.',
+    '06020-010', 'Rua Primitiva Vianco', 'Centro', 'Osasco', 'São Paulo',
+    'Sobreloja', '490', '2027-01-11 14:00:00', -23.53450000, -46.78850000, 15, 2
+),
+(
+    'Vitor Hugo Ramos', 'vitor.r@guarulhosind.com.br', '11983344550',
+    'Manutenção Preventiva de Nobreaks', 'Teste de carga, calibração e limpeza interna de 3 nobreaks rack.',
+    '07090-000', 'Avenida Paulo Faccini', 'Macedo', 'Guarulhos', 'São Paulo',
+    'Sala Técnica', '1230', '2027-01-12 09:00:00', -23.46550000, -46.52900000, 16, 2
+),
+(
+    'Igor Nogueira', 'igor.n@baruericorp.com.br', '11994455661',
+    'Implantação de Servidor Local', 'Configuração de servidor torre com Active Directory e política de backup.',
+    '06455-000', 'Alameda Araguaia', 'Alphaville', 'Barueri', 'São Paulo',
+    '9º andar', '2100', '2027-01-12 15:00:00', -23.50150000, -46.84500000, 17, 2
+),
+(
+    'Fábio Guimarães', 'fabio.g@suzanocomercio.com.br', '11975566772',
+    'Reparo em Sistema de Frente de Caixa', 'Configuração de comunicação serial e troca de cabos de balança/leitor.',
+    '08675-000', 'Rua Benjamin Constant', 'Centro', 'Suzano', 'São Paulo',
+    'Loja 3', '560', '2027-01-13 10:00:00', -23.54100000, -46.30850000, 18, 5
+),
+(
+    'Alexandre Azevedo', 'alexandre.a@mogisaude.com.br', '11986677883',
+    'Configuração de Rede Wi-Fi Pacientes', 'Criação de portal cativo com controle de banda e isolamento de rede.',
+    '08780-000', 'Avenida Voluntário Fernando Pinheiro Franco', 'Centro', 'Mogi das Cruzes', 'São Paulo',
+    'Recepção', '810', '2027-01-13 14:30:00', -23.52450000, -46.19100000, 19, 2
+),
+(
+    'Sérgio Vasconcelos', 'sergio.v@ribeiraopiresauto.com', '11997788994',
+    'Instalação de Roteador Dual-Band', 'Substituição de equipamento antigo e otimização de canais sem fio.',
+    '09402-060', 'Avenida Santo André', 'Centro', 'Ribeirão Pires', 'São Paulo',
+    'Escritório', '390', '2027-01-14 09:00:00', -23.70950000, -46.41500000, 20, 2
+),
+(
+    'Pablo Pedroza', 'pablo.p@pinheirosdesign.com.br', '11978899005',
+    'Configuração de NAS e Sincronização', 'Integração de armazenamento local com Google Drive e backup incremental.',
+    '05419-000', 'Rua dos Pinheiros', 'Pinheiros', 'São Paulo', 'São Paulo',
+    'Conjunto 52', '1120', '2027-01-14 16:00:00', -23.56550000, -46.69850000, 23, 2
+),
+(
+    'Diego', 'carloshenrique261007@gmail.com', '11990011227',
+    'Revisão Geral de Infraestrutura TI', 'Auditoria completa de pontos de rede, rack, no-break e Wi-Fi corporativo.',
+    '09920-690', 'Rua Salgado de Castro', 'Centro', 'Diadema', 'São Paulo',
+    'Sede', '46', '2027-01-15 14:00:00', -23.68395000, -46.61802000, 27, 2
 );
 
 -- =========================================================================
@@ -935,4 +1228,3 @@ CREATE TABLE public.codigo_recuperacao_senha (
 		REFERENCES "Funcionario" ("FuncionarioID")
 		ON DELETE CASCADE
 );
-
