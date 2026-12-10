@@ -2,6 +2,7 @@ using DotFixAPI.Applications.Autenticacao;
 using DotFixAPI.Applications.Configuracoes;
 using DotFixAPI.Applications.Services;
 using DotFixAPI.Contexts;
+using DotFixAPI.Hubs;
 using DotFixAPI.Interfaces;
 using DotFixAPI.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -67,10 +68,29 @@ builder.Services.AddAuthentication(options =>
 		ValidAudience = jwtAudience,
 		IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
 	};
+
+	// SignalR: navegadores não enviam o header Authorization no WebSocket,
+	// então o token chega como query string (?access_token=...) nos hubs.
+	options.Events = new JwtBearerEvents
+	{
+		OnMessageReceived = context =>
+		{
+			var accessToken = context.Request.Query["access_token"];
+			var path = context.HttpContext.Request.Path;
+
+			if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs"))
+			{
+				context.Token = accessToken;
+			}
+
+			return Task.CompletedTask;
+		}
+	};
 });
 
 // Add services to the container.
 builder.Services.AddControllers();
+builder.Services.AddSignalR();
 builder.Services.AddCors(options =>
 {
 	options.AddDefaultPolicy(policy =>
@@ -209,6 +229,7 @@ app.UseSwaggerUI();
 app.UseAuthentication(); // Importante incluir antes do UseAuthorization!
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<NotificacaoHub>("/hubs/notificacoes");
 
 app.MapGet("/", () => Results.Redirect("/swagger"))
    .ExcludeFromDescription();

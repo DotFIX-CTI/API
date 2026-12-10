@@ -2,9 +2,11 @@
 using DotFixAPI.Applications.Services;
 using DotFixAPI.DTOs;
 using DotFixAPI.Exceptions;
+using DotFixAPI.Hubs;
 using DotFixAPI.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 
 namespace DotFixAPI.Controllers
 {
@@ -15,15 +17,18 @@ namespace DotFixAPI.Controllers
 		private readonly AgendamentoService _service;
 		private readonly IGeolocalizacaoService _geoService;
 		private readonly IFormExtractionService _formExtractionService;
+		private readonly IHubContext<NotificacaoHub> _hub;
 
 		public AgendamentoController(
 			AgendamentoService service,
 			IGeolocalizacaoService geoService,
-			IFormExtractionService formExtractionService)
+			IFormExtractionService formExtractionService,
+			IHubContext<NotificacaoHub> hub)
 		{
 			_service = service;
 			_geoService = geoService;
 			_formExtractionService = formExtractionService;
+			_hub = hub;
 		}
 
 		[HttpGet]
@@ -90,6 +95,10 @@ namespace DotFixAPI.Controllers
 			try
 			{
 				var atualizado = await _service.SolicitarReagendamentoAsync(id, dto, cancellationToken);
+
+				// Notifica o front em tempo real (sino de reagendamentos)
+				await _hub.Clients.All.SendAsync("reagendamento-solicitado", atualizado, cancellationToken);
+
 				return Ok(atualizado);
 			}
 			catch (DomainException ex)
