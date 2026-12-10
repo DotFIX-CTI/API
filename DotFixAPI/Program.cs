@@ -44,6 +44,7 @@ if (connectionString.Contains("supabase.co", StringComparison.OrdinalIgnoreCase)
 builder.Services.AddScoped<GeradorTokenJwt>();
 builder.Services.AddScoped<AutenticacaoService>();
 builder.Services.AddScoped<RecuperacaoSenhaService>();
+builder.Services.AddHttpClient();
 
 var jwtKey = builder.Configuration["Jwt:Key"] ?? "SENHA_SUPER_SECRETA_CRIACAO_DA_CHAVE_JWT_32";
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "DotFixApi";
